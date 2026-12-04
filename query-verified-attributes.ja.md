@@ -4,7 +4,7 @@ date: "2026.02.28"
 category: "Guides"
 section: "Essays"
 title: "検証済み属性をクエリする"
-abstract: "「日本在住の18歳以上のユーザー」を問い合わせると、証明状態・スキーマ・発行者・ジェネレーター・検証方法を含む完全な来歴付きの属性が返されます。"
+abstract: "条件を指定して問い合わせると、証明の状態・スキーマ・発行者を含む来歴付きの属性が返されます。"
 tags:
   - attribute-verification
   - rag

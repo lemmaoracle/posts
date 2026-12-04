@@ -4,7 +4,7 @@ date: "2026.02.28"
 category: "Guides"
 section: "Essays"
 title: "ゼロ知識で事実を証明する"
-abstract: "「18歳以上」「収益が閾値超」などのビジネスルールを機械検証可能な事実に変換。各証明は回路とジェネレーターとともに永続記録されます。"
+abstract: "「18歳以上」「収益が閾値超」などのビジネスルールを機械検証可能な事実に変換。各証明は、使った回路とともに記録されます。"
 tags:
   - zk-proof
   - attribute-verification
@@ -52,9 +52,11 @@ const zkResult = await prover.prove(client, {
 
 この例の回路 `age-over-18` は、`age_bucket` が `adult` に等しいかを検査する想定です。実際の年齢は見ません — コミットされた正規化値とコミットメントを開くランダムネスのみを扱います。`prepare` が返す `commitments` オブジェクトには、マークルツリーに使用されるハッシュアルゴリズムを指定する `scheme` フィールド（デフォルト: `"poseidon"`）が含まれ、`root`、`leaves`、`randomness` が含まれます。
 
-## 独自回路の持ち込み
+## 回路は、選んで使う
 
-Lemma は組み込みの述語に限定しません。自作の ZK 回路を、スキーマ、公開入力、検証器、プリコンパイル済みアーティファクトに紐づけるメタデータとともに登録できます。現在の SDK が証明を生成できるのは、snarkjs の Groth16（BN254）と WHIR（KoalaBear）の回路です。
+回路は、確かめる条件の種類です。開発者が回路を書く必要はありません。Lemma が用意した回路から選び、`circuitId` を指定します。本人であること（`seal-identity-v2.2`）、任された上限の内にあること（`role-spend-limit-v1`）、登録したときから変わっていないこと（`data-commitment-v1.1`）などが、登録されています。
+
+用意された回路に無い条件は、Lemma が専用の回路を作ります。業務の条件を伺うところから、ご相談ください。現在の SDK が証明を生成できるのは、snarkjs の Groth16（BN254）と WHIR（KoalaBear）の回路です。
 
 SDK の `prover.prove` は `circuitId` からアーティファクトの場所を解決し、`wasm`/`zkey` をダウンロードし、ローカルで証明を生成します。witness を Lemma に送ることはありません。回路にアーティファクトが登録されていない場合は、ZK 証明ではなく SHA-256 のフォールバック値が返ります。
 
