@@ -26,7 +26,7 @@ Lemma Dashboard（[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.
 
 ### 1. サインイン（初回はGitHub OAuth）
 
-[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin) を開き、**Continue with GitHub** をクリックします。OAuthフローが新しい **scope**（テナント境界）と、それに紐づく最初のAPIキーを発行します。キーのシークレットは次画面で1度だけ表示されます。コピーし忘れた場合は、revokeして作り直すしかありません。
+[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin) を開き、**Continue with GitHub** をクリックします。初回のOAuthフローで、アカウントと **scope**（テナント境界）、それに紐づく最初のAPIキーが作られます。この最初のキーのシークレットは画面には表示されず、Seal Proof の入力欄に自動で入るよう、ブラウザに保存されます。SDKやHTTPクライアントで使うキーは、次の手順で新しく作ってください。
 
 2回目以降は **Seal Proof** が使えます。これはAPIキーを所有していることをGroth16 ZK証明でクライアント側だけで示す方式で、シークレットそのものはサーバに送りません。Sealはキーが既に存在している必要があるため、新規アカウントを作る経路としては使えません。新規はGitHub経由で行ってください。
 
@@ -34,17 +34,18 @@ Lemma Dashboard（[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.
 
 **API keys** タブを開きます。サインイン時に発行されたキーがすでに並んでいます。把握すべきは2点です。
 
-- **シークレットは1度しか表示されません。** *Create new key* を押してシークレットをコピーし、ページを離れてください。以降の一覧画面では、キー名と作成日時しか表示されません。シークレットの再表示はありません。
+- **シークレットは1度しか表示されません。** キーの名前を入れて *Create key* を押し、表示されたシークレットをコピーしてからページを離れてください。以降の一覧画面では、キー名・作成日時・最終利用日時・状態しか表示されません。シークレットの再表示はありません。
 - **Revokeは即時破壊的です。** revokeした瞬間に、そのキーは全環境で無効になります。ローテーションは「新キー作成 → デプロイ → 旧キーrevoke」の順で計画してください。
 
-キーはSDKや任意のHTTPクライアントからLemma APIを叩く際のbearer tokenとして使います。Gitに入れないようにしてください。
+キーはSDKや任意のHTTPクライアントからLemma APIを叩く際に、`x-api-key` ヘッダーで渡します（SDKはこの形で送ります。`Authorization: Bearer <key>` も受け付けます）。Gitに入れないようにしてください。
 
 ### 3. Reference — APIが受け付ける形式
 
 **Reference** タブを開きます。統合作業中はずっと開いておくページです。すべて読み取り専用で、以下が列挙されています。
 
+- **Concepts** — Dashboardが使う6つの名詞の定義。
 - **Supported chains** — オンチェーン検証が可能なネットワークごとのchain IDとexplorer URL。
-- **Cryptographic algorithms** — APIが受け付ける厳密な文字列です。証明は `groth16-bn254-snarkjs`、選択的開示は BBS+ on BLS12-381、発行者署名は ECDSA on secp256k1、ペイロード暗号化は ECIES（secp256k1 + HKDF-SHA256 + AES-256-GCM）、ハッシュは SHA-256 です。
+- **Cryptographic algorithms** — APIが受け付ける厳密な文字列です。証明は `groth16-bn254-snarkjs`、選択的開示は BBS+ on BLS12-381、発行者署名は ECDSA on secp256k1、ペイロード暗号化は ECIES（secp256k1 + HKDF-SHA256 + AES-256-GCM）、ハッシュは SHA-256 です（`docHash` は SHA3-256 で計算します）。
 - **Official libraries** — [`@lemmaoracle/sdk`](https://www.npmjs.com/package/@lemmaoracle/sdk)・[`@lemmaoracle/mcp`](https://www.npmjs.com/package/@lemmaoracle/mcp)・[`@lemmaoracle/parser`](https://www.npmjs.com/package/@lemmaoracle/parser) へのリンク。
 - **MCP config snippet** — そのまま貼れる `claude_desktop_config.json` ブロック。`YOUR_API_KEY` をstep 2で控えたキーに置き換えれば、MCPに対応するAIクライアントから検証済み属性が見えるようになります。
 
@@ -60,7 +61,7 @@ Lemma Dashboard（[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.
 
 **Usage** タブは、スコープのAPIリクエスト量グラフです。読み取り専用で、リクエストが溜まるにつれて更新されます。課金や rate limit を気にしはじめる前に状態を確認する用途で使ってください。
 
-これでUIは全部です。ここに無い操作はSDKまたは直接APIコールから行います。
+ほかに、公開リスティングを扱う **Marketplace** タブと、アカウントとscopeを確認する **Account** タブがあります。ここに無い操作はSDKまたは直接APIコールから行います。
 
 ## Concepts — Dashboardが使う6つの名詞
 
@@ -70,7 +71,7 @@ Lemma Dashboard（[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.
 
 あなたのテナント境界です。登録物（キー・スキーマ・回路・ドキュメント・証明）はすべて1つのscope IDに紐づきます。GitHubで新規サインインすると新しいscopeが作られます。
 
-scopeは明示的に登録するものではなく、DashboardでGitHub OAuthサインインした時点で自動的に作成されます。サインイン後の各ページのフッターにscope IDが表示されます。
+scopeは明示的に登録するものではなく、DashboardでGitHub OAuthサインインした時点で自動的に作成されます。サインイン後の各ページのフッターにはアカウントIDが表示され、scope IDは **Account** タブで確認できます。
 
 ### Schema（スキーマ）
 
@@ -82,7 +83,7 @@ scopeは明示的に登録するものではなく、DashboardでGitHub OAuthサ
 
 ### Generator（ジェネレータ）
 
-ドキュメント（rawDoc）を生成するスクリプトのメタデータです。入力仕様（`inputsSpec`）・出力仕様（`outputsSpec`）・ソースの所在（`source`）を記述します。実行は開発者のインフラで行われ、Lemmaは `generatorId` とそのハッシュをZKパブリックインプットとして検証に用います。
+ドキュメント（rawDoc）を生成するスクリプトのメタデータです。入力仕様（`inputsSpec`）・出力仕様（`outputsSpec`）・ソースの所在（`source`）を記述します。実行は開発者のインフラで行われます。回路がそう作られていれば、`generatorId` とそのハッシュをZKパブリックインプットに含めて検証に使えます。
 
 ### Document（ドキュメント）
 
@@ -98,4 +99,4 @@ scopeは明示的に登録するものではなく、DashboardでGitHub OAuthサ
 - **API仕様** — [`@lemmaoracle/sdk`](https://www.npmjs.com/package/@lemmaoracle/sdk) のREADME。関数名・fetchヘルパー・正確なペイロード形状の出典です。
 - **AIエージェント向けMCP** — Referenceタブに [`@lemmaoracle/mcp`](https://www.npmjs.com/package/@lemmaoracle/mcp) の設定スニペットがそのまま貼ってあります。Claude Desktopに入れれば、エージェントから検証済み属性が見えます。
 
-足りない情報があれば、[docsリポジトリ](https://github.com/lemmaoracle/posts/issues) に issue を立ててください。
+足りない情報があれば、[postsリポジトリ](https://github.com/lemmaoracle/posts/issues) に issue を立ててください。
