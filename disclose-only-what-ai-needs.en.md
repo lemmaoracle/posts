@@ -12,6 +12,8 @@ tags:
   - agent-security
 ---
 
+> This article explains how Lemma is designed. API calls may change; for the current shape, see the [`@lemmaoracle/sdk` README](https://www.npmjs.com/package/@lemmaoracle/sdk).
+
 ## The Selective Disclosure Problem
 
 A signed document contains many fields. A KYC record might include name, date of birth, address, nationality, ID number, and verification status. But a lending protocol only needs to know "is this person verified and not sanctioned?" — not their home address.
@@ -20,12 +22,14 @@ Without selective disclosure, you face a binary choice: share everything or shar
 
 ## How BBS+ Selective Disclosure Works
 
-Lemma uses BBS+ signatures as the default selective disclosure mechanism. The SDK's `disclose` module provides a complete BBS+ implementation:
+Lemma uses BBS+ signatures as the default selective disclosure mechanism. The SDK's `disclose` module provides functions to sign, disclose, and verify with BBS+:
 
 **Key generation and message preparation:**
 
 ```typescript
-import { disclose } from "@lemmaoracle/sdk";
+import { create, disclose } from "@lemmaoracle/sdk";
+
+const client = create({ apiKey: "YOUR_API_KEY" });
 
 // Generate BBS+ key pair
 const kp = await disclose.generateKeyPair();
@@ -58,31 +62,35 @@ const revealed = await disclose.reveal(client, {
   signature: signed.signature,
   messages,
   publicKey: signed.publicKey,
-  disclosedIndexes: [0], // index of "age:25" in messages array
+  indexes: [0], // index of "age:25" in the messages array (not the attribute name)
   header: signed.header,
 });
 // revealed.disclosed → { age: "25" }
 // revealed.proof → BBS+ selective disclosure proof
 
-// Wrap for spec compliance
-const sd = disclose.toSelectiveDisclosure(revealed);
-// sd.format → "bbs+", sd.disclosedAttributes → { age: "25" }, sd.proof → hex-encoded
+// Wrap for spec compliance (add the public key, header, and message count needed to verify)
+const sd = disclose.toSelectiveDisclosure(revealed, {
+  publicKey: signed.publicKey,
+  header: signed.header,
+  count: messages.length,
+});
+// sd.format → "bbs+", sd.attributes → { age: "25" }, sd.proof → hex-encoded
 ```
 
-The proof mathematically guarantees that `{ age: 25 }` is part of the document the issuer signed, without revealing any other field. The verifier never sees the full document.
+With this proof, a verifier can check with `disclose.verifyProof` that the `age` value is part of the document the issuer signed. No other field is disclosed, and the verifier does not need to see the full document.
 
 ## Provenance Survives Partial Views
 
 A common concern with selective disclosure is loss of context. If you only see one field, how do you know it is trustworthy?
 
-In Lemma, disclosed attributes carry full provenance:
+In Lemma, disclosed attributes carry provenance:
 
 - The issuer who signed the original document.
 - The schema that defines the attribute's type and normalization.
 - The proof that links the disclosed value to the original BBS+ signature.
-- The on-chain registry entry that anchors the document's existence.
+- The document's registration record (and, if anchored on-chain, its registry entry).
 
-Even a single disclosed field traces back to its origin through an unbroken chain of cryptographic evidence.
+Even a single disclosed field can be traced back to its origin through cryptographic evidence.
 
 ## Role-Based and Party-Specific Views
 
@@ -92,15 +100,15 @@ Different consumers need different views of the same document:
 - An age-gated service sees `{ age_bucket: "adult" }`.
 - An internal auditor sees `{ country: "JP", verification_date: "2026-01-15" }`.
 
-Each view is generated from the same signed document with a different `attributes` array passed to `disclose.reveal`. No separate copies of the data are created. No additional signing steps are needed.
+Each view is generated from the same signed document with a different `indexes` array passed to `disclose.reveal`. No separate copies of the data are created. No additional signing steps are needed.
 
 ## Future-Proof Design
 
-The SDK's `disclose` namespace is named for the function it performs, not the cryptographic scheme it uses. The initial implementation uses BBS+, but the API is designed to support SD-JWT and other mechanisms without changing the developer-facing interface. When you call `disclose.reveal`, you are expressing intent ("show only these fields") rather than choosing a specific algorithm.
+The SDK's `disclose` namespace is named for the function it performs, not the cryptographic scheme it uses. The current implementation uses BBS+. When you call `disclose.reveal`, you are expressing intent ("show only these fields") rather than choosing a specific algorithm.
 
 ### Complete BBS+ API
 
-The `disclose` module includes all necessary BBS+ operations:
+The `disclose` module includes the following BBS+ operations:
 
 - `generateKeyPair()`: Create BBS+ key pair (32-byte secret, 96-byte public)
 - `payloadToMessages()`: Convert attribute object to sorted "key:value" array
@@ -108,4 +116,5 @@ The `disclose` module includes all necessary BBS+ operations:
 - `verify()`: Verify BBS+ signature against issuer public key
 - `reveal()`: Generate selective disclosure proof for specific message indexes
 - `verifyProof()`: Verify selective disclosure proof
-- `toSelectiveDisclosure()`: Wrap `RevealOutput` into spec-compliant `SelectiveDisclosure` type
+- `toSelectiveDisclosure()`: Wrap `RevealOutput` and the signing context (public key, header, message count) into the spec-compliant `SelectiveDisclosure` type
+- `messagesToDisclosedMap()`: Utility to rebuild the disclosed attribute map
