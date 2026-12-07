@@ -26,7 +26,7 @@ The Lemma Dashboard at [dashboard.lemma.workers.dev](https://dashboard.lemma.wor
 
 ### 1. Sign in (GitHub OAuth, first time only)
 
-Open [dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin) and click **Continue with GitHub**. The OAuth flow creates a fresh **scope** (your tenant boundary) and a first API key bound to it. The raw secret of that key is shown only once on the next screen — copy it now, or you will need to revoke and re-create.
+Open [dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin) and click **Continue with GitHub**. The first OAuth flow creates your account, a **scope** (your tenant boundary), and a first API key bound to it. The secret of this first key is not shown on screen; it is stored in your browser so that it fills in the Seal Proof field automatically. For the SDK or an HTTP client, create a new key in the next step.
 
 Subsequent sign-ins can use **Seal Proof**: a Groth16 ZK proof that you hold an API key, generated client-side without sending the secret. Seal needs a key to exist already, so it cannot bootstrap a new account — that's what the GitHub path is for.
 
@@ -34,17 +34,18 @@ Subsequent sign-ins can use **Seal Proof**: a Groth16 ZK proof that you hold an 
 
 Open the **API keys** tab. The first key you created during sign-in is already listed. Two things to know:
 
-- **Secrets are shown once.** Hit *Create new key*, copy the secret, then leave the page. The list view from then on only shows the key name and creation timestamp — never the secret again.
+- **Secrets are shown once.** Enter a key name, hit *Create key*, and copy the secret before you leave the page. The list view from then on only shows the key name, creation time, last-used time, and status — never the secret again.
 - **Revoke is destructive.** Revoking immediately invalidates the key everywhere. Plan a rotation: create the new key, deploy it, then revoke the old one.
 
-Use the key as the bearer token for any API call your SDK or HTTP client makes against the Lemma API. Keep it out of version control.
+Pass the key in the `x-api-key` header on any call your SDK or HTTP client makes against the Lemma API (this is what the SDK sends; `Authorization: Bearer <key>` is also accepted). Keep it out of version control.
 
 ### 3. Reference — what the API accepts
 
 Open the **Reference** tab. This is the page you will keep open while integrating. It lists, all read-only:
 
+- **Concepts** — definitions of the six nouns the Dashboard uses.
 - **Supported chains** — chain IDs and explorer URLs for every network where on-chain verification is available.
-- **Cryptographic algorithms** — the exact strings the API accepts: `groth16-bn254-snarkjs` for proofs, BBS+ over BLS12-381 for selective disclosure, ECDSA on secp256k1 for issuer signatures, ECIES (secp256k1 + HKDF-SHA256 + AES-256-GCM) for payload encryption, SHA-256 for hashing.
+- **Cryptographic algorithms** — the exact strings the API accepts: `groth16-bn254-snarkjs` for proofs, BBS+ over BLS12-381 for selective disclosure, ECDSA on secp256k1 for issuer signatures, ECIES (secp256k1 + HKDF-SHA256 + AES-256-GCM) for payload encryption, SHA-256 for hashing (`docHash` is computed with SHA3-256).
 - **Official libraries** — links to [`@lemmaoracle/sdk`](https://www.npmjs.com/package/@lemmaoracle/sdk), [`@lemmaoracle/mcp`](https://www.npmjs.com/package/@lemmaoracle/mcp), and [`@lemmaoracle/parser`](https://www.npmjs.com/package/@lemmaoracle/parser).
 - **MCP config snippet** — a ready-to-paste `claude_desktop_config.json` block. Replace `YOUR_API_KEY` with the key from step 2 and AI clients that speak MCP will see your verified attributes.
 
@@ -60,7 +61,7 @@ Once you have registered something, the **Overview** tab is where you confirm it
 
 The **Usage** tab shows API request volume for your scope. The chart is read-only and updates as requests accumulate. Useful for sanity-checking before the request count starts mattering for billing or rate limits.
 
-That is the full UI. Anything not in those tabs is via SDK or direct API call.
+There is also a **Marketplace** tab for public listings and an **Account** tab for your account and scope. Anything not in those tabs is via SDK or direct API call.
 
 ## Concepts
 
@@ -70,7 +71,7 @@ These are the six nouns the Dashboard uses everywhere. None are vendor-specific 
 
 Your tenant boundary. Everything you register — keys, schemas, circuits, documents, proofs — lives under one scope ID. A new GitHub sign-in creates a new scope.
 
-You do not register a scope explicitly; it is created automatically the first time you sign in through GitHub OAuth on the Dashboard. The scope ID is shown in the footer of every signed-in page.
+You do not register a scope explicitly; it is created automatically the first time you sign in through GitHub OAuth on the Dashboard. The footer of every signed-in page shows your account ID; the scope ID is on the **Account** tab.
 
 ### Schema
 
@@ -82,7 +83,7 @@ A ZK circuit registered against a schema, addressable by circuit ID. Most circui
 
 ### Generator
 
-Metadata for a document generation script — it describes how to produce a rawDoc: inputs (`inputsSpec`), outputs (`outputsSpec`), and a source location (`source`). Execution happens on developer infrastructure, not on Lemma; the `generatorId` and its hash are treated as ZK public inputs for verification.
+Metadata for a document generation script — it describes how to produce a rawDoc: inputs (`inputsSpec`), outputs (`outputsSpec`), and a source location (`source`). Execution happens on developer infrastructure, not on Lemma. If a circuit is built to do so, the `generatorId` and its hash can be included in its ZK public inputs for verification.
 
 ### Document
 
@@ -98,4 +99,4 @@ A submitted ZK proof instance against a registered circuit, optionally tied to a
 - **API reference** — the [`@lemmaoracle/sdk`](https://www.npmjs.com/package/@lemmaoracle/sdk) README is the source of truth for functions, fetch helpers, and the exact payload shapes.
 - **MCP for AI agents** — the Reference tab carries the [`@lemmaoracle/mcp`](https://www.npmjs.com/package/@lemmaoracle/mcp) configuration; drop it into Claude Desktop and your agent can read verified attributes.
 
-If something is missing, please open an issue in the [docs repo](https://github.com/lemmaoracle/posts/issues).
+If something is missing, please open an issue in the [posts repo](https://github.com/lemmaoracle/posts/issues).

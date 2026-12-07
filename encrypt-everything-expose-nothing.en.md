@@ -12,6 +12,8 @@ tags:
   - rag
 ---
 
+> This article explains how Lemma is designed. API calls may change; for the current shape, see the [`@lemmaoracle/sdk` README](https://www.npmjs.com/package/@lemmaoracle/sdk).
+
 ## The Problem with Raw Data in AI Pipelines
 
 Most AI systems ingest documents in plaintext. The moment a PDF, JSON record, or API response enters a RAG pipeline, every field — names, addresses, salaries, diagnoses — becomes readable by the model, the embedding store, and anyone with database access.
@@ -20,34 +22,37 @@ This is not a theoretical risk. A single misconfigured vector store can expose m
 
 ## How Lemma Encrypts Documents
 
-Every document is encrypted on the client by `@lemmaoracle/sdk` **before** it enters the system. Lemma's servers never receive the original — plaintext or ciphertext — and never decrypt anything.
+Documents are encrypted on the client with `encrypt` from `@lemmaoracle/sdk` **before** they enter the system. `encrypt` makes no network call; it runs locally. The private key needed to decrypt stays with the Holder and is never sent to Lemma's servers.
 
-1. The Holder's public key is obtained (derived from a DID or wallet).
+1. The Holder's public key (compressed secp256k1) is obtained.
 2. A shared key `K_doc` is derived via ECDH + HKDF as a hybrid encryption key.
 3. The raw document is encrypted with AES-256-GCM to produce `encryptedDoc`.
-4. The encrypted blob is stored off-chain on IPFS or Ceramic, yielding a `cid`.
+4. A `cid` (CIDv1) is computed from the encrypted blob. Storing the blob itself (on IPFS or elsewhere) is up to your application.
 5. A `docHash = SHA3-256(encryptedDoc)` is computed and used as the on-chain primary key.
 
-From this point forward, Lemma handles only two identifiers: `docHash` and `cid`. The plaintext is never reconstructed on the server side. The `encrypt` function returns the `algorithm` used (default: `"aes-256-gcm"`) alongside `docHash`, `cid`, and `encryptedDocBase64`, so the Holder can record it for later decryption.
+From this point forward, operations revolve around two identifiers: `docHash` and `cid`. The server holds no decryption key, so it cannot recover plaintext from the ciphertext. If you pass `attributes` at registration, only those attributes reach the server. The `encrypt` function returns the `algorithm` used (default: `"aes-256-gcm"`) alongside `docHash`, `cid`, and `ciphertext`, so the Holder can record it for later decryption.
 
 ```typescript
-import { encrypt } from "@lemmaoracle/sdk";
+import { create, encrypt } from "@lemmaoracle/sdk";
+
+const client = create({ apiKey: "YOUR_API_KEY" });
 
 const enc = await encrypt(client, {
   payload: rawDoc,
   holderKey: holderPubKey,
+  algorithm: "aes-256-gcm", // optional — defaults to "aes-256-gcm"
 });
-// enc.docHash → on-chain primary key
-// enc.cid    → IPFS/Ceramic storage reference
-// enc.encryptedDocBase64 → Base64-encoded encrypted document
-// enc.algorithm → Encryption algorithm used (e.g., "aes-256-gcm")
+// enc.docHash    → document hash (on-chain primary key)
+// enc.cid        → CID of the encrypted document (computed locally)
+// enc.ciphertext → Base64-encoded encrypted document
+// enc.algorithm  → encryption algorithm used (e.g., "aes-256-gcm")
 ```
 
 ## What AI Actually Sees
 
-An AI agent querying Lemma never receives raw fields. Instead, it receives **verified attributes** — typed, proven facts with full provenance metadata. The raw document stays encrypted; the AI works with the output of ZK proofs and selective disclosure.
+An AI agent querying Lemma never receives raw fields. Instead, it receives **verified attributes** — typed, proven facts with provenance metadata. The raw document stays encrypted; the AI works with the output of ZK proofs and selective disclosure.
 
-This means your RAG pipeline can answer "is this user over 18?" without ever seeing their date of birth, address, or government ID number.
+This means your RAG pipeline can answer "is this user over 18?" without seeing their date of birth, address, or government ID number.
 
 ## Why docHash and CID Are Enough
 
@@ -59,8 +64,8 @@ Together, these two values give Lemma everything it needs to:
 - Link ZK proofs and selective disclosure back to a specific document.
 - Allow authorized holders to retrieve and decrypt when needed.
 
-No raw content ever crosses the trust boundary.
+Raw content never has to leave the trust boundary in plaintext.
 
 ## When to Use This
 
-Encrypt-first is the default in Lemma — you do not opt into it. Every call to `encrypt()` produces a `docHash`/`cid` pair, and every subsequent operation (commit, prove, disclose, register) references these identifiers rather than the plaintext. If your application handles PII, financial records, medical data, or any document that should not be readable by intermediaries, this is the foundation everything else builds on.
+Encrypt-first is the standard flow in Lemma. Every call to `encrypt()` produces a `docHash`/`cid` pair, and subsequent operations (registering, submitting proofs) reference these identifiers. If your application handles PII, financial records, medical data, or any document that should not be readable by intermediaries, this is the foundation everything else builds on.
