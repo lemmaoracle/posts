@@ -35,7 +35,7 @@ const { results, hasMore } = await attributes.query(client, {
   proof: { required: true, type: "zk-snark" }, // type: "zk-snark" | "opaque"
   targets: {
     schemas: ["user-kyc-v1"],
-    chainIds: [8453], // ← オプション: チェーン ID でフィルター（8453 は Base）
+    chainIds: [10143], // ← オプション: チェーン ID でフィルター（10143 は Sandbox の Monad Testnet）
   },
 });
 ```
