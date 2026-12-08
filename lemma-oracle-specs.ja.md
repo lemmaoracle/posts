@@ -307,7 +307,7 @@ const { results, hasMore } = await attributes.query(client, {
   proof: { required: true, type: "zk-snark" }, // type: "zk-snark" | "opaque"
   targets: {
     schemas: ["user-kyc-v1"],
-    chainIds: [10143], // ← オプション: チェーン ID でフィルター（10143 は Sandbox の Monad Testnet）
+    chainIds: [8453], // ← オプション: チェーン ID でフィルター（8453 は本番の Base。Sandbox は 10143 の Monad Testnet）
   },
 });
 ```
