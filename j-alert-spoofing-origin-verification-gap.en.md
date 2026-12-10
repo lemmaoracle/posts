@@ -15,6 +15,8 @@ tags:
   - cybersecurity
   - infrastructure
 relatedLinks:
+  - label: "When a bank-detail change arrives from a real address, how do you check it before paying?"
+    href: "https://lemma.frame00.com/blog/account-change-from-a-real-address/"
   - label: "What authenticity means — verifying data, content and AI through provenance"
     href: "https://lemma.frame00.com/authenticity/"
   - label: "The last layer left in AI-era cyber defense"
@@ -67,6 +69,8 @@ When you hand work to an AI, designing these checks as separate things helps bus
 | Whether it changed in transit       | Was the account number altered after signing?           | Verification of tampering, via signatures or similar    |
 | Whether they may instruct it        | Is this person allowed to request the change?           | A check against authority and approval rules            |
 | Whether the content may be acted on | Is the new account right, and the effective date sound? | A business-side check, with human approval where needed |
+
+For the case where the supplier's mailbox itself has been taken over, see [When a bank-detail change arrives from a real address, how do you check it before paying?](https://lemma.frame00.com/blog/account-change-from-a-real-address/), which works through a real incident.
 
 Beyond adopting signatures, you also have operational decisions: how a counterparty is bound to a key, how a leaked key is revoked, how a replayed old notice is spotted.
 
