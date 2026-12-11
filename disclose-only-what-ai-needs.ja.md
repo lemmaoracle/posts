@@ -10,6 +10,9 @@ tags:
   - privacy
   - provenance
   - agent-security
+relatedLinks:
+  - label: "RAG の要約で、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
+    href: "https://lemma.frame00.com/ja/blog/rag-summary-access-control/"
 ---
 
 > この記事は、Lemma の考え方を説明するものです。API の呼び方は、変わることがあります。最新の形は [ドキュメント](/ja/docs/) を見てください。
@@ -101,6 +104,8 @@ Lemma では、開示された属性は来歴を伴います：
 - 内部監査人は `{ country: "JP", verification_date: "2026-01-15" }` を見る。
 
 各ビューは同じ署名済みドキュメントから、`disclose.reveal` に異なる `indexes` 配列を渡すことで生成されます。データの別コピーは作成されず、追加の署名手順も不要です。
+
+開示された事実を LLM に渡す前に何を検証するかは、[RAG の要約で、アクセス権はどこへ消えるのか](https://lemma.frame00.com/ja/blog/rag-summary-access-control/)で、動くコードとあわせて説明しています。
 
 ## 将来を見据えた設計
 
