@@ -1,121 +1,139 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.10"
+date: "2026.12.11"
 category: "Industry"
 audience: business
+industries: [finance, supply-chain]
+coverPhoto: /assets/covers/account-change-from-a-real-address.jpg
 section: "Essays"
-title: "When a bank-detail change arrives from a real address, how do you check it before paying?"
-cover: "assets/cover-industry.png"
-abstract: "When a supplier's mailbox is taken over, a request to change payment details arrives from the real address, over the real route. Walking through case 7 of IPA's business email compromise reports, this essay explains why login protection and mail authentication do not stop it, and what a layer that checks the request itself before execution can do. No check covers everything, and we set out those limits too."
+title: "Did they really ask for that account change? — What a mailbox takeover tells us about proving a request"
+abstract: "When a supplier's mailbox is taken over, a request to change bank details arrives from a genuine address. Starting from a business email compromise case published by Japan's IPA, we set out what mail authentication and login protection confirm, and what they leave open. We then walk through a design that uses a zero-knowledge proof to verify, before execution, that a registered contact made this request in a role entrusted to them — and where that design stops."
 tags:
   - business-email-compromise
   - impersonation
   - pre-execution-check
-  - account-change
+  - zk-proof
   - cybersecurity
 relatedLinks:
-  - label: "Impersonation — stop look-alike requests right before they run"
+  - label: "Impersonation (use case)"
     href: "https://lemma.frame00.com/solutions/impersonation/"
   - label: "Who did this information come from? — J-Alert and proof of origin for AI"
     href: "https://lemma.frame00.com/blog/j-alert-spoofing-origin-verification-gap/"
   - label: "The last layer left in AI-era cyber defense"
     href: "https://lemma.frame00.com/blog/detection-is-not-proof/"
+  - label: "Proof-as-Auth: Sign In Without Sending Your Key"
+    href: "https://lemma.frame00.com/blog/proof-as-auth-sign-in-without-sending-your-key/"
 ---
 
-## If the address is real, is the request real?
+## If the address is real, did that person make the request?
 
-Your usual contact at a supplier writes from their usual address: "Our bank account has changed." The name matches the address, and the message reads as the next step in an ongoing thread.
+Your usual contact at a supplier writes from their usual address: "Our bank account has changed." It reads as the next message in the thread. Nothing about the name or the address looks wrong.
 
-There is almost nothing to make you suspicious. And if the supplier's mailbox has been taken over, the request is fake.
+One thing is still unconfirmed. Did that person actually write it?
 
-Mail that claims a known name from the wrong address can be filtered out by mail settings before it reaches anyone. What gets through is a request sent from the real address. This essay follows one such case.
+In [our piece on the J-Alert report](https://lemma.frame00.com/blog/j-alert-spoofing-origin-verification-gap/), we asked how a receiver can establish where information came from. This time we go one step further. When the account is genuine but someone else is operating it, what should the receiving side base its decision on?
 
-## The case: a bank-detail change from the supplier's own account
+## What happened in the case IPA published
 
-Case 7 of the business email compromise (BEC) reports published by IPA, Japan's Information-technology Promotion Agency, in May 2024 took place between November and December 2023, between a Japanese company (the payer) and an overseas supplier (the payee). The loss exceeded ten million yen.
+In May 2024, Japan's Information-technology Promotion Agency (IPA) published [detailed case 7](https://www.ipa.go.jp/security/bec/hjuojm0000003c8r-att/bec_case7.pdf) in its series on business email compromise (Japanese). It took place between November and December 2023, between a company in Japan (the payer) and an overseas supplier (the payee). The loss exceeded ten million yen.
 
-It unfolded like this:
+The account taken over belonged to a product contact at the supplier who was copied on the thread. IPA infers that the attacker read the correspondence from there. The first message asked when payment was scheduled. About a week before the payment date came a request to change the destination account, citing an audit and attaching a document with the new details. The supplier's other staff on CC had been swapped for fake addresses on a domain one character off. After the transfer, a reply arrived from that fake domain under the accounting contact's name, and the genuine inquiry went unnoticed for longer.
 
-1. The attacker is believed to have broken into a supplier employee's mailbox and read the correspondence about the deal.
-2. The first message was not about bank details. It asked when payment was scheduled.
-3. About a week before the payment date, the attacker asked for the destination account to be changed, attaching a forged request form.
-4. To delay discovery, mail was also sent under the same name from a look-alike domain, steering replies to the fake side.
+IPA believes the change request itself was sent from the supplier's legitimate account. Neither the sender's address nor the thread gave the payer an easy way to see that someone else had written it.
 
-IPA believes the request came from the supplier's legitimate account. It also notes that the supplier's employee may not have noticed the takeover because forwarding or deletion rules had been planted in the mailbox.
+## Mail authentication and login protection answer different questions
 
-## Why neither login protection nor mail settings stop it
+IPA's report does not say which defenses the two companies had in place. Here is what common measures confirm.
 
-From the receiving side, there is almost nothing wrong with this request.
+| Measure                              | What it confirms                                       | When the supplier's account is taken over              |
+| ------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| SPF, DKIM, DMARC                     | Whether the mail was sent from that domain             | Passes, because the legitimate account sent it         |
+| The payer's multi-factor login       | Whether your own people may enter your own accounts    | Not involved; it was the supplier that was entered     |
+| Detection of unusual mail or actions | Whether anything differs from normal                   | Hard to spot on the usual account over the usual route |
+| Calling back a number on file        | Whether the person confirms it over a separate channel | Effective, though every request takes someone's time   |
 
-| What is checked                      | Result in this case | Why it did not stop                            |
-| ------------------------------------ | ------------------- | ---------------------------------------------- |
-| Sender domain (SPF, DKIM, DMARC)     | Passes              | Sent from the legitimate account               |
-| Name and address mismatch            | None                | The address itself is real                     |
-| Thread and timing                    | Consistent          | Written as a continuation of the stolen thread |
-| Your own login protection (MFA etc.) | Not involved        | The account taken over was the supplier's      |
+Each has its role. But the first three look at accounts and routes, not at the request itself. Japan's National Police Agency [advises confirming by a means other than email](https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html) because the only way to ask the person directly lies outside email.
 
-Login protection answers one question: may this person enter this account? No layer checks whether each request sent from that account reflects the registered person's intent, within the role they were given.
+Calling back is still the central measure. The question is whether the same confirmation can happen on every request, without resting on one employee's memory and time.
 
-Detection and monitoring exist to find suspicious behaviour. When a plausible request arrives from a legitimate account over a legitimate route, there is nothing for detection to catch. What is missing is a layer in front of detection: a pre-execution check on the request itself.
+## Four separate questions about the request itself
 
-In IPA's "10 Major Security Threats 2026", business email compromise is ranked tenth among threats to organisations.
+"Did they really ask for this?" becomes easier to handle once it is split up.
 
-## Checks you can put in place now
+| What to confirm                        | For a bank-detail change                              | How                                          |
+| -------------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
+| Is it the registered person?           | Did a contact registered in advance make the request? | Proof of holding the registered key          |
+| Is it their role to ask?               | Has that contact been entrusted with account changes? | A match against the registered role          |
+| Is the approval for this request?      | Is it reused from another request, or from last time? | Binding to a per-request number and deadline |
+| Is the content right for the business? | Do the reason and the effective date make sense?      | Confirmation by a person                     |
 
-Japan's National Police Agency advises that when you receive an email asking for a transfer, you confirm with the named party by a means other than email. In light of case 7, three rules are worth agreeing in advance:
+A digital signature can also confirm that the sender holds a registered key, and that the content has not changed since signing. To check the role, or when the person was registered, the receiver needs the registration details as well. Lemma uses a zero-knowledge proof here, so that the first three questions can be verified together without receiving those details.
 
-- Never confirm a bank-detail change by replying to the email. The person reading the reply may be the attacker. Use a phone number or contact you already had on file.
-- Do not pay a change made just before the payment date until it has been confirmed. Urgency is the method; a rule decided in advance removes the hesitation.
-- If two messages arrive under the same name, compare the addresses. Look-alike domains are used to delay discovery.
+## Attaching a proof to the request
 
-All three rest on the same idea: confirm using what you already knew, not what the message tells you.
+Lemma publishes a circuit for bank-detail changes, [account-change-v1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change). A circuit is the definition of a computation that confirms "these conditions are met" without showing the values the conditions were checked against.
 
-## Confirmations can be imitated too
+The supplier's contact registers once. The key used for proofs is created inside their browser at that point. It is sent neither to the payer nor to Lemma; what goes into the payer's registry is a value computed from the key and the role.
 
-A gap remains.
+To request a change, the contact creates a proof on their own device. It passes only when all of the following hold.
 
-If the payer emails the supplier to ask "Did this change really come from you?", the wording, reference number and link in that email can be imitated, as with any email. To the supplier, a real confirmation and a fake one look the same. And when the supplier's mailbox itself has been taken over, as in case 7, the attacker can write the reply.
+- The contact is in the payer's registry and holds the registered key.
+- The registered role matches the role required to change bank details.
+- Registration was complete when the request was received. A key registered afterwards cannot produce a proof for that request.
+- The holder name on the new account matches the registered name of the supplier. Even with a leaked key, no proof can be made for an account under a different name.
+- The proof is bound to a number the payer issued for this request, and to its deadline.
 
-A phone call helps, but it is still a conversation between people. It is hard to be sure the number was never swapped, or that the person who answered is the one entrusted with the change.
+Taking over a mailbox does not yield the key. A request whose address and thread look genuine can still be told apart before execution, because it arrives with no valid proof.
 
-## Attach a proof to the request
+Technically, the proof is Groth16 over BN254, the circuit is written in Circom, and the registry is a Merkle tree of Poseidon hashes. The contact's key, the registered name, and the old and new account details are all private inputs to the circuit.
 
-Lemma adds something to check outside the email: the requester attaches a proof to the request, made with a key they registered.
+### Why even a hash of the account number stays private
 
-The supplier's contact registers once, as the person in charge. The key used to create proofs is kept in that person's browser and never leaves their hands; it is never sent by email. When they request a bank-detail change, they create a proof with that key and attach it to the request.
+The values used for verification do not include the account number. They do not include its hash either — the fixed-length value computed from it.
 
-A single proof shows three things at once (circuit account-change-v1):
+A hash cannot be run backwards. But an account number has a fixed number of digits. Once the bank and branch are known, an attacker can compute the hash of every possible number and compare, until the original turns up.
 
-- This is the registered contact (authentication).
-- They hold the role allowed to change payment details (authorization).
-- This is the content of the request (the proof is bound to it; altering the request in transit makes it fail).
+So a single-use random value is mixed in for each request, and only the result leaves the proof. Only the payer, who holds both that random value and the account details, can match it against the actual account.
 
-The payer's system verifies the proof right before execution and lets only what passes go ahead. Taking over a mailbox does not give the attacker the key in the contact's browser. Even with a real address and a real-looking thread, no proof means the payment stays stopped.
+## "The proof is valid" and "this payment may go ahead" are two decisions
 
-The proof uses zero-knowledge proofs. What reaches Lemma is the proof and values used for matching. The verifying side can check it free of charge, with no key and no account.
+Proofs can be verified through [the Lemma API](https://lemma.frame00.com/solutions/impersonation/). It is free, and needs no key and no account.
+
+What comes back, though, answers only whether the proof is valid. A proof used for an earlier change is still a valid proof when someone sends it again. When you build this in, the payer's system also confirms two things.
+
+- That the number, deadline and registry value inside the proof are the ones you issued for this request. A number that has been used once is not accepted again.
+- That the account you are about to register is the one bound to the proof. Recompute the value with the random number mixed in, and compare it with the one in the proof.
+
+Verify the proof, then match it to your own request, and let only what passes both go ahead. If you decide in advance that anything else is held and confirmed by calling the number on file, your callbacks can concentrate on the requests that stopped.
 
 ## What a proof cannot confirm
 
-This layer has limits as well:
+A proof that passes does not tell you the following.
 
-- If the registered contact, of their own will, sends the wrong account, the proof is valid and the content is wrong. Whether the content makes business sense needs a separate check.
-- If the contact's own device is compromised and the key is used, verifying the proof alone cannot tell this apart from a legitimate action. A procedure for revoking keys, and approval thresholds by amount, need to be decided alongside it.
-- If the initial registration is fake, every later proof points to a fake person. Register contacts only after confirming them through contact details you already had.
+- Whether the content is right. If the contact was deceived into asking for the change, the proof still passes.
+- Whether it was the contact who used the key. If their device is taken over, it cannot be told apart from their own action. The name match still applies, but you need a separate procedure for revoking keys.
+- Whether the first registration was right. If a false contact was registered, later proofs pass as that contact's.
+- Whether the account exists. That has to be confirmed with information from the bank.
 
-A proof does not remove the need to confirm. It turns "confirm using what you already knew" into something a machine can check on every request.
+Instead of doubting every email, you become strict about the first registration and about how keys are kept. With a proof, that is where the attention goes.
 
-## Use it from a screen, or build it into your systems
+## Five things to check before the next payment date
 
-For bank-detail changes and transfer instructions, Proof Gate, an option in CLUBS, works from the screen today. When the destination differs from the last payment, or is new, the payment stops before approval and does not proceed until the supplier's proof, or confirmation through registered contact details, is in place.
+Some of this can start before any proof is built in.
 
-To protect other actions, such as permission changes or AI agent operations, the same verification can be built into your systems through the API. The architecture is on the [impersonation](https://lemma.frame00.com/solutions/impersonation/) page.
+- List who may change bank details. For each supplier, decide whose requests you will accept.
+- Register the contact details you will confirm with before a request arrives. Do not use a number written in the email.
+- Decide how to handle changes that arrive just before a payment date. If the rule is that neither the old nor the new account is paid until it is confirmed, pressure to hurry changes nothing.
+- Decide where to stop. Choose one point — when the account record is changed, or when the transfer is approved — that cannot be passed until confirmation is done.
+- Keep a record. Tie the request, the person who confirmed it and the result to one number, in [a form that can be verified later](https://lemma.frame00.com/blog/mcp-tool-call-audit-trail/).
 
-A request from a real address is not necessarily a real request. Check the request itself before it runs. If you are deciding where in your operations that layer belongs, we start by hearing which actions you want to stop: [get in touch](https://tally.so/r/xX0VYv).
+For heads of accounting and finance, teams that manage supplier records, and developers preparing to hand payments to AI agents: which confirmation belongs in front of which action? We can work through it from your actual operations in [a conversation with our team](https://tally.so/r/xX0VYv). For a version you use from a screen, we are taking early inquiries about [Proof Gate](https://clubs.place/proof-gate), an option in CLUBS (Japanese).
+
+Models change. Proofs remain.
 
 Built for decisions that matter.
 
 ## Resources
 
-- Business Email Compromise (BEC) detailed case 7: a supplier's mail account taken over and used to send fraudulent mail (16 May 2024, Japanese) — [IPA](https://www.ipa.go.jp/security/bec/hjuojm0000003c8r-att/bec_case7.pdf)
-- 10 Major Security Threats 2026 (29 January 2026, Japanese) — [IPA](https://www.ipa.go.jp/security/10threats/10threats2026.html)
+- Business Email Compromise (BEC), detailed case 7 (16 May 2024, Japanese) — [IPA](https://www.ipa.go.jp/security/bec/hjuojm0000003c8r-att/bec_case7.pdf)
 - Beware of business email compromise (Japanese) — [National Police Agency](https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html)

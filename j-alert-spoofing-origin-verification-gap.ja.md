@@ -15,7 +15,7 @@ tags:
   - cybersecurity
   - infrastructure
 relatedLinks:
-  - label: "本物のアドレスから届く「口座変更」を、実行の前にどう確かめるか"
+  - label: "その口座変更は、本人が頼んだものか — メール乗っ取りの事例から考える依頼の証明"
     href: "https://lemma.frame00.com/ja/blog/account-change-from-a-real-address/"
   - label: "真正性とは — データ・コンテンツ・AIの「本物である」を来歴で検証する"
     href: "https://lemma.frame00.com/ja/authenticity/"
@@ -66,7 +66,7 @@ AIに業務を任せるときは、次の確認を分けて設計すると、担
 | 指示する権限があるか     | その担当者が変更を指示してよいか     | 権限・承認ルールとの照合           |
 | 内容を業務に使ってよいか | 変更先が正しく、適用日も妥当か       | 業務上の確認、必要に応じた人の承認 |
 
-取引先のメールアカウントそのものが乗っ取られた場合の振込先変更は、[本物のアドレスから届く「口座変更」を、実行の前にどう確かめるか](https://lemma.frame00.com/ja/blog/account-change-from-a-real-address/)で、実際の事例をもとに扱っています。
+取引先のメールアカウントそのものが乗っ取られた場合の振込先変更は、[その口座変更は、本人が頼んだものか — メール乗っ取りの事例から考える依頼の証明](https://lemma.frame00.com/ja/blog/account-change-from-a-real-address/)で、実際の事例をもとに扱っています。
 
 署名の導入に加え、相手と鍵をどう結び付けるか、鍵が漏えいしたらどう無効にするか、古い通知の再送をどう見分けるかも運用として決める必要があります。
 
