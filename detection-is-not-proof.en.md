@@ -16,6 +16,8 @@ tags:
   - agent-security
   - pre-execution-attestation
 relatedLinks:
+  - label: "Did they really ask for that account change? — What a mailbox takeover tells us about proving a request"
+    href: "https://lemma.frame00.com/blog/account-change-from-a-real-address/"
   - label: "Who did this information come from? — J-Alert and proof of origin for AI"
     href: "https://lemma.frame00.com/blog/j-alert-spoofing-origin-verification-gap/"
   - label: "An audit trail for MCP tool calls that anyone can check afterwards"
