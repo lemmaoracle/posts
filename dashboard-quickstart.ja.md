@@ -1,6 +1,6 @@
 ---
 slug: dashboard-quickstart
-title: "Lemma Dashboard — 5分クイックスタート"
+title: "5分クイックスタート：ログインして、最初の API キーを作る"
 date: "2026.05.21"
 category: Technical
 audience: technical
@@ -12,15 +12,15 @@ tags:
   - x402
   - provenance
 relatedLinks:
-  - label: "Dashboard"
-    href: "https://dashboard.lemma.workers.dev/dashboard"
+  - label: "Lemma Dashboard"
+    href: "https://dashboard.lemma.workers.dev/signin"
   - label: "@lemmaoracle/sdk (npm)"
     href: "https://www.npmjs.com/package/@lemmaoracle/sdk"
   - label: "用語集"
     href: "/ja/glossary/"
 ---
 
-Lemma Dashboard（[dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/dashboard)）は、ご自身のスコープ配下にあるAPIキー・公開リスティング・登録済みリソースを操作する場所です。このガイドでは各タブが何をするかをひと通り押さえ、5分で全体像をつかむことを目的としています。ZK証明・HTTP 402決済フロー・BBS+選択的開示の概念は、すでにご存知である前提で書いています。初めて触れる用語があれば、先に[用語集](/ja/glossary/)に目を通してください。
+[Lemma Dashboard](https://dashboard.lemma.workers.dev/signin) は、ご自身のスコープ配下にあるAPIキー・公開リスティング・登録済みリソースを操作する場所です。このガイドでは各タブが何をするかをひと通り押さえ、5分で全体像をつかむことを目的としています。ZK証明・HTTP 402決済フロー・BBS+選択的開示の概念は、すでにご存知である前提で書いています。初めて触れる用語があれば、先に[用語集](/ja/glossary/)に目を通してください。
 
 ## 5分UIツアー
 
