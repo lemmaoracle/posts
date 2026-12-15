@@ -1,6 +1,6 @@
 ---
 slug: dashboard-quickstart
-title: "Lemma Dashboard — 5-minute Quickstart"
+title: "5-minute Quickstart: sign in and create your first API key"
 date: "2026.05.21"
 category: Technical
 audience: technical
@@ -12,15 +12,15 @@ tags:
   - x402
   - provenance
 relatedLinks:
-  - label: "Dashboard"
-    href: "https://dashboard.lemma.workers.dev/dashboard"
+  - label: "Lemma Dashboard"
+    href: "https://dashboard.lemma.workers.dev/signin"
   - label: "@lemmaoracle/sdk on npm"
     href: "https://www.npmjs.com/package/@lemmaoracle/sdk"
   - label: "Glossary"
     href: "/glossary/"
 ---
 
-The Lemma Dashboard at [dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/dashboard) is where you manage the API keys, listings, and registered resources that live under your scope. This guide walks through what each tab does so you can get oriented in five minutes. It assumes you know what a ZK proof is, what an HTTP 402 payment flow looks like, and what BBS+ selective disclosure buys you — if any of that is new, read the [Glossary](/glossary/) first.
+The [Lemma Dashboard](https://dashboard.lemma.workers.dev/signin) is where you manage the API keys, listings, and registered resources that live under your scope. This guide walks through what each tab does so you can get oriented in five minutes. It assumes you know what a ZK proof is, what an HTTP 402 payment flow looks like, and what BBS+ selective disclosure buys you — if any of that is new, read the [Glossary](/glossary/) first.
 
 ## The 5-minute UI tour
 

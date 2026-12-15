@@ -13,7 +13,7 @@ tags:
   - zk-proof
   - verifiable-ai
 relatedLinks:
-  - label: "Lemma Dashboard — a five-minute quick start"
+  - label: "Five-minute quick start"
     href: "https://lemma.frame00.com/blog/dashboard-quickstart/"
   - label: "@lemmaoracle/sdk (npm)"
     href: "https://www.npmjs.com/package/@lemmaoracle/sdk"
