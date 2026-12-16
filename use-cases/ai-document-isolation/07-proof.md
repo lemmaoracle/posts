@@ -3,7 +3,7 @@ title: "What Lemma cryptographically guarantees"
 ---
 
 
-- The docHash of facts/attributes the AI referenced, and their source version
-- Proof that it "used only this fact, not the raw data"
+- The docHash of facts/attributes passed to the AI, and their source version
+- Proof that each fact passed is part of a record signed by its issuer
 - The reference's cryptographic identity, unchanged after model updates
 - A trail that governance, audit, and third parties verify independently — without disclosing data
