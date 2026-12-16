@@ -25,7 +25,7 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/blog/j-alert-spoofing-origin-verification-gap/"
   - label: "AI 時代のサイバー防衛に残された、最後の層"
     href: "https://lemma.frame00.com/ja/blog/detection-is-not-proof/"
-  - label: "RAG の要約で、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
+  - label: "AI の要約をチームに共有すると、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
     href: "https://lemma.frame00.com/ja/blog/rag-summary-access-control/"
 ---
 

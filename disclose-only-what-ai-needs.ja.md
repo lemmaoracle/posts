@@ -11,7 +11,7 @@ tags:
   - provenance
   - agent-security
 relatedLinks:
-  - label: "RAG の要約で、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
+  - label: "AI の要約をチームに共有すると、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
     href: "https://lemma.frame00.com/ja/blog/rag-summary-access-control/"
 ---
 
