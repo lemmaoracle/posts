@@ -2,7 +2,7 @@
 title: "Identity checks for sign-up and account opening (KYC)"
 published: 2026-05-07
 updated: 2026-12-17
-abstract: "The issuer that has completed the identity check signs the result. The recipient can check that the required conditions are met, without receiving a name or date of birth."
+abstract: "The issuer that has completed the identity check signs the result. The company that asked can check that the required conditions are met, without receiving a name or date of birth."
 thesis: "Declared ≠ verified"
 pillar: regulatory-attribute-proof
 industries:
@@ -25,4 +25,4 @@ relatedUseCases:
 
 # Identity checks for sign-up and account opening (KYC)
 
-The issuer that has completed the identity check signs the result. The recipient can check that the required conditions are met, without receiving a name or date of birth.
+The issuer that has completed the identity check signs the result. The company that asked can check that the required conditions are met, without receiving a name or date of birth.
