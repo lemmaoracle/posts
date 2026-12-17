@@ -1,14 +1,14 @@
 ---
-title: "サプライチェーン ESG"
+title: "CBAM・EUDR で求められる記録"
 published: 2026-05-07
-updated: 2026-08-07
-abstract: "CBAM・EUDR・DPP への適合を、サプライヤ属性の暗号的な連鎖で証明します。仕入価格や契約条件などの営業秘密を守りながら、規制適合を検証できます。"
+updated: 2026-12-17
+abstract: "排出量や原産地などの項目に、算定や検証をした側が署名します。輸入や調達をする側は、仕入先の原価や取引量を受け取らずに、必要な項目だけを確かめられます。"
 thesis: "申告される ≠ 証明される"
 pillar: regulatory-attribute-proof
 industries:
   - mfg
   - sc
-cardSummary: "CBAM・EUDR 等への適合を、営業秘密を守りながらサプライヤ属性の連鎖で証明できます。"
+cardSummary: "排出量や原産地などの項目に、算定や検証をした側が署名します。"
 targetVerticals:
   - 製造業（CBAM）
   - 林業・木材（EUDR）
@@ -21,13 +21,15 @@ tags:
   - supply-chain
 relatedUseCases:
   - supply-chain-component-provenance
-  - kyc-aml-selective-disclosure
+  - supplier-credential-verification
+  - counterparty-screening
+scenes:
+  - title: "CBAM（炭素国境調整）"
+    text: "製品ごとの排出量を、生産データを渡さずに示す。"
+  - title: "EUDR（森林破壊防止）"
+    text: "原産地と伐採の時期を、取引先の一覧を渡さずに示す。"
 ---
 
-# ユースケース: サプライチェーン ESG
+# CBAM・EUDR で求められる記録
 
-## テーゼ
-
-**申告される ≠ 証明される**
-
-CBAM・EUDR・DPP（デジタル製品パスポート）は炭素排出・労働条件・原産地の証明を求めますが、現状は自己申告と紙のサプライヤ書類に依存します。多階層を遡る検証は事実上不可能で、規制対応はリスクと工数の塊になります。Lemmaは各サプライヤの発行属性を署名付きで連鎖させ、データを開示せずに規制適合を証明する経路を作ります。
+排出量や原産地などの項目に、算定や検証をした側が署名します。輸入や調達をする側は、仕入先の原価や取引量を受け取らずに、必要な項目だけを確かめられます。

@@ -1,13 +1,13 @@
 ---
-title: "Age & Sale-Eligibility Verification"
+title: "Age-restricted sales"
 published: 2026-06-03
-updated: 2026-08-07
-abstract: "For age-restricted sales of alcohol, tobacco, or pharmaceuticals, prove only that a customer meets the age and eligibility to sell — without disclosing their birth date or ID document — at the point of sale or online, so you can meet age-verification obligations without retaining unnecessary personal data."
+updated: 2026-12-17
+abstract: "An issuer that has checked the buyer's age signs the result \"20 or older.\" The seller can check that result without receiving a date of birth or an ID."
 thesis: "Confirm the age, not the birth date."
 pillar: regulatory-attribute-proof
 industries:
   - svc
-cardSummary: "Prove only \"old/eligible enough to sell to\" — without the birth date or ID — at POS or online."
+cardSummary: "An issuer that has checked the buyer's age signs the result \"20 or older.\" The seller can check that result without receiving a date of birth or an ID."
 targetVerticals:
   - Retail & convenience
   - E-commerce
@@ -22,13 +22,9 @@ tags:
 relatedUseCases:
   - kyc-aml-selective-disclosure
   - customer-flag-need-to-know
-  - credential-presentation
+  - supplier-credential-verification
 ---
 
-# Use Case: Age & Sale-Eligibility Verification
+# Age-restricted sales
 
-## Thesis
-
-**Confirm the age, not the birth date.**
-
-For products gated by age or eligibility — alcohol, tobacco, pharmacy — taking a birth date or ID at every check makes that storage a leakage surface. Lemma passes only a proof that the customer meets the age or eligibility to sell to, while the birth date and document stay with the individual and the issuer.
+An issuer that has checked the buyer's age signs the result "20 or older." The seller can check that result without receiving a date of birth or an ID.

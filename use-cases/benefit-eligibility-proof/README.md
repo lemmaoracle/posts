@@ -1,13 +1,13 @@
 ---
-title: "Benefit & Subsidy Eligibility Proof"
+title: "Applications for benefits and subsidies"
 published: 2026-06-02
-updated: 2026-08-07
-abstract: "Residents and businesses prove only \"meets the eligibility criteria\" — without disclosing income tier or attributes. The granting body and auditors verify conformance while holding no unnecessary personal data."
+updated: 2026-12-17
+abstract: "An issuer that has checked income, household and similar facts signs the result \"meets the conditions.\" The receiving office can check that result without receiving the income or household details."
 thesis: "Declared ≠ verifiable"
 pillar: regulatory-attribute-proof
 industries:
   - pub
-cardSummary: "Prove only \"meets the eligibility criteria\" — the granting body verifies without holding the data."
+cardSummary: "An issuer that has checked income, household and similar facts signs the result \"meets the conditions.\" The receiving office can check that result without receiving the income or household details."
 targetVerticals:
   - Public sector
   - Public-service operators
@@ -19,14 +19,15 @@ tags:
   - zk-proof
 relatedUseCases:
   - kyc-aml-selective-disclosure
-  - counterparty-screening
-  - credential-presentation
+  - qualified-worker-attestation
+  - supplier-credential-verification
+scenes:
+  - title: "Subsidies for businesses"
+    text: "Check only whether headcount and permit conditions are met."
+  - title: "Outsourced screening"
+    text: "Pass only the result to the contractor."
 ---
 
-# Use Case: Benefit & Subsidy Eligibility Proof
+# Applications for benefits and subsidies
 
-## Thesis
-
-**Declared ≠ verifiable**
-
-Residents and businesses prove only "meets the eligibility criteria" — without disclosing income tier or attributes. The granting body and auditors verify conformance while holding no unnecessary personal data.
+An issuer that has checked income, household and similar facts signs the result "meets the conditions." The receiving office can check that result without receiving the income or household details.

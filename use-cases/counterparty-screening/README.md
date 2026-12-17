@@ -1,15 +1,15 @@
 ---
-title: "Counterparty Screening — Pass the Result, Not the Reasons"
+title: "Sharing counterparty screening results"
 published: 2026-06-02
-updated: 2026-08-07
-abstract: "Share counterparty credit and sanctions decisions as ZK proofs of the result alone — never the reasons, scores, or query history. This structurally removes both the leakage risk of sharing the basis and the waste of every firm re-screening the same party."
+updated: 2026-12-17
+abstract: "The party that ran the screening signs the result \"meets the criteria.\" The recipient can check the result without receiving the reasons, scores or query history."
 thesis: "The result travels. The contents don't."
 pillar: regulatory-attribute-proof
 industries:
   - fin
   - mfg
   - sc
-cardSummary: "Pass only the credit/sanctions decision — reasons and scores stay private."
+cardSummary: "The party that ran the screening signs the result \"meets the criteria.\" The recipient can check the result without receiving the reasons, scores or query history."
 targetVerticals:
   - Finance · FinTech
   - Manufacturing
@@ -23,14 +23,10 @@ tags:
   - zk-proof
 relatedUseCases:
   - kyc-aml-selective-disclosure
-  - financial-data-exfiltration
-  - supply-chain-esg
+  - supplier-credential-verification
+  - customer-flag-need-to-know
 ---
 
-# Use Case: Counterparty Screening — Pass the Result, Not the Reasons
+# Sharing counterparty screening results
 
-## Thesis
-
-**The result travels. The contents don't.**
-
-Counterparty credit and sanctions screening forces a dilemma: share the basis of a decision and you risk leakage and defamation; withhold it and every firm re-checks the same party. Lemma passes the **decision only** as a ZK proof, keeping reasons, scores, and history private. The receiving side — counterparty, auditor, or AI — verifies "meets the bar / flagged" without seeing the contents, and the result cannot be altered after the fact.
+The party that ran the screening signs the result "meets the criteria." The recipient can check the result without receiving the reasons, scores or query history.

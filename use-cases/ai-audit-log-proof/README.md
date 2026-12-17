@@ -1,15 +1,15 @@
 ---
-title: "AI Audit Log Proof"
+title: "Records of AI decisions"
 published: 2026-05-07
-updated: 2026-08-07
-abstract: "Lemma seals each AI decision's attribution with a ZK proof at the moment it is made, so the original rationale stays recoverable and accountable even after the model is updated."
+updated: 2026-12-17
+abstract: "Register a record of the model name, input and output when an AI makes a decision. Even after the model is updated, you can check that the record from that time has not changed."
 thesis: "Audited ≠ explainable"
 pillar: verifiable-ai
 industries:
   - fin
   - pub
   - ai
-cardSummary: "Fix an AI decision's basis at decision time; explain it later, even after model updates."
+cardSummary: "Register a record of the model name, input and output when an AI makes a decision."
 targetVerticals:
   - Financial services
   - Insurance
@@ -20,14 +20,16 @@ tags:
   - iso-42001
   - zk-proof
 relatedUseCases:
-  - rag-source-attestation
-  - financial-data-exfiltration
+  - ai-document-isolation
+  - internal-control-approval-proof
+  - agent-expense-approval
+scenes:
+  - title: "Switching models"
+    text: "Keep records by model, before and after an update."
+  - title: "Records required by AI rules"
+    text: "Show that records of risk assessments and human review have not changed."
 ---
 
-# Use Case: AI Audit Log Proof
+# Records of AI decisions
 
-## Thesis
-
-**Audited ≠ explainable**
-
-AI decisions in financial and public sectors lose their rationale when models are updated. EU AI Act and ISO 42001 demand explainable operations, but plaintext logs alone cannot prove decision immutability. Lemma attaches ZK proofs to AI decision attribution, preserving a structure where past decision rationale remains traceable even after model changes.
+Register a record of the model name, input and output when an AI makes a decision. Even after the model is updated, you can check that the record from that time has not changed.

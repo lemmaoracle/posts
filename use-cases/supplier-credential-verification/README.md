@@ -1,14 +1,14 @@
 ---
-title: "Verify Supplier Licenses, ISO & Certificates Without Handing Over Originals"
+title: "Checking supplier and store permits"
 published: 2026-06-02
-updated: 2026-08-07
-abstract: "Verify that a supplier \"validly holds\" a license, ISO, or quality/insurance certificate as a proof, without ever receiving the original. This eliminates forgery, expiry, and reuse, while still letting you track revocation."
+updated: 2026-12-17
+abstract: "The issuer of a permit or ISO certificate signs its validity and expiry date. Buyers and head offices can check only the conditions needed, without collecting the originals."
 thesis: "Submitted ≠ valid"
 pillar: regulatory-attribute-proof
 industries:
   - mfg
   - sc
-cardSummary: "Confirm a license or ISO is valid without receiving the original certificate."
+cardSummary: "The issuer of a permit or ISO certificate signs its validity and expiry date."
 targetVerticals:
   - Manufacturing
   - Procurement & supply chain
@@ -21,15 +21,16 @@ tags:
   - attribute-proof
   - zk-proof
 relatedUseCases:
-  - supply-chain-esg
+  - counterparty-screening
   - supply-chain-component-provenance
-  - kyc-aml-selective-disclosure
+  - qualified-worker-attestation
+scenes:
+  - title: "Managing stores and franchisees"
+    text: "Head office receives only whether the license, hygiene record and insurance are valid."
+  - title: "Tender eligibility"
+    text: "The contracting body checks only whether the grade and permit requirements are met."
 ---
 
-# Use Case: Verify Supplier Licenses, ISO & Certificates Without Handing Over Originals
+# Checking supplier and store permits
 
-## Thesis
-
-**Submitted ≠ valid**
-
-Verify that a supplier "validly holds" a certification, license, or insurance — as a proof, never the original. Forgery, expiry, and reuse come off the path, and revocation (expiry, withdrawal) stays trackable so "valid when submitted but now lapsed" is detectable.
+The issuer of a permit or ISO certificate signs its validity and expiry date. Buyers and head offices can check only the conditions needed, without collecting the originals.
