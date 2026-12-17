@@ -23,6 +23,7 @@ relatedLinks:
   - label: "長期契約の記録・見積の証明"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/"
 ---
+
 ## 対応した記録は、あとで書き換えられていないと言えるか
 
 飲食店で食中毒の疑いのあるクレームが入ったとします。店舗は保健所への報告、返金対応、再発防止策の実施まで、手順通りに動きました。対応記録も残しています。

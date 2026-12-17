@@ -2,12 +2,12 @@
 title: "Applications for benefits and subsidies"
 published: 2026-06-02
 updated: 2026-12-17
-abstract: "An issuer that has checked income, household and similar facts signs the result \"meets the conditions.\" The receiving office can check that result without receiving the income or household details."
+abstract: 'An issuer that has checked income, household and similar facts signs the result "meets the conditions." The receiving office can check that result without receiving the income or household details.'
 thesis: "Declared ≠ verifiable"
 pillar: regulatory-attribute-proof
 industries:
   - pub
-cardSummary: "An issuer that has checked income, household and similar facts signs the result \"meets the conditions.\" The receiving office can check that result without receiving the income or household details."
+cardSummary: 'An issuer that has checked income, household and similar facts signs the result "meets the conditions." The receiving office can check that result without receiving the income or household details.'
 targetVerticals:
   - Public sector
   - Public-service operators

@@ -2,12 +2,12 @@
 title: "Age-restricted sales"
 published: 2026-06-03
 updated: 2026-12-17
-abstract: "An issuer that has checked the buyer's age signs the result \"20 or older.\" The seller can check that result without receiving a date of birth or an ID."
+abstract: 'An issuer that has checked the buyer''s age signs the result "20 or older." The seller can check that result without receiving a date of birth or an ID.'
 thesis: "Confirm the age, not the birth date."
 pillar: regulatory-attribute-proof
 industries:
   - svc
-cardSummary: "An issuer that has checked the buyer's age signs the result \"20 or older.\" The seller can check that result without receiving a date of birth or an ID."
+cardSummary: 'An issuer that has checked the buyer''s age signs the result "20 or older." The seller can check that result without receiving a date of birth or an ID.'
 targetVerticals:
   - Retail & convenience
   - E-commerce

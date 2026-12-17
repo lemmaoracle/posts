@@ -23,6 +23,7 @@ relatedLinks:
   - label: "Proof for long-term contract records and quotes"
     href: "https://lemma.frame00.com/solutions/use-cases/long-term-contract-record/"
 ---
+
 ## Can you say the record has not been rewritten since?
 
 Say a restaurant receives a complaint that suggests food poisoning. The site reports to the public health office, issues a refund and puts preventive measures in place, all by the book. The response is written up and saved.
