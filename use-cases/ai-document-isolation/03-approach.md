@@ -1,8 +1,7 @@
 ---
-title: "Our approach"
+title: "How it works"
 ---
 
+The issuer signs the items in a document, and only the ones needed are selected. The receiving system verifies that they are what the issuer signed before passing them to the AI.
 
-Keep documents encrypted while passing the AI only the needed facts/attributes — with proof. The model never touches raw PII or originals. And because the facts passed to the AI are kept on record, what it was given stays explainable later.
-
-When the AI's judgment is made, the docHash and attribution of the referenced facts are ZK-committed. Even after model updates, past references remain traceable.
+Keeping the original away from the AI depends on building the system in this order. This does not show that the AI's answer is correct.

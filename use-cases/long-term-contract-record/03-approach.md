@@ -1,8 +1,7 @@
 ---
-title: "Our approach"
+title: "How it works"
 ---
 
+Only the fingerprint is registered. The text is not sent. When the content is revised, the new version is registered separately.
 
-We anchor the moment a contract, quote, or inspection record is created. The original stays in-house (or in your current system); what leaves is only the cryptographic fact of when, by whom, under which content hash, and tamper-free it existed. Even after amendments, "it legitimately existed and was legitimately amended" can be proven without revealing the contents.
-
-However many years later a dispute or audit arrives, the parties, auditors, and third parties verify the same proof independently — without disclosing the original data.
+This shows when it was registered and that it has not changed since. It does not show that the agreement is valid, or that the amounts or inspections are correct.

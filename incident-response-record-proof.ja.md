@@ -14,15 +14,16 @@ tags:
   - compliance
   - incident-response
 relatedLinks:
-  - label: "クレーム・事故対応記録の非改ざん証明（ユースケース）"
+  - label: "クレーム・事故対応の記録（業務の例）"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/incident-response-record/"
-  - label: "店舗コンプライアンス照合（許認可・衛生・保険）"
-    href: "https://lemma.frame00.com/ja/solutions/use-cases/store-network-compliance/"
-  - label: "内部統制・承認フローの非改ざん証明"
+  - label: "仕入先・店舗の許認可の確認"
+    href: "https://lemma.frame00.com/ja/solutions/use-cases/supplier-credential-verification/"
+  - label: "社内の承認の記録"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/"
   - label: "長期契約の記録・見積の証明"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/"
 ---
+
 ## 対応した記録は、あとで書き換えられていないと言えるか
 
 飲食店で食中毒の疑いのあるクレームが入ったとします。店舗は保健所への報告、返金対応、再発防止策の実施まで、手順通りに動きました。対応記録も残しています。
@@ -97,7 +98,7 @@ relatedLinks:
 
 宿泊・飲食・小売・商業施設のように、拠点が複数にまたがる業態ほど、この仕組みは効きます。本部が全店舗の記録を1件ずつ確認しなくても、各店舗が保存した時点で証明が発行され、必要になったときだけ照合すればよいからです。
 
-同じ考え方は、[内部統制・承認フローの記録](https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/)や、[長期契約の記録・見積の証明](https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/)にもそのまま当てはまります。店舗網の側から見た許認可・衛生・保険の確認は[店舗コンプライアンス照合](https://lemma.frame00.com/ja/solutions/use-cases/store-network-compliance/)にまとめています。対象を1つ選び、まず1つのフローで試すところから始められます。
+同じ考え方は、[社内の承認の記録](https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/)や、[契約・見積・点検の記録](https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/)にもそのまま当てはまります。店舗網の側から見た許認可・衛生・保険の確認は[仕入先・店舗の許認可の確認](https://lemma.frame00.com/ja/solutions/use-cases/supplier-credential-verification/)にまとめています。対象を1つ選び、まず1つのフローで試すところから始められます。
 
 ## 「対応は正しかった」ではなく、「記録は書き換えられていない」と言う
 

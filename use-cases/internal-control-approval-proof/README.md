@@ -1,14 +1,14 @@
 ---
-title: "Tamper-Proof Internal Control & Approval Records"
+title: "Internal approval records"
 published: 2026-06-02
-updated: 2026-06-29
-abstract: "Prove that approvals and segregation of duties happened \"under legitimate authority and process,\" so auditors can verify it independently without seeing the contents. The records cannot be tampered with afterward, and the basis survives staff turnover."
+updated: 2026-12-17
+abstract: "Register the fingerprint of an approval record when the approval is made. In an audit, the auditor can check for themselves that the record has not changed since it was registered."
 thesis: "Approved ≠ provably legitimate"
 pillar: verifiable-origin
 industries:
   - fin
   - mfg
-cardSummary: "Prove approvals and segregation of duties were legitimate — auditors verify without seeing the contents."
+cardSummary: "Register the fingerprint of an approval record when the approval is made."
 targetVerticals:
   - Finance & FinTech
   - Manufacturing
@@ -21,15 +21,14 @@ tags:
   - attribute-proof
   - zk-proof
 relatedUseCases:
-  - ai-audit-log-proof
   - long-term-contract-record
-  - financial-data-exfiltration
+  - incident-response-record
+  - ai-audit-log-proof
+scenes:
+  - title: "Data access records"
+    text: "Show that the record of who opened what, and when, has not changed."
 ---
 
-# Use Case: Tamper-Proof Internal Control & Approval Records
+# Internal approval records
 
-## Thesis
-
-**Approved ≠ provably legitimate**
-
-Prove approvals and segregation of duties happened "under legitimate authority and process" — verified independently by auditors without exposing contents, tamper-proof, and durable across staff turnover.
+Register the fingerprint of an approval record when the approval is made. In an audit, the auditor can check for themselves that the record has not changed since it was registered.

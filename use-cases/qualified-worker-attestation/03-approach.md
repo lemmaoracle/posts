@@ -1,8 +1,7 @@
 ---
-title: "Our approach"
+title: "How it works"
 ---
 
+Certifiers and training bodies sign each item: qualification, completion, expiry date. Only the items needed, and a proof of the signature, are passed on.
 
-Present only a proof that a worker "validly holds the required qualification and safety training." The worker's record, scores, and attendance history are not disclosed. Because revocation (expiry, withdrawal) is trackable, "valid at assignment but now lapsed" is detectable.
-
-Attributes are issued with issuer signatures (certifiers, training bodies, primes); the site and auditor verify them as ZK proofs.
+The expiry date can be checked as an item. Checking for early withdrawal, and who actually did the work, is designed with your operations.

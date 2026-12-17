@@ -1,10 +1,7 @@
 ---
-title: "How Lemma approaches it"
+title: "How it works"
 ---
 
+The issuer signs each result as a separate item, such as "18 or older" or "not on the sanctions list." Only the items needed, and a proof of the signature, are passed on.
 
-Lemma lets the institution that already performed KYC (the issuer) emit each customer attribute as an independent cryptographic attestation. Source documents — full address, date of birth, transaction history — stay under the issuer's control. What crosses to the verifier is a **per-attribute ZK proof**: "sanctions-list clear," "Japan-resident," "18 or older."
-
-Without sharing the data, the attribute's authenticity, issuer, expiry, and the customer's consent become independently verifiable by the regulator, the receiving institution, and the customer. Data residency requirements and FATF Travel Rule alignment ride on top of this structure.
-
-Where this attestation layer slots into your existing KYC/AML pipeline (Onfido, Persona, in-house screening) is what we map out in a first conversation.
+This shows that the issuer signed those items. The identity check itself is done by the issuer. Legally required checks and records are designed separately.

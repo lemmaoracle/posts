@@ -1,14 +1,14 @@
 ---
-title: "Supply Chain Component Provenance"
+title: "Certificates and records for parts and materials"
 published: 2026-05-07
-updated: 2026-06-29
-abstract: "Chain per-lot component provenance, issuer-signed at every supplier tier, into a ZK proof that the assembler can verify across the whole multi-tier chain."
+updated: 2026-12-17
+abstract: "For each lot of parts or materials, the supplier registers its inspection and origin records. The receiving side can check that the records it was given have not changed since they were registered."
 thesis: "Recorded ≠ untampered"
 pillar: verifiable-origin
 industries:
   - mfg
   - sc
-cardSummary: "Chain component provenance with issuer signatures so assemblers can verify it."
+cardSummary: "For each lot of parts or materials, the supplier registers its inspection and origin records."
 targetVerticals:
   - Manufacturing
   - Automotive
@@ -19,14 +19,11 @@ tags:
   - component-tracking
   - dpp
 relatedUseCases:
-  - rag-content-provenance
   - supply-chain-esg
+  - supplier-credential-verification
+  - long-term-contract-record
 ---
 
-# Use Case: Supply Chain Component Provenance
+# Certificates and records for parts and materials
 
-## Thesis
-
-**Recorded ≠ untampered**
-
-Multi-tier supplier provenance is carried through spreadsheets and PDFs, and tampering goes undetected. Self-ordering agents read attributes without a basis of trust. Lemma encrypts each node's attributes with issuer signatures, leaving a tamper-proof provenance chain.
+For each lot of parts or materials, the supplier registers its inspection and origin records. The receiving side can check that the records it was given have not changed since they were registered.

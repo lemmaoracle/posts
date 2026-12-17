@@ -1,14 +1,14 @@
 ---
-title: "Supply Chain ESG Compliance"
+title: "Records required for CBAM and EUDR"
 published: 2026-05-07
-updated: 2026-08-07
-abstract: "Prove CBAM, EUDR, and DPP compliance through a cryptographic chain of supplier attestations, so you can verify regulatory conformance while protecting trade secrets such as purchase prices and contract terms."
+updated: 2026-12-17
+abstract: "Whoever calculated or verified items such as emissions and origin signs them. Importers and buyers can check only the items needed, without receiving the supplier's costs or volumes."
 thesis: "Declared ≠ proven"
 pillar: regulatory-attribute-proof
 industries:
   - mfg
   - sc
-cardSummary: "Prove CBAM/EUDR conformance via a chain of supplier attributes while protecting trade secrets."
+cardSummary: "Whoever calculated or verified items such as emissions and origin signs them."
 targetVerticals:
   - Manufacturing (CBAM)
   - Forestry / timber (EUDR)
@@ -21,13 +21,15 @@ tags:
   - supply-chain
 relatedUseCases:
   - supply-chain-component-provenance
-  - kyc-aml-selective-disclosure
+  - supplier-credential-verification
+  - counterparty-screening
+scenes:
+  - title: "CBAM (carbon border adjustment)"
+    text: "Show emissions per product without handing over production data."
+  - title: "EUDR (deforestation-free products)"
+    text: "Show origin and harvest period without handing over a list of trading partners."
 ---
 
-# Use Case: Supply Chain ESG Compliance
+# Records required for CBAM and EUDR
 
-## Thesis
-
-**Declared ≠ proven**
-
-CBAM, EUDR, and Digital Product Passport mandates require proof of carbon emissions, labor conditions, and country of origin — but current practice relies on self-declarations and paper supplier documents. Multi-tier verification is practically impossible, making regulatory compliance a mass of risk and effort. Lemma chains signed attributes from each supplier, creating a path to prove compliance without data exposure.
+Whoever calculated or verified items such as emissions and origin signs them. Importers and buyers can check only the items needed, without receiving the supplier's costs or volumes.
