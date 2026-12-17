@@ -245,4 +245,4 @@ SDK 0.1.3 の `createProof` には、使い方の注意も2つあります。項
 
 相手が社外やほかのシステムなら、その要約のうち、相手が本当に必要としている項目を書き出します。3つか4つに収まるなら、原本を渡さずに済みます。
 
-どの文書や AI の経路から始めるかは、[社内文書を AI に使わせるユースケース](https://lemma.frame00.com/ja/solutions/use-cases/ai-document-isolation/)も参考にしてください。
+実装を進めるなら、ドキュメントの[AI に必要なものだけを開示する](https://lemma.frame00.com/ja/docs/guides/disclose-only-what-ai-needs/)へ。社内で導入を検討するなら、[社内文書を AI に使わせるユースケース](https://lemma.frame00.com/ja/solutions/use-cases/ai-document-isolation/)も参考にしてください。
