@@ -22,7 +22,7 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/"
   - label: "長期契約の記録・見積の証明"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/"
-  - label: "電子カルテの「真正性」とは何か — 確定のあとの書き換えを院外から確かめる"
+  - label: "電子カルテを院外に渡したあとも、改ざんされていないと確かめられるようにする"
     href: "https://lemma.frame00.com/ja/blog/ehr-authenticity-after-sign-off/"
 ---
 
