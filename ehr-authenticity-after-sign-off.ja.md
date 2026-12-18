@@ -4,6 +4,7 @@ date: "2026.12.18"
 category: "Solutions"
 audience: business
 industries: [healthcare]
+coverPhoto: /assets/covers/ehr-authenticity-after-sign-off.jpg
 section: "Essays"
 title: "電子カルテの「真正性」とは何か — ガイドライン第7.0版が求めることと、確定のあとの書き換えを院外から確かめる方法"
 abstract: "厚生労働省の「医療情報システムの安全管理に関するガイドライン」第7.0版は、電子カルテの真正性を、虚偽入力・書換え・消去・混同が防がれ、作成の責任の所在が第三者から見て明確であることと定めています。院内の確定・識別・更新履歴で守る部分と、監査する人や紹介先など院外の人が自分で確かめにくい部分を分け、確定した記録の指紋だけを院外に登録して、確定のあとに改ざんされていないかを確かめる方法を説明します。"
