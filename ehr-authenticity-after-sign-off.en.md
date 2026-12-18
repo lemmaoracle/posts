@@ -4,6 +4,7 @@ date: "2026.12.18"
 category: "Solutions"
 audience: business
 industries: [healthcare]
+coverPhoto: /assets/covers/ehr-authenticity-after-sign-off.jpg
 section: "Essays"
 title: 'What "authenticity" means for electronic health records — what Japan''s guideline v7.0 asks for, and how people outside the hospital can check records after sign-off'
 abstract: "Japan's Ministry of Health, Labour and Welfare guideline on the security of medical information systems (version 7.0) defines EHR authenticity as records being protected from false entry, rewriting, deletion and mix-ups, with responsibility for their creation clear to a third party. This article separates what the hospital's own sign-off, identification and change history cover from what auditors and receiving hospitals cannot easily check for themselves, and explains how registering only a record's fingerprint outside the hospital lets them confirm it has not been altered since sign-off."
