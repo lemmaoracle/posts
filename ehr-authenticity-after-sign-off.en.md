@@ -21,6 +21,7 @@ relatedLinks:
     href: "https://lemma.frame00.com/compare/"
   - label: "Records that hold up later. Make incident and complaint records tamper-proof"
     href: "https://lemma.frame00.com/blog/incident-response-record-proof/"
+draft: true
 ---
 
 Suppose a hospital sends a patient's medical record to another hospital on referral. Months later, a dispute arises over that record, and the receiving physician or an auditor asks: "Has this record been changed since it was signed off?"

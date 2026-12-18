@@ -21,6 +21,7 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/compare/"
   - label: "あとから疑われない記録へ。クレーム・事故対応記録を「改ざん不能」に"
     href: "https://lemma.frame00.com/ja/blog/incident-response-record-proof/"
+draft: true
 ---
 
 ある病院が、紹介先の病院へ診療記録を送ったとします。数か月後、その記録をめぐって患者と行き違いが起き、紹介先の医師や監査の担当者から、こう聞かれました。「この記録は、確定したあとに書き換えられていませんか」。
