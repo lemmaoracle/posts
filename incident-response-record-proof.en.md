@@ -22,6 +22,8 @@ relatedLinks:
     href: "https://lemma.frame00.com/solutions/use-cases/internal-control-approval-proof/"
   - label: "Proof for long-term contract records and quotes"
     href: "https://lemma.frame00.com/solutions/use-cases/long-term-contract-record/"
+  - label: "What \"authenticity\" means for electronic health records"
+    href: "https://lemma.frame00.com/blog/ehr-authenticity-after-sign-off/"
 ---
 
 ## Can you say the record has not been rewritten since?
@@ -98,7 +100,7 @@ Access control limits who inside the company can read a record, but it has no an
 
 The more locations an operation spans — hotels, restaurants, retail, shopping centers — the more this pays. Head office does not have to review every site's records one by one: a proof is issued the moment each site saves, and checking happens only when something calls for it.
 
-The same approach carries directly over to [internal approval records](https://lemma.frame00.com/solutions/use-cases/internal-control-approval-proof/) and to [contract, quote and inspection records](https://lemma.frame00.com/solutions/use-cases/long-term-contract-record/). Looked at from the store network side, licenses, hygiene and insurance are covered in [checking supplier and store permits](https://lemma.frame00.com/solutions/use-cases/supplier-credential-verification/). Pick one target and start with a single flow.
+The same approach carries directly over to [internal approval records](https://lemma.frame00.com/solutions/use-cases/internal-control-approval-proof/) and to [contract, quote and inspection records](https://lemma.frame00.com/solutions/use-cases/long-term-contract-record/). Looked at from the store network side, licenses, hygiene and insurance are covered in [checking supplier and store permits](https://lemma.frame00.com/solutions/use-cases/supplier-credential-verification/). For hospitals and signed-off medical records, see [our article on EHR authenticity](https://lemma.frame00.com/blog/ehr-authenticity-after-sign-off/). Pick one target and start with a single flow.
 
 ## Not "the response was correct" but "the record has not been rewritten"
 
