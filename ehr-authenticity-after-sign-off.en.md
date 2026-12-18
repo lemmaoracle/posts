@@ -27,7 +27,7 @@ draft: true
 
 Suppose a hospital sends a patient's medical record to another hospital on referral. Months later, a dispute arises over that record, and the receiving physician or an auditor asks: "Has this record been changed since it was signed off?"
 
-The hospital's EHR keeps a change history, and it shows no changes after sign-off. But that history, and the logs behind it, sit inside the sending hospital's own system. The person asking has no way to check for themselves other than trusting the sender's account.
+The hospital's EHR keeps a change history, and it shows no changes after sign-off. But that history and its logs sit inside the sending hospital's own system. The person asking can only trust the sender's account.
 
 This article looks at what Japan's guideline means by authenticity, in its own words, and separates what the hospital's internal systems cover from what people outside the hospital cannot easily check.
 
@@ -46,7 +46,7 @@ The guideline's Q&A (September 2026) lists four measures for preventing false en
 - Record, on the finalized record, identifying information for the person who entered it, the person who signed it off or the device, along with the time of creation from a trusted time source
 - When correcting a record after sign-off, keep a history showing the content before and after and the order of changes, and set a procedure for restoring the original if a change was made in error
 
-All four are handled by the EHR system and the hospital's own operations. Who entered and who signed off a record can only be known through the hospital's own identification and authentication.
+All four are handled by the EHR system and the hospital's own operations.
 
 ## What remains hard to check from outside
 
@@ -60,17 +60,15 @@ None of these mean the hospital's systems fall short. They come from a different
 
 ## Register the record's fingerprint outside the hospital at sign-off
 
-The way to cover this gap is to register the record's fingerprint (its hash) with a registry outside the hospital when the record is signed off. A fingerprint is a fixed-length value computed from the content; change a single character and the value changes. The content cannot be recovered from it.
+To cover this gap, register the record's fingerprint (its hash) outside the hospital when the record is signed off. A fingerprint is a fixed-length value computed from the content; change a single character and the value changes. The content cannot be recovered from it.
 
-The guideline's Q&A itself, discussing timestamps applied to a batch of scanned images, mentions combining the hash of each file and timestamping the top of the resulting tree (ERS). Working with a record's fingerprint rather than the record itself is an idea the guideline already discusses.
+The guideline's Q&A itself, discussing timestamps applied to a batch of scanned images, mentions combining the hash of each file and timestamping the top of the resulting tree (ERS). The guideline itself already works with fingerprints rather than the records themselves.
 
 With Lemma, the flow is:
 
 1. Your EHR sign-off or export flow registers the record's fingerprint with Lemma. The chart and the patient's personal data are not sent
 2. How you share records does not change. You can add a link for checking to a referral letter or audit materials
-3. The receiving physician or the auditor computes the fingerprint of the record they have and checks it against the registered one. Checking is free and needs no account
-
-The person checking does not need access to the sending hospital's system. They compare the record in hand with the registered fingerprint.
+3. The receiving physician or the auditor computes the fingerprint of the record they have and checks it against the registered one, without access to the sending hospital's system
 
 ## What it shows, and what it does not
 
@@ -86,13 +84,13 @@ It does not show:
 - Who entered and signed off the record. Your EHR's identification and authentication covers this
 - A substitute for the electronic signatures and timestamps the guideline requires
 
-In the guideline's terms, Lemma covers the part of authenticity where people outside the hospital can check for themselves that nothing was rewritten or deleted after sign-off. Making responsibility for creation clear is the job of the hospital's identification and authentication, and of the electronic signatures required by law.
+In the guideline's terms, Lemma covers the part of authenticity where people outside the hospital can check for themselves that nothing was rewritten or deleted after sign-off. Responsibility for creation is covered by the hospital's identification and authentication and by electronic signatures.
 
 ## How this relates to e-signatures and timestamps
 
-Chapter 15 of the System Operations volume asks for electronic signatures that meet its requirements on documents that legally need a name and seal, and for appropriate timestamps on information whose time of creation or change needs to be proven. These are put in place according to their own requirements.
+Chapter 15 of the System Operations volume asks for electronic signatures that meet its requirements on documents that legally need a name and seal, and for appropriate timestamps on information whose time of creation or change needs to be proven.
 
-Registering fingerprints does not replace them. It lets whoever receives a signed-off record, including records without an e-signature or timestamp, quickly check that it has not been altered. The differences are laid out in [our comparison with e-signatures and timestamps](https://lemma.frame00.com/compare/).
+Registering fingerprints does not replace them. It lets whoever receives a record from the hospital, including one without an e-signature or timestamp, quickly check that it has not been altered. The differences are laid out in [our comparison with e-signatures and timestamps](https://lemma.frame00.com/compare/).
 
 ## Where to start: records that leave the hospital
 
