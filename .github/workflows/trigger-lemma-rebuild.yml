@@ -12,6 +12,17 @@ jobs:
         run: |
           curl -X POST "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/${{ secrets.CLOUDFLARE_DEPLOY_HOOK_ID }}"
 
+      - name: Trigger Cloudflare Prerelease Deploy Hook
+        env:
+          PRERELEASE_HOOK_ID: ${{ secrets.CLOUDFLARE_PRERELEASE_DEPLOY_HOOK_ID }}
+        run: |
+          if [ -z "$PRERELEASE_HOOK_ID" ]; then
+            echo "CLOUDFLARE_PRERELEASE_DEPLOY_HOOK_ID is not set — skipping prerelease rebuild"
+          else
+            curl -f -X POST "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/$PRERELEASE_HOOK_ID"
+            echo "Triggered Cloudflare deploy hook for lemma prerelease"
+          fi
+
       - name: Log Trigger Details
         run: |
           echo "Triggered Cloudflare deploy hook for lemma"
