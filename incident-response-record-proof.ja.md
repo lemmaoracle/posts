@@ -22,6 +22,8 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/"
   - label: "長期契約の記録・見積の証明"
     href: "https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/"
+  - label: "電子カルテの「真正性」とは何か — 確定のあとの書き換えを院外から確かめる"
+    href: "https://lemma.frame00.com/ja/blog/ehr-authenticity-after-sign-off/"
 ---
 
 ## 対応した記録は、あとで書き換えられていないと言えるか
@@ -98,7 +100,7 @@ relatedLinks:
 
 宿泊・飲食・小売・商業施設のように、拠点が複数にまたがる業態ほど、この仕組みは効きます。本部が全店舗の記録を1件ずつ確認しなくても、各店舗が保存した時点で証明が発行され、必要になったときだけ照合すればよいからです。
 
-同じ考え方は、[社内の承認の記録](https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/)や、[契約・見積・点検の記録](https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/)にもそのまま当てはまります。店舗網の側から見た許認可・衛生・保険の確認は[仕入先・店舗の許認可の確認](https://lemma.frame00.com/ja/solutions/use-cases/supplier-credential-verification/)にまとめています。対象を1つ選び、まず1つのフローで試すところから始められます。
+同じ考え方は、[社内の承認の記録](https://lemma.frame00.com/ja/solutions/use-cases/internal-control-approval-proof/)や、[契約・見積・点検の記録](https://lemma.frame00.com/ja/solutions/use-cases/long-term-contract-record/)にもそのまま当てはまります。店舗網の側から見た許認可・衛生・保険の確認は[仕入先・店舗の許認可の確認](https://lemma.frame00.com/ja/solutions/use-cases/supplier-credential-verification/)にまとめています。医療機関が確定した診療記録で使う場合は、[電子カルテの真正性の記事](https://lemma.frame00.com/ja/blog/ehr-authenticity-after-sign-off/)で説明しています。対象を1つ選び、まず1つのフローで試すところから始められます。
 
 ## 「対応は正しかった」ではなく、「記録は書き換えられていない」と言う
 
