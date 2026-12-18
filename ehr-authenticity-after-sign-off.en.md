@@ -29,7 +29,7 @@ draft: true
 
 - A hospital's own sign-off, identification and change history protect EHR authenticity
 - What is missing is a way for people who receive a record outside the hospital, such as a referral physician or an auditor, to check it for themselves
-- If the record's fingerprint is registered with Lemma at sign-off, the recipient can confirm, with the record in hand and a link, that it has not been altered. It does not replace timestamps; it is added to records that leave the hospital
+- If the record's fingerprint is registered with Lemma at sign-off, the recipient can confirm, with the record in hand and a link, that it has not been altered, free of charge. It does not replace timestamps; it is added to records that leave the hospital
 
 ## When someone outside asks, "Has this been changed?"
 
@@ -70,7 +70,7 @@ But a timestamp shows that a record existed at a given time and has not changed 
 |---|---|---|
 | What it shows | The record existed at that time and has not changed since | When it was registered, and that it has not been altered since |
 | Who issued the record | Not shown | Shows the hospital that registered it |
-| How the recipient checks | Needs compatible software or verification tools | Opens a link and checks the record in hand against it |
+| How the recipient checks | Needs compatible software or verification tools | Opens a link and checks the record in hand against it (free) |
 | What the sender hands over | The timestamped record | The record and a link for checking |
 
 Specifications vary by service and provider.
@@ -83,7 +83,7 @@ A fingerprint (hash) is a fixed-length value computed from a record's content. C
 
 1. Your EHR sign-off or export flow registers the record's fingerprint with Lemma. The chart and the patient's personal data are not sent
 2. How you share records does not change. You add a link for checking to a referral letter or audit materials
-3. The receiving physician or the auditor opens the link and checks that the fingerprint of the record they have matches the registered one, without access to the sending hospital's system
+3. The receiving physician or the auditor opens the link and checks that the fingerprint of the record they have matches the registered one. Checking is free and needs no access to the sending hospital's system, so any third party who receives the record can check it for themselves
 
 The person checking can tell three things:
 
