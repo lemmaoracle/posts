@@ -22,7 +22,6 @@ relatedLinks:
     href: "https://lemma.frame00.com/compare/"
   - label: "Records that hold up later. Make incident and complaint records tamper-proof"
     href: "https://lemma.frame00.com/blog/incident-response-record-proof/"
-draft: true
 ---
 
 **In short**
