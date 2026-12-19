@@ -5,6 +5,7 @@ category: "Guides"
 section: "Essays"
 title: "検証済み属性をクエリする"
 abstract: "条件を指定して問い合わせると、証明の状態・スキーマ・発行者を含む来歴付きの属性が返されます。"
+solution: attribute-check
 tags:
   - attribute-verification
   - rag

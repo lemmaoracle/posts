@@ -5,6 +5,7 @@ category: "Guides"
 section: "Essays"
 title: "Query Verified Attributes"
 abstract: "Query by condition and get back attributes with provenance — proof status, schema, and issuer — ready for your RAG policy layer."
+solution: attribute-check
 tags:
   - attribute-verification
   - rag

@@ -6,6 +6,7 @@ category: Technical
 audience: technical
 section: Essays
 abstract: "dashboard.lemma.workers.dev の Dashboard をひと通り触ります。サインイン・APIキー発行・各タブの役割確認・AIエージェント接続まで。x402とゼロ知識証明をすでに知っている開発者向けです。"
+solution: none
 tags:
   - zk-proof
   - verifiable-ai

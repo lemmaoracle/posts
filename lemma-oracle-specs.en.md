@@ -4,6 +4,7 @@ date: "2026.02.24"
 category: "Foundations"
 title: "Lemma Specs"
 abstract: "A cryptographically verified truth layer enabling AI to reason over confidential data via zero‑knowledge proofs, selective disclosure, and on‑chain provenance — all while keeping raw content encrypted."
+solution: none
 tags:
   - verifiable-origin
   - provenance
