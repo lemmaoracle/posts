@@ -22,7 +22,6 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/compare/"
   - label: "あとから疑われない記録へ。クレーム・事故対応記録を「改ざん不能」に"
     href: "https://lemma.frame00.com/ja/blog/incident-response-record-proof/"
-draft: true
 ---
 
 **この記事の結論**
