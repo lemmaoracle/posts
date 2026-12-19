@@ -22,7 +22,7 @@ relatedLinks:
     href: "https://lemma.frame00.com/solutions/use-cases/internal-control-approval-proof/"
   - label: "Proof for long-term contract records and quotes"
     href: "https://lemma.frame00.com/solutions/use-cases/long-term-contract-record/"
-  - label: "Letting people outside the hospital check that an EHR record has not been altered"
+  - label: "EHR authenticity and tampering — how people outside the hospital can check"
     href: "https://lemma.frame00.com/blog/ehr-authenticity-after-sign-off/"
 ---
 

@@ -6,7 +6,7 @@ audience: business
 industries: [healthcare]
 coverPhoto: /assets/covers/ehr-authenticity-after-sign-off.jpg
 section: "Essays"
-title: "Letting people outside the hospital check that an EHR record hasn't been altered after it leaves — where timestamps don't reach"
+title: "EHR authenticity and tampering — how people outside the hospital can check"
 abstract: "A hospital's own sign-off, identification and change history protect the authenticity of its electronic health records. What is missing is a way for people who receive a record outside the hospital, such as a referral physician or an auditor, to check it for themselves. A timestamp shows that a record existed at a given time, but not who issued it, and checking it takes compatible software or tools. If the record's fingerprint is registered with Lemma at sign-off, the recipient can confirm, with only the record in hand and a link, that the registered hospital issued it and that it has not been altered since."
 tags:
   - provenance
@@ -31,9 +31,11 @@ draft: true
 - What is missing is a way for people who receive a record outside the hospital, such as a referral physician or an auditor, to check it for themselves
 - If the record's fingerprint is registered with Lemma at sign-off, the recipient can confirm, with the record in hand and a link, that it has not been altered, free of charge. It does not replace timestamps; it is added to records that leave the hospital
 
-## When someone outside asks, "Has this been changed?"
+## When someone outside asks, "Has this been tampered with?"
 
-Suppose a hospital sends a patient's medical record to another hospital on referral. Months later, a dispute arises over that record, and the receiving physician or an auditor asks: "Has this record been changed since it was signed off?"
+Suppose a hospital sends a patient's medical record to another hospital on referral. Months later, a dispute arises over that record, and the receiving physician or an auditor asks: "Has this record been tampered with since it was signed off?"
+
+Japanese courts have found EHR records to have been tampered with (Osaka District Court, March 30, 2012; Tokyo District Court, April 30, 2021). An EHR is not tamper-proof; it is more likely to leave traces of tampering, and depending on its settings, the version before a change may not be kept.
 
 The hospital's EHR keeps a change history, and it shows no changes after sign-off. But that history and its logs sit inside the sending hospital's own system. The person asking can only trust the sender's account.
 
@@ -106,3 +108,6 @@ How this works for hospitals is described on [the healthcare page](https://lemma
 - Guidelines for the Security Management of Medical Information Systems, version 7.0 (June 2026, Japanese) — [MHLW](https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html)
 - System Operations volume (14.3 Finalizing EHR data; 15 Electronic signatures and timestamps, Japanese) — [MHLW (PDF)](https://www.mhlw.go.jp/content/10808000/001716295.pdf)
 - Guideline Q&A (September 2026, Japanese) — [MHLW (PDF)](https://www.mhlw.go.jp/content/10808000/001752355.pdf)
+- A case where EHR tampering was found (Osaka District Court, March 30, 2012; Japanese) — [Hamamatsucho Owls Law Office](https://www.juu-i.owls-law.com/2022/06/2365/)
+- Spotting tampered medical records: EHR history and legal liability (Japanese) — [Namba Minami Law Office](https://minami.law/karute-kaizan/)
+- Correcting medical records after the fact (Tokyo District Court, April 30, 2021; Japanese) — [Nexill&Partners](https://nexillpartners.jp/law/kigyou/fields/medical/news/2580/)
