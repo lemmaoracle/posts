@@ -148,6 +148,8 @@ goes in the frontmatter `title` field only.
   files — the repo is **not** fully Prettier-clean. Do **not** mass-reformat
   existing content. Only format files you actually touch, e.g.
   `npx prettier --write <file>.md`, so diffs stay scoped.
-- CI (`.github/workflows/trigger-lemma-rebuild.yml`) only fires a Cloudflare
-  deploy hook on push to `main`; it runs no lint/test/build. Changes go live
+- CI (`.github/workflows/trigger-lemma-rebuild.yml`) fires a Cloudflare
+  deploy hook on push to `main` (production; plus the prerelease rebuild when
+  the `CLOUDFLARE_PRERELEASE_DEPLOY_HOOK_ID` secret is set); it runs no
+  lint/test/build. Changes go live
   only after a PR is merged **and** the Lemma site redeploys.
