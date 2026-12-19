@@ -6,6 +6,7 @@ category: Technical
 audience: technical
 section: Essays
 abstract: "A tour of the Lemma Dashboard at dashboard.lemma.workers.dev — sign in, mint an API key, learn what each tab does, and connect your first AI agent. Written for developers already familiar with x402 and zero-knowledge proofs."
+solution: none
 tags:
   - zk-proof
   - verifiable-ai

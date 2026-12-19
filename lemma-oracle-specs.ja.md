@@ -4,6 +4,7 @@ date: "2026.02.24"
 category: "Foundations"
 title: "Lemma 仕様"
 abstract: "暗号学的に検証された真実レイヤー。ゼロ知識証明・選択的開示・オンチェーン来歴により、AI が機密データ上で推論しながら、生コンテンツは暗号化されたまま保持されます。"
+solution: none
 tags:
   - verifiable-origin
   - provenance
