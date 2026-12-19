@@ -129,7 +129,7 @@ For financial CISOs, compliance leaders, regulatory affairs, and agent-payment p
 
 - **Run the demo locally.** `git clone github.com/lemmaoracle/example-origin && pnpm install && pnpm demo` walks the end-to-end pre-execution attestation pipeline on your laptop in under five minutes.
 - **Join the developer waitlist.** [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR) — early access to the receiver-side middleware SDK and the whitepaper PDF.
-- **Talk to us about your workflow.** KYC screening, underwriting, month-end close, cross-system settlement — anywhere AI judgments need to survive audit. Register via [Discovery Call](https://tally.so/r/Pd2Rl5) — we respond within one business day.
+- **Talk to us about your workflow.** KYC screening, underwriting, month-end close, cross-system settlement — anywhere AI judgments need to survive audit. Register via [Discovery Call](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) — we respond within one business day.
 
 *Built for decisions that matter.*
 

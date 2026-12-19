@@ -101,7 +101,7 @@ draft: true
 
 医療機関での使い方は[医療・ヘルスケアのページ](https://lemma.frame00.com/ja/solutions/use-cases/healthcare/)にまとめています。電子カルテや文書管理のシステムへの組み込み方は、ご相談ください。
 
-[医療機関の記録について相談する →](https://tally.so/r/EkBqDX)
+[医療機関の記録について相談する →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 ## Resources
 

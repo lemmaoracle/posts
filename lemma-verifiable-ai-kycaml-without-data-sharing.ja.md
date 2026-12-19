@@ -72,4 +72,4 @@ Lemmaアプローチを導入すると、審査時間の大幅短縮と誤検知
 
 Lemmaの実践アプローチにより、KYC/AMLは信頼できるインフラへと進化します。ご興味をお持ちの金融機関・FinTech企業様は、以下よりお申し込みください。
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

@@ -82,7 +82,7 @@ Which use case fits your situation is a conversation we'd like to have.
 
 Talk to us about putting cryptographic verification to work for your organization. We respond within one business day.
 
-[Talk to us →](https://tally.so/r/Pd2Rl5)
+[Talk to us →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 Next week, we'll be making a formal announcement on one of the designs previewed in this whitepaper.
 

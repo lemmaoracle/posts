@@ -76,7 +76,7 @@ Models change. Proofs remain.
 | ---------------- | ------------------------------------------------------------- | ------------------------------- |
 | 1. See the demo  | Trust402 (payments guardrail) and provenance proofs in action | https://demo-lemma.frame00.com/ |
 | 2. Build with us | Trust402 API beta / waitlist                                  | https://tally.so/r/kd0bZR       |
-| 3. Talk to us    | Whitepaper / enterprise PoC consultation                      | https://tally.so/r/xX0VYv       |
+| 3. Talk to us    | Whitepaper / enterprise PoC consultation                      | [Contact us](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)       |
 
 For critical infrastructure CISOs, financial regulators, cyber policy operators, AI agent platforms, and x402 / MCP builders — the entry point is here, not as a detection-layer complement, but as the guardrail that sits inside the system.
 

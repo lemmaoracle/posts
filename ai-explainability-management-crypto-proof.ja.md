@@ -107,4 +107,4 @@ AI監査可能性を内部統制KPIとして設計する際、Lemmaが提供す�
 
 ### Lemmaの監査トレイルアーキテクチャに関心をお持ちの経営企画・内部統制・コンプライアンス担当者の方へ
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

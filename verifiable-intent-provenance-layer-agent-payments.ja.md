@@ -102,7 +102,7 @@ AIエージェントに任せられる範囲は、そのエージェントを「
 consent layer は標準が担います。**provenance layer は、いま動くデモで確かめられます。**
 
 - ▶ **来歴証明のデモを見る**：[demo.lemma.frame00.com](https://demo.lemma.frame00.com)
-- ▶ **自社のユースケースで相談する（30分・機微データの開示不要）**：[デモをリクエスト / Discovery Call](https://tally.so/r/EkBqDX?utm_source=blog&utm_medium=cta_mid&utm_campaign=verifiable_intent)
+- ▶ **自社のユースケースで相談する（30分・機微データの開示不要）**：[デモをリクエスト / Discovery Call](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87&utm_source=blog&utm_medium=cta_mid&utm_campaign=verifiable_intent)
 
 意図が証明される時代に、その判断の根拠まで検証可能にする設計を、一緒に描きます。
 
@@ -129,13 +129,13 @@ AP2（Agent Payments Protocol）は「意図をどう作り、どう共有する
 出力の「意味の正しさ」そのものではなく、**出力が何を根拠にしたか＝来歴**を暗号的に検証します。Lemma は Groth16 / Circom / Poseidon over BN254 などのプリミティブで、原文を開示せずに「根拠が辿れること」を示します。
 
 **Q. 試すには？**
-[デモ環境](https://demo.lemma.frame00.com)で来歴証明を確認できます。自社のユースケースに沿った検証は[デモリクエスト / Discovery Call](https://tally.so/r/EkBqDX?utm_source=blog&utm_medium=faq&utm_campaign=verifiable_intent)から（機微データの開示は不要です）。
+[デモ環境](https://demo.lemma.frame00.com)で来歴証明を確認できます。自社のユースケースに沿った検証は[デモリクエスト / Discovery Call](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87&utm_source=blog&utm_medium=faq&utm_campaign=verifiable_intent)から（機微データの開示は不要です）。
 
 ## 一緒に設計しませんか（CTA）
 
 x402 builder、MCP 開発者、AIエージェントを運用するチーム、あるいはシステムをまたいだ信頼のワークフローを構築するエンタープライズの方へ。意図が証明される時代だからこそ、その意図にもとづく**判断の根拠を検証する層**を重ねる価値があります。
 
-- ▶ **デモをリクエスト / Discovery Call（30分）**：[こちら](https://tally.so/r/EkBqDX?utm_source=blog&utm_medium=cta_tail&utm_campaign=verifiable_intent)
+- ▶ **デモをリクエスト / Discovery Call（30分）**：[こちら](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87&utm_source=blog&utm_medium=cta_tail&utm_campaign=verifiable_intent)
 - ▶ **来歴証明のデモを見る**：[demo.lemma.frame00.com](https://demo.lemma.frame00.com)
 
 **Built for decisions that matter.**
