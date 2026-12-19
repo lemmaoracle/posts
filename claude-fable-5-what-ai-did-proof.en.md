@@ -98,7 +98,7 @@ The four layers touched on here (provenance proof, verifiable AI, agent authorit
 
 If you are already weighing a concrete application in your operations, a 30-minute Discovery Call can map it to your specific workflows. You do not need to disclose any sensitive data (personal or confidential).
 
-[Book a Discovery Call →](https://tally.so/r/Pd2Rl5)
+[Book a Discovery Call →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 **Sources (external only)**
 

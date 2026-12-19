@@ -182,7 +182,7 @@ Lemma cryptographically guarantees the following facts in <Use Case Name>:
 
 Tell us about your use case. We'll respond within one business day.
 
-[Talk to us →](https://tally.so/r/EkBqDX)　　[<Pillar-specific secondary CTA> →](<URL>)
+[Talk to us →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)　　[<Pillar-specific secondary CTA> →](<URL>)
 
 
 ---

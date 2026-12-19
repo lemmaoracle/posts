@@ -104,7 +104,7 @@ Start by picking one workflow that takes in outside information and executes som
 - Decide what happens when you cannot confirm. Hold the processing, route it to a person — matched to the business impact.
 - Keep records, and try matching them. Bind what was received, the result of the checks, the approval and the outcome, then confirm you can detect later changes to those records.
 
-For companies operating AI agents, developers building on MCP or x402, and teams automating work that crosses organisations: which workflows should carry origin confirmation and verifiable records? Our [PoC consultation](https://tally.so/r/xX0VYv) is a place to work that out from a concrete workflow.
+For companies operating AI agents, developers building on MCP or x402, and teams automating work that crosses organisations: which workflows should carry origin confirmation and verifiable records? Our [PoC consultation](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) is a place to work that out from a concrete workflow.
 
 Built for decisions that matter.
 

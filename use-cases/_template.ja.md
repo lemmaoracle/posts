@@ -182,7 +182,7 @@ Lemma が<本 Use Case 名>で暗号的に保証する事実は以下です：
 
 ユースケースについてお聞かせください。1営業日以内にご返信いたします。
 
-[Talk to us →](https://tally.so/r/EkBqDX)　　[<Pillar 別の二次 CTA> →](<URL>)
+[Talk to us →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)　　[<Pillar 別の二次 CTA> →](<URL>)
 
 
 ---

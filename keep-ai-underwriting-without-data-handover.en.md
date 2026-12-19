@@ -88,7 +88,7 @@ Lemma is at the PoC stage, grounded in a reference architecture and a verifiable
 
 For lenders, financial-infrastructure integrators, or compliance leads exploring privacy-preserving credit underwriting — taking AI deeper into underwriting while looking for a design where AI doesn't hold personal data; building or integrating credit-decision models, LOS / CRM stacks; or standing up AI governance in the explainable-management context — we'd love to hear from you.
 
-- Enterprise discovery (whitepaper / PoC discussion): [tally.so/r/Pd2Rl5](https://tally.so/r/Pd2Rl5)
+- Enterprise discovery (whitepaper / PoC discussion): [Contact us](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 - Developer waitlist (Lemma API): [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR)
 
 **Built for decisions that matter.**

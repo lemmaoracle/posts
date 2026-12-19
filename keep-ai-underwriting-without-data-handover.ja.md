@@ -92,7 +92,7 @@ Lemma は reference architecture と検証可能なデモをもとに、PoC か�
 
 For lenders, financial-infrastructure integrators, or compliance leads exploring privacy-preserving credit underwriting: we'd love to hear from you.
 
-- Enterprise discovery（ホワイトペーパー DL / PoC 個別相談）: [tally.so/r/EkBqDX](https://tally.so/r/EkBqDX)
+- Enterprise discovery（ホワイトペーパー DL / PoC 個別相談）: [エンタープライズ相談](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 - Developer waitlist（Lemma API）: [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR)
 
 **Built for decisions that matter.**

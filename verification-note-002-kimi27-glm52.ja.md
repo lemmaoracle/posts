@@ -101,4 +101,4 @@ https://github.com/lemmaoracle/example-cyber-attack
 
 **御社のシステムは、AI攻撃に耐えますか？** 同じ攻撃シナリオで検証し、証明ゲートを差すべき場所を特定します。まずは30分のディスカバリーコールから（機微データの開示は不要です）。
 
-[Discovery Call を予約 →](https://tally.so/r/EkBqDX)
+[Discovery Call を予約 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

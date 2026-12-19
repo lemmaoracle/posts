@@ -101,7 +101,7 @@ You do not have to register every record at once. The easiest place to start is 
 
 How this works for hospitals is described on [the healthcare page](https://lemma.frame00.com/solutions/use-cases/healthcare/). To discuss building it into your EHR or document management system, get in touch.
 
-[Talk to us about medical records →](https://tally.so/r/Pd2Rl5)
+[Talk to us about medical records →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 ## Resources
 

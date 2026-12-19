@@ -7,4 +7,4 @@ Where is your credit / sanctions path redundant, and where is it generating risk
 
 Once the fit is visible, we move into NDA-bound work: industry-specific reference architecture, data-source connector patterns, PoC design.
 
-[Book a Discovery Call →](https://tally.so/r/EkBqDX) [Download the Whitepaper](/solutions)
+[Book a Discovery Call →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) [Download the Whitepaper](/solutions)

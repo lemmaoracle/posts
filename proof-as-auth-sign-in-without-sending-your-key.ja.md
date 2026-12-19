@@ -126,6 +126,6 @@ Proof-as-Auth は、より大きな Seal パターンのひとつの形です―
 
 - **Dashboard で試す** — Seal プルーフサインインは [dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin) でプレビュー公開中です。
 - **開発者ウェイトリストに登録** — [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR) で SDK と回路への早期アクセス。
-- **ご相談** — プロダクトやエージェントの鍵レス認証について [Discovery Call](https://tally.so/r/EkBqDX) を予約ください。原則 1 営業日以内にご返信いたします。
+- **ご相談** — プロダクトやエージェントの鍵レス認証について [Discovery Call](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87) を予約ください。原則 1 営業日以内にご返信いたします。
 
 *Built for decisions that matter.*

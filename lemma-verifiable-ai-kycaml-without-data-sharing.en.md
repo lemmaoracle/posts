@@ -101,4 +101,4 @@ High compatibility with existing systems ensures smooth transition.
 
 Lemma's practical approach transforms KYC/AML into trustworthy infrastructure. Financial institutions and FinTech companies interested in exploring Lemma's solution can apply below:
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

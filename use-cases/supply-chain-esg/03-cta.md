@@ -7,4 +7,4 @@ Tell us where compliance work concentrates today — across CBAM, EUDR, and DPP 
 
 If we see a fit, we move to NDA and then into per-regulation response mapping (CBAM calculation, EUDR DDS, DPP required attributes), reference architecture, and PoC design.
 
-[Book a Discovery Call →](https://tally.so/r/Pd2Rl5) [Download whitepaper](/services)
+[Book a Discovery Call →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) [Download whitepaper](/services)

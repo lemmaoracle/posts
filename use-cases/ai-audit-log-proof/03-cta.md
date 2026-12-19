@@ -7,4 +7,4 @@ Tell us where your current AI decisioning concentrates accountability risk. We'l
 
 If we see a fit, we move to NDA and then into sector-specific regulatory mapping (EU AI Act, ISO 42001, FSA AI guidelines), reference architecture, and PoC design.
 
-[Book a Discovery Call →](https://tally.so/r/Pd2Rl5) [Download whitepaper](/services)
+[Book a Discovery Call →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) [Download whitepaper](/services)

@@ -190,4 +190,4 @@ In the next article, we will delve into how, building on this verification layer
 Technical details and demo environments for Lemma’s “verifiable AI” and cryptographic RAG design are currently available in a closed, partner-only phase.
 If you are interested in this approach and would like to receive priority access as a potential partner organization, please apply below.
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

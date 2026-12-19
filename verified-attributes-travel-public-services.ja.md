@@ -124,4 +124,4 @@ Lemmaの検証済み属性が提示するのは、「データを出さなくて
 
 Lemmaの検証済み属性アーキテクチャに関心をお持ちの旅行・公共サービス・行政DX担当者の方へ
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

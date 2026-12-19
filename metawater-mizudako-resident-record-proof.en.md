@@ -62,7 +62,7 @@ The same structure extends to the AI's own judgments. Keeping a decision and the
 
 For those responsible for digital transformation in local government and public infrastructure, for systems integrators, and for companies that want to put AI to work without letting data leave their control. What can be proved, and which process to start from — we will work through it with you, starting from a 30-minute conversation.
 
-[Talk to us about adoption →](https://tally.so/r/EkBqDX)
+[Talk to us about adoption →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 ## Resources
 

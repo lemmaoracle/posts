@@ -124,4 +124,4 @@ Separating "the fact you want to verify" from "the raw data behind it" — this 
 
 For travel, public services, and administrative digitalization professionals interested in Lemma's verified attributes architecture —
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

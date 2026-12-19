@@ -126,6 +126,6 @@ For **platform engineers**, **security and identity teams**, and **builders of a
 
 - **Try it in the Dashboard.** Seal proof sign-in is live in preview at [dashboard.lemma.workers.dev](https://dashboard.lemma.workers.dev/signin).
 - **Join the developer waitlist.** [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR) — early access to the SDK and circuits.
-- **Talk to us.** Book a [Discovery Call](https://tally.so/r/Pd2Rl5) about keyless auth for your product or agents. We respond within one business day.
+- **Talk to us.** Book a [Discovery Call](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) about keyless auth for your product or agents. We respond within one business day.
 
 *Built for decisions that matter.*
