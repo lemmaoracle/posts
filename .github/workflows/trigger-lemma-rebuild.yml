@@ -12,6 +12,18 @@ jobs:
         run: |
           curl -X POST "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/${{ secrets.CLOUDFLARE_DEPLOY_HOOK_ID }}"
 
+      # 下書き（draft: true）は本番のビルドで外れ、Lemma の prerelease にだけ出る（lemma #1317）。
+      # prerelease も作り直すため、prerelease の枝の deploy hook があれば呼ぶ（無ければ飛ばす）。
+      - name: Trigger Cloudflare Deploy Hook (prerelease)
+        env:
+          HOOK_ID: ${{ secrets.CLOUDFLARE_PRERELEASE_DEPLOY_HOOK_ID }}
+        run: |
+          if [ -n "$HOOK_ID" ]; then
+            curl -X POST "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/$HOOK_ID"
+          else
+            echo "CLOUDFLARE_PRERELEASE_DEPLOY_HOOK_ID is not set; skipping prerelease rebuild"
+          fi
+
       - name: Log Trigger Details
         run: |
           echo "Triggered Cloudflare deploy hook for lemma"
