@@ -1,6 +1,11 @@
 ---
 slug: "privacy-enhancing-tech-uk-eu-japan"
 date: "2026.12.23"
+factCheck:
+  by: "Claude Fable 5.2"
+  at: "2026.12.23"
+  rev: "6da7901a979aa042"
+  ref: "https://github.com/lemmaoracle/posts/pull/169"
 draft: true
 category: "Industry"
 audience: business
@@ -63,13 +68,15 @@ relatedLinks:
 
 ## 英国：監督機関が「今後5年のうちに検討を」と勧めた
 
-英国には、個人情報の扱いを監督する国の機関として、情報コミッショナーオフィス（ICO）があります。日本の個人情報保護委員会に当たります。ICO は2023年6月19日に、プライバシー強化技術の指針（組織向けの手引き）を出しました。発表のなかで、コミッショナーのジョン・エドワーズ氏は次のように述べています。
+英国で個人情報の扱いを監督してきた国の機関が、情報コミッショナーオフィス（ICO）です。日本の個人情報保護委員会に当たります。法改正により、2026年9月30日に、コミッショナーの職から新しい法人「Information Commission」へ役割が引き継がれましたが、この記事では発表の時点の呼び名で ICO と書きます。ICO は2023年6月19日に、プライバシー強化技術の指針（組織向けの手引き）を出しました。発表のなかで、コミッショナーのジョン・エドワーズ氏は次のように述べています。
 
 > If your organisation shares large volumes of data, particularly special category data, we recommend that over the next five years you start considering using PETs.
 
 大量のデータ、とくに機微なデータを共有している組織は、今後5年のうちに使うことを検討し始めるように、という勧めです。指針は、金融・医療・研究・中央と地方の行政で大きな個人データを扱う、データ保護の責任者などに向けたものだと説明されています。
 
 指針は、差分プライバシー、合成データ、準同型暗号、ゼロ知識証明、信頼できる実行環境、複数の組織で行う秘密計算（マルチパーティ計算）などを、1つずつ章を立てて取り上げています。
+
+指針はその後も手が入っています。2026年9月28日には、ゼロ知識証明の説明が更新され、選択的開示をどう支えられるかが書き足されました。法改正を受けて、指針の全体も見直しの対象になっています。
 
 読むときの注意は3つあります。
 
@@ -147,6 +154,7 @@ Lemma は、見せずに照合する基盤です。冒頭の技術の表でい�
 
 - ICO urges organisations to harness the power of data safely by using privacy enhancing technologies（2023年6月19日） — [ICO](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2023/06/ico-urges-organisations-to-harness-the-power-of-data-safely-by-using-privacy-enhancing-technologies)
 - Privacy-enhancing technologies (PETs) 指針 — [ICO](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/privacy-enhancing-technologies/)
+- The Data (Use and Access) Act 2025 (Commencement No. 9 and Transitional and Saving Provisions) Regulations 2026（Information Commission への移行の日付） — [legislation.gov.uk](https://www.legislation.gov.uk/uksi/2026/1015/made)
 - Regulation (EU) 2024/1183（欧州デジタル ID の枠組み） — [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1183/oj)
 - Commission Implementing Regulation (EU) 2024/2979（ウォレットの中心となる機能の実施規則） — [EUR-Lex](https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj)
 - 令和8年 改正個人情報保護法について — [個人情報保護委員会](https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/)
