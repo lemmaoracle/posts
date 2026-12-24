@@ -1,13 +1,15 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.11"
+date: "2026.12.24"
+draft: true
 category: "Industry"
 audience: business
 industries: [finance, supply-chain]
-coverPhoto: /assets/covers/account-change-from-a-real-address.jpg
 section: "Essays"
 title: "その口座変更は、本人が頼んだものか — メール乗っ取りの事例から考える依頼の証明"
+ogTitle: "その口座変更は、本人が頼んだものか"
 abstract: "取引先のメールアカウントが乗っ取られると、振込先の変更依頼が、本物のアドレスから届きます。IPA が公開したビジネスメール詐欺の事例をもとに、メールの認証やログインの守りが何を確かめ、何を確かめていないのかを整理します。そのうえで、登録された担当者が、任された役割で、この依頼を出したことを、ゼロ知識証明で実行前に検証する設計と、その限界を紹介します。"
+solution: origin-check
 tags:
   - business-email-compromise
   - impersonation
@@ -24,6 +26,12 @@ relatedLinks:
   - label: "Proof-as-Auth: 鍵を一度も送らずにサインインする"
     href: "https://lemma.frame00.com/ja/blog/proof-as-auth-sign-in-without-sending-your-key/"
 ---
+
+**この記事の結論**
+
+- 取引先のメールアカウントが乗っ取られると、振込先の変更依頼は本物のアドレスから届きます。メールの認証も、自社のログインの守りも、この依頼を止めません
+- 確かめる対象を、アカウントや経路から「依頼そのもの」へ移します。登録した担当者が、任された役割で、この依頼を出したことを、実行の前に検証します
+- 証明で確かめられないことも残ります。最初の登録と鍵の管理、内容の妥当性は、人の確認と組み合わせます
 
 ## アドレスが本物なら、本人が頼んだと言えますか
 
@@ -71,7 +79,7 @@ IPA の資料は、両社がどのような守りを使っていたかには触�
 
 ## 依頼に証明を付ける
 
-Lemma では、振込先の変更のための回路 [account-change-v1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change) を公開しています。回路とは、「この条件を満たしている」ことを、条件に使った値を見せずに確かめるための計算の定義です。
+Lemma では、振込先の変更のための回路 [account-change-v1.1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change) を公開しています。回路とは、「この条件を満たしている」ことを、条件に使った値を見せずに確かめるための計算の定義です。
 
 取引先の担当者は、最初に一度だけ登録をします。このとき、証明に使う鍵が担当者のブラウザの中で作られます。支払う側にも Lemma にも、鍵は送られません。支払う側の登録簿に入るのは、鍵や役割から計算した値です。
 
@@ -127,11 +135,9 @@ Lemma では、振込先の変更のための回路 [account-change-v1](https://
 - 止める場所を決める。口座の登録を変えるときか、振込を承認するときか、確認が済むまで進めない箇所を一つ選びます。
 - 記録を残す。届いた依頼、確認した人、結果を同じ番号で結び付け、[あとから検証できる形](https://lemma.frame00.com/ja/blog/mcp-tool-call-audit-trail/)にしておきます。
 
-経理・財務の責任者、取引先の情報を管理するチーム、支払いを AI エージェントに任せようとしている開発者の皆さまへ。どの操作の手前に、どの確認を置くべきか。[個別相談](https://tally.so/r/xX0VYv)で、実際の業務の流れから一緒に検討できます。画面から使える形は、CLUBS のオプション「[Proof Gate](https://clubs.place/proof-gate)」として先行導入のご相談を受け付けています。
+経理・財務の責任者、取引先の情報を管理するチーム、支払いを AI エージェントに任せようとしている開発者の皆さまへ。どの操作の手前に、どの確認を置くべきか。実際の業務の流れから、一緒に検討できます。自社のシステムに組み込む場合は [Lemma Cyber](https://lemma.frame00.com/ja/cyber/)、画面から使う場合は CLUBS の会社プランのオプション「[Proof Gate](https://clubs.place/proof-gate)」をご覧ください。
 
-Models change. Proofs remain.
-
-Built for decisions that matter.
+[依頼を実行の前に確かめる方法について相談する →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 ## Resources
 

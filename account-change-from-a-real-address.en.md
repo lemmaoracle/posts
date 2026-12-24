@@ -1,13 +1,15 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.11"
+date: "2026.12.24"
+draft: true
 category: "Industry"
 audience: business
 industries: [finance, supply-chain]
-coverPhoto: /assets/covers/account-change-from-a-real-address.jpg
 section: "Essays"
 title: "Did they really ask for that account change? — What a mailbox takeover tells us about proving a request"
+ogTitle: "Did they really ask for that account change?"
 abstract: "When a supplier's mailbox is taken over, a request to change bank details arrives from a genuine address. Starting from a business email compromise case published by Japan's IPA, we set out what mail authentication and login protection confirm, and what they leave open. We then walk through a design that uses a zero-knowledge proof to verify, before execution, that a registered contact made this request in a role entrusted to them — and where that design stops."
+solution: origin-check
 tags:
   - business-email-compromise
   - impersonation
@@ -24,6 +26,12 @@ relatedLinks:
   - label: "Proof-as-Auth: Sign In Without Sending Your Key"
     href: "https://lemma.frame00.com/blog/proof-as-auth-sign-in-without-sending-your-key/"
 ---
+
+**Key points**
+
+- When a supplier's mailbox is taken over, the request to change bank details arrives from a genuine address. Email authentication and your own login protections do not stop it
+- Move the check from the account and the route to the request itself: before acting, verify that a registered contact, in the role they were given, made this particular request
+- A proof leaves some things unchecked. The first registration, key management and whether the request makes business sense still need people
 
 ## If the address is real, did that person make the request?
 
@@ -71,7 +79,7 @@ A digital signature can also confirm that the sender holds a registered key, and
 
 ## Attaching a proof to the request
 
-Lemma publishes a circuit for bank-detail changes, [account-change-v1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change). A circuit is the definition of a computation that confirms "these conditions are met" without showing the values the conditions were checked against.
+Lemma publishes a circuit for bank-detail changes, [account-change-v1.1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change). A circuit is the definition of a computation that confirms "these conditions are met" without showing the values the conditions were checked against.
 
 The supplier's contact registers once. The key used for proofs is created inside their browser at that point. It is sent neither to the payer nor to Lemma; what goes into the payer's registry is a value computed from the key and the role.
 
@@ -127,11 +135,9 @@ Some of this can start before any proof is built in.
 - Decide where to stop. Choose one point — when the account record is changed, or when the transfer is approved — that cannot be passed until confirmation is done.
 - Keep a record. Tie the request, the person who confirmed it and the result to one number, in [a form that can be verified later](https://lemma.frame00.com/blog/mcp-tool-call-audit-trail/).
 
-For heads of accounting and finance, teams that manage supplier records, and developers preparing to hand payments to AI agents: which confirmation belongs in front of which action? We can work through it from your actual operations in [a conversation with our team](https://tally.so/r/xX0VYv). For a version you use from a screen, we are taking early inquiries about [Proof Gate](https://clubs.place/proof-gate), an option in CLUBS (Japanese).
+For heads of accounting and finance, teams that manage supplier records, and developers preparing to hand payments to AI agents: which confirmation belongs in front of which action? We can work through it from your actual operations. To build it into your own systems, see [Lemma Cyber](https://lemma.frame00.com/cyber/). For a version you use from a screen, see [Proof Gate](https://clubs.place/proof-gate), an option on the CLUBS company plan (Japanese).
 
-Models change. Proofs remain.
-
-Built for decisions that matter.
+[Talk to us about checking a request before acting on it →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 ## Resources
 
