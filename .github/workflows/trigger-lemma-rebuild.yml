@@ -12,6 +12,15 @@ jobs:
         run: |
           curl -X POST "https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/${{ secrets.CLOUDFLARE_DEPLOY_HOOK_ID }}"
 
+      # 下書き（draft: true）は本番に出ず、prerelease で回覧する。prerelease は lemma の
+      # ブランチに新しいコミットが来たときだけ作り直されるので、lemma の側のワークフローを呼ぶ。
+      # 失敗しても本番の作り直しは止めない。
+      - name: Rebuild Lemma prerelease (drafts)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.LEMMA_GH_TOKEN }}
+        run: gh workflow run rebuild-prerelease.yml -R lemmaoracle/lemma --ref main
+
       - name: Log Trigger Details
         run: |
           echo "Triggered Cloudflare deploy hook for lemma"
