@@ -1,12 +1,11 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.24"
+date: "2026.12.10"
 factCheck:
   by: "Claude Fable 5.2"
   at: "2026.12.24"
   rev: "df79ada3960acd49"
   ref: "https://github.com/lemmaoracle/posts/pull/171"
-draft: true
 category: "Industry"
 audience: business
 industries: [finance, supply-chain]
