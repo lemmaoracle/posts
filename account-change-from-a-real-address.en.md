@@ -85,11 +85,11 @@ The supplier's contact registers once. The key used for proofs is created inside
 
 To request a change, the contact creates a proof on their own device. It passes only when all of the following hold.
 
-- The contact is in the payer's registry and holds the registered key.
-- The registered role matches the role required to change bank details.
-- The time of registration is earlier than the time the request was received.
-- The holder name on the new account matches the registered name of the supplier. Even with a leaked key, no proof can be made that names a different holder. The name on the actual account is checked against the payer's and the bank's records.
-- The proof is bound to a number the payer issued for this request, and to its deadline.
+- [x] **The contact is in the payer's registry and holds the registered key.**
+- [x] **The registered role matches the role required to change bank details.**
+- [x] **The time of registration is earlier than the time the request was received.**
+- [x] **The holder name on the new account matches the registered name of the supplier.** Even with a leaked key, no proof can be made that names a different holder. The name on the actual account is checked against the payer's and the bank's records.
+- [x] **The proof is bound to a number the payer issued for this request, and to its deadline.**
 
 Taking over a mailbox does not yield the key. A request whose address and thread look genuine can still be told apart before execution, because it arrives with no valid proof.
 
