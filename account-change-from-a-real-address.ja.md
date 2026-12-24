@@ -4,7 +4,7 @@ date: "2026.12.24"
 factCheck:
   by: "Claude Fable 5.2"
   at: "2026.12.24"
-  rev: "b0bcac80293d5a3e"
+  rev: "74304dfd09f08e5b"
   ref: "https://github.com/lemmaoracle/posts/pull/171"
 draft: true
 category: "Industry"
@@ -84,7 +84,7 @@ IPA の資料は、両社がどのような守りを使っていたかには触�
 
 ## 依頼に証明を付ける
 
-Lemma では、振込先の変更のための回路 [account-change-v1.1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change) を公開しています。回路とは、「この条件を満たしている」ことを、条件に使った値を見せずに確かめるための計算の定義です。
+Lemma では、振込先の変更のための回路 [account-change-v1.1](https://lemma.frame00.com/ja/solutions/impersonation/) を用意しています。回路とは、「この条件を満たしている」ことを、条件に使った値を見せずに確かめるための計算の定義です。
 
 取引先の担当者は、最初に一度だけ登録をします。このとき、証明に使う鍵が担当者のブラウザの中で作られます。支払う側にも Lemma にも、鍵は送られません。支払う側の登録簿に入るのは、鍵や役割から計算した値です。
 
@@ -98,7 +98,7 @@ Lemma では、振込先の変更のための回路 [account-change-v1.1](https:
 
 メールアカウントを乗っ取っただけでは、鍵は手に入りません。アドレスも話の流れも本物と同じ依頼でも、証明を付けられなければ、実行の前で見分けられます。
 
-技術的には、Groth16 over BN254 の証明を Circom の回路で作り、登録簿は Poseidon ハッシュの Merkle ツリーで持ちます。担当者の鍵、登録された名義、新旧の口座の情報は、どれも回路の秘密入力です。
+技術的には、Groth16 over BN254 の証明を Circom の回路で作り、登録簿は Poseidon ハッシュの Merkle ツリーで持ちます。担当者の鍵、登録された名義、新旧の口座の情報は、どれも回路の秘密入力です。回路のソースは [GitHub](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change) で読めます。
 
 ### 口座番号のハッシュも、公開しない
 
