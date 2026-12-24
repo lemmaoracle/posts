@@ -45,9 +45,9 @@ In [our piece on the J-Alert report](https://lemma.frame00.com/blog/j-alert-spoo
 
 In May 2024, Japan's Information-technology Promotion Agency (IPA) published [detailed case 7](https://www.ipa.go.jp/security/bec/hjuojm0000003c8r-att/bec_case7.pdf) in its series on business email compromise (Japanese). It took place between November and December 2023, between a company in Japan (the payer) and an overseas supplier (the payee). The loss exceeded ten million yen.
 
-The account taken over belonged to a product contact at the supplier who was copied on the thread. IPA infers that the attacker read the correspondence from there. The first message asked when payment was scheduled. About a week before the payment date came a request to change the destination account, citing an audit and attaching a document with the new details. The supplier's other staff on CC had been swapped for fake addresses on a domain one character off. After the transfer, a reply arrived from that fake domain under the accounting contact's name, and the genuine inquiry went unnoticed for longer.
+The account believed to have been taken over belonged to a product contact at the supplier who was copied on the thread. IPA infers that the attacker read the correspondence from there. The first message asked when payment was scheduled. About a week before the payment date came a request to change the destination account, citing an audit and attaching a document with the new details. From the first message on, the supplier's other staff on CC had been swapped for fake addresses on a domain one character off. After the transfer, the real accounting contact asked why payment had not arrived. Within half a day a message from the fake domain, under that contact's name, followed. The payer replied to the newer one, so the answer never reached the real supplier. IPA infers the aim was to delay discovery.
 
-IPA believes the change request itself was sent from the supplier's legitimate account. Neither the sender's address nor the thread gave the payer an easy way to see that someone else had written it.
+IPA believes the change request itself was sent from the supplier's legitimate account. The payer did question the bank's country and the signature, and accepted the answers that came back. IPA infers that neither the sender's address nor the thread made it easy to notice anything wrong.
 
 ## Mail authentication and login protection answer different questions
 
@@ -60,7 +60,7 @@ IPA's report does not say which defenses the two companies had in place. Here is
 | Detection of unusual mail or actions | Whether anything differs from normal                   | Hard to spot on the usual account over the usual route |
 | Calling back a number on file        | Whether the person confirms it over a separate channel | Effective, though every request takes someone's time   |
 
-Each has its role. But the first three look at accounts and routes, not at the request itself. Japan's National Police Agency [advises confirming by a means other than email](https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html) because the only way to ask the person directly lies outside email.
+Each has its role. But the first three look at accounts and routes, not at the request itself. Japan's National Police Agency also [advises confirming by a means other than email](https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html). The only way to ask the person directly lies outside email.
 
 Calling back is still the central measure. The question is whether the same confirmation can happen on every request, without resting on one employee's memory and time.
 
@@ -87,8 +87,8 @@ To request a change, the contact creates a proof on their own device. It passes 
 
 - The contact is in the payer's registry and holds the registered key.
 - The registered role matches the role required to change bank details.
-- Registration was complete when the request was received. A key registered afterwards cannot produce a proof for that request.
-- The holder name on the new account matches the registered name of the supplier. Even with a leaked key, no proof can be made for an account under a different name.
+- The time of registration is earlier than the time the request was received.
+- The holder name on the new account matches the registered name of the supplier. Even with a leaked key, no proof can be made that names a different holder. The name on the actual account is checked against the payer's and the bank's records.
 - The proof is bound to a number the payer issued for this request, and to its deadline.
 
 Taking over a mailbox does not yield the key. A request whose address and thread look genuine can still be told apart before execution, because it arrives with no valid proof.
@@ -101,11 +101,11 @@ The values used for verification do not include the account number. They do not 
 
 A hash cannot be run backwards. But an account number has a fixed number of digits. Once the bank and branch are known, an attacker can compute the hash of every possible number and compare, until the original turns up.
 
-So a single-use random value is mixed in for each request, and only the result leaves the proof. Only the payer, who holds both that random value and the account details, can match it against the actual account.
+So a single-use random value is mixed in for each request, and only the result leaves the proof. Without the random value, a third party cannot work back to the account. The payer, who holds it together with the account details, can match it against the actual account.
 
 ## "The proof is valid" and "this payment may go ahead" are two decisions
 
-Proofs can be verified through [the Lemma API](https://lemma.frame00.com/solutions/impersonation/). It is free, and needs no key and no account.
+Proofs can be verified through [the Lemma API](https://lemma.frame00.com/docs/api/). It is free, and needs no API key and no account.
 
 What comes back, though, answers only whether the proof is valid. A proof used for an earlier change is still a valid proof when someone sends it again. When you build this in, the payer's system also confirms two things.
 
