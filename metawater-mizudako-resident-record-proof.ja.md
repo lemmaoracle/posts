@@ -62,7 +62,7 @@ relatedLinks:
 
 自治体・公共インフラの DX をご担当の方、SIer、そしてデータを外に出さずに AI 活用を進めたい企業の方へ。何を証明でき、どの業務から組み込めるか——30分のご相談から、一緒に整理します。
 
-[導入のご相談 →](https://tally.so/r/EkBqDX)
+[導入のご相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 ## Resources
 

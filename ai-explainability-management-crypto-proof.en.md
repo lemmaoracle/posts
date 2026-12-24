@@ -107,4 +107,4 @@ Cryptographic proof is a technology that changes trust from a "claim" to a "proo
 
 ### For Corporate Planning, Internal Control, and Compliance Officers Interested in Lemma's Audit Trail Architecture
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

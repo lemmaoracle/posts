@@ -7,6 +7,7 @@ section: "Essays"
 title: "エージェント間の暗号的信頼チェーン：A2A連携が変えるAPI経済"
 abstract: "AIエージェント同士の連携（A2A）が広がる中、信頼性の担保が最大の課題です。Lemmaは組織アイデンティティの署名、ポリシー属性のZK証明、権限スコープの検証可能化の3層からなる暗号的信頼チェーンを提案し、API経済の構造的な問題を解決します。これにより、KYC/AML審査のプロトコルレベル自動化や、経営レベルの信頼指標の確立が可能になります。"
 cover: "assets/cover-solutions.png"
+solution: agent-authority
 tags:
   - agent-security
   - provenance
@@ -139,4 +140,4 @@ AIエージェント施策を経営として評価するとき、「処理速度
 Lemma の暗号的信頼チェーンと A2A 連携の詳細な技術仕様およびデモ環境は、現在クローズドで提供準備を進めています。
 AIエージェント同士の連携やAPI経済における信頼レイヤーの実装に関心をお持ちの事業会社・FinTech・SIer・プロダクト開発チームの方で、パートナー候補としての優先案内をご希望の場合は、以下よりお申込みください。
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

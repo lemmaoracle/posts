@@ -1,14 +1,14 @@
 ---
-title: "Proof of Qualified Assignment & Safety Training"
+title: "Assigning qualified staff"
 published: 2026-06-02
-updated: 2026-08-07
-abstract: "Prove that qualified, safety-trained personnel performed a task without exposing their record. Primes and auditors can verify only that the worker is qualified, and the records cannot be tampered with afterward."
+updated: 2026-12-17
+abstract: 'The issuer of a qualification or safety course signs "qualified" or "completed." Whoever assigns the work can check only the conditions needed, without receiving training records or personal data.'
 thesis: "Assigned ≠ qualified"
 pillar: regulatory-attribute-proof
 industries:
   - mfg
   - pub
-cardSummary: "Prove and verify \"qualified\" without exposing the worker's record."
+cardSummary: 'The issuer of a qualification or safety course signs "qualified" or "completed." Whoever assigns the work can check only the conditions needed, without receiving training records or personal data.'
 targetVerticals:
   - Manufacturing
   - Critical infrastructure
@@ -22,14 +22,15 @@ tags:
   - zk-proof
 relatedUseCases:
   - supplier-credential-verification
-  - long-term-contract-record
-  - ai-audit-log-proof
+  - kyc-aml-selective-disclosure
+  - internal-control-approval-proof
+scenes:
+  - title: "Starting work in healthcare"
+    text: "Check only that license and training requirements are met, before the first day."
+  - title: "Health checks before work"
+    text: "Receive only that the requirements are met, not the health-check results."
 ---
 
-# Use Case: Proof of Qualified Assignment & Safety Training
+# Assigning qualified staff
 
-## Thesis
-
-**Assigned ≠ qualified**
-
-Prove that qualified, safety-trained personnel performed a task — without exposing their record. Primes and auditors verify only "qualified," tamper-free.
+The issuer of a qualification or safety course signs "qualified" or "completed." Whoever assigns the work can check only the conditions needed, without receiving training records or personal data.

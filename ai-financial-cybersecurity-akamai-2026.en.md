@@ -89,7 +89,7 @@ Index: [Lemma Critical Brief](https://lemma.frame00.com/critical/briefs/)
 
 ---
 
-For security and compliance leaders at financial institutions, fintechs, and payment operators — about the design of the proof layer beyond detection, we typically respond within one business day. [Talk to us →](https://tally.so/r/Pd2Rl5)
+For security and compliance leaders at financial institutions, fintechs, and payment operators — about the design of the proof layer beyond detection, we typically respond within one business day. [Talk to us →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
 ---
 

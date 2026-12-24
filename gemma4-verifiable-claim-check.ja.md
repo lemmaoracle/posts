@@ -96,6 +96,6 @@ AIのクレームチェックから始めたのは、信頼の問題が直感的
 **試す**
 
 - リポジトリ: [example-claim-check](https://github.com/lemmaoracle/example-claim-check)（Apache 2.0）
-- あなたのスタックでの検証可能AIについて、[話しましょう](https://tally.so/r/EkBqDX)
+- あなたのスタックでの検証可能AIについて、[話しましょう](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 *GemmaおよびGemma 4はGoogle LLC / Google DeepMindの商標であり、ここではモデルを特定するための記述的用法として使用しています。本プロジェクトは独立したものであり、Googleによる支持や提携を受けたものではありません。FRAME00 / Lemmaによる制作。*

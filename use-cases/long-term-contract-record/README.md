@@ -1,14 +1,14 @@
 ---
-title: "Long-Term Contract Records, Provable Years Later"
+title: "Contract, quote and inspection records"
 published: 2026-06-02
-updated: 2026-08-07
-abstract: "On 15–20 year contracts, prove cryptographically that a record legitimately existed and was legitimately amended at the time — without revealing its contents — even when amounts, specs, or inspection records are disputed years later."
+updated: 2026-12-17
+abstract: "Register the fingerprint of a contract, quote or inspection record when it is made. Years later, the other party can also check that the record has not been altered since. The original stays where it is."
 thesis: "Having a record ≠ being able to prove it"
 pillar: verifiable-origin
 industries:
   - mfg
   - pub
-cardSummary: "Prove contract and quote records tamper-free, without revealing contents — even years later."
+cardSummary: "Register the fingerprint of a contract, quote or inspection record when it is made."
 targetVerticals:
   - Manufacturing
   - Critical infrastructure (power, water, transport)
@@ -21,15 +21,11 @@ tags:
   - public-sector
   - zk-proof
 relatedUseCases:
+  - internal-control-approval-proof
+  - incident-response-record
   - supply-chain-component-provenance
-  - ai-audit-log-proof
-  - counterparty-screening
 ---
 
-# Use Case: Long-Term Contract Records, Provable Years Later
+# Contract, quote and inspection records
 
-## Thesis
-
-**Having a record ≠ being able to prove it**
-
-For 15–20 year maintenance contracts and infrastructure ledgers, prove cryptographically — without revealing the contents — that an amount, spec, or inspection record "legitimately existed and was legitimately amended at that time," even when the question arrives years later.
+Register the fingerprint of a contract, quote or inspection record when it is made. Years later, the other party can also check that the record has not been altered since. The original stays where it is.

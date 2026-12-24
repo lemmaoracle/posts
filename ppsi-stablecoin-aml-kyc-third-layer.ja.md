@@ -170,6 +170,6 @@ PPSI 施行は、ステーブルコインを扱う事業者にとって、顧客
 
 PPSI 対応をきっかけに、それ以外の用途も含めて Lemma の導入をご検討中のステーブルコイン発行者・採用事業者様からのご相談をお待ちしております。原則 1 営業日以内にご返信いたします。
 
-[**Talk to us →**](https://tally.so/r/EkBqDX)
+[**Talk to us →**](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 *Built for decisions that matter.*

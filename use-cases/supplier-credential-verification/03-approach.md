@@ -1,8 +1,7 @@
 ---
-title: "Our approach"
+title: "How it works"
 ---
 
+The certifying body signs each item: type, scope, expiry date. Only the items needed, and a proof of the signature, are passed on.
 
-We verify only that a supplier "validly holds" a certification, license, or insurance — as a proof. The original (the certificate's contents) is not handed over. Because revocation (expiry, withdrawal) is trackable, "valid when submitted but now lapsed" is detectable.
-
-Attributes are chained with issuer signatures from each supplier tier; the assembler verifies them as ZK proofs.
+What can be checked is the content as signed by the issuer. Early withdrawal is handled together with a check to the issuer.

@@ -7,6 +7,7 @@ section: "Essays"
 title: "Verifiable AI: A New RAG Design that Demonstrates Trust Origins with Cryptography"
 abstract: "Addressing the trust challenges of AI agents and RAG systems, we propose a novel design that leverages cryptographic technologies (zero-knowledge proofs, selective disclosure, and provenance tracking). This approach builds a verification layer for data origins and condition compliance before AI reads the data, ensuring the overall reliability of the system."
 cover: "assets/cover-technical.png"
+solution: origin-check
 tags:
   - rag
   - zk-proof
@@ -190,4 +191,4 @@ In the next article, we will delve into how, building on this verification layer
 Technical details and demo environments for Lemma’s “verifiable AI” and cryptographic RAG design are currently available in a closed, partner-only phase.
 If you are interested in this approach and would like to receive priority access as a potential partner organization, please apply below.
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

@@ -211,4 +211,4 @@ We recommend starting with these three areas:
 
 If you are interested in partnering with Lemma or exploring PoC and co-development opportunities, please register as a partner candidate via the form below.
 
-[Enterprise consultation →](https://tally.so/r/EkBqDX)
+[Enterprise consultation →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

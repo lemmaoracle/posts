@@ -78,7 +78,7 @@ Models change. Proofs remain.
 | ----------------------- | ------------------------------------------------ | ------------------------------- |
 | 1. デモを見る           | Trust402（決済領域ガードレール）と来歴証明の動作 | https://demo-lemma.frame00.com/ |
 | 2. 開発者として参加     | Trust402 API ベータ / waitlist                   | https://tally.so/r/kd0bZR       |
-| 3. エンタープライズ相談 | Whitepaper 取得・PoC 個別相談                    | https://tally.so/r/xX0VYv       |
+| 3. エンタープライズ相談 | Whitepaper 取得・PoC 個別相談                    | [相談する](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)       |
 
 重要インフラ運用者、金融規制対応チーム、サイバー政策実務者、AI エージェント運用企業、x402 / MCP ビルダー — いずれの読者にとっても、検出層の補完ではなく、システムの内側に立つガードレールの議論に入る入口を用意しています。
 

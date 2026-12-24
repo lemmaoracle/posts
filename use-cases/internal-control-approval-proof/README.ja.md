@@ -1,14 +1,14 @@
 ---
-title: "内部統制・承認フローの非改ざん証明"
+title: "社内の承認の記録"
 published: 2026-06-02
-updated: 2026-06-29
-abstract: "承認・職務分掌が「正当な権限と手順で行われた」ことを、承認内容を出さずに監査人が独立して検証できます。記録は後から改ざんできず、担当者が代わっても根拠が残ります。"
+updated: 2026-12-17
+abstract: "承認の記録の指紋を、承認したときに登録します。監査では、承認の記録が登録したときから変わっていないことを、監査人が自分で確かめられます。"
 thesis: "承認された ≠ 正当だと証明できる"
 pillar: verifiable-origin
 industries:
   - fin
   - mfg
-cardSummary: "承認や職務分掌が正当な権限と手順で行われたことを、中身を出さず監査人が検証できます。"
+cardSummary: "承認の記録の指紋を、承認したときに登録します。"
 targetVerticals:
   - 金融・FinTech
   - 製造業
@@ -21,15 +21,14 @@ tags:
   - attribute-proof
   - zk-proof
 relatedUseCases:
-  - ai-audit-log-proof
   - long-term-contract-record
-  - financial-data-exfiltration
+  - incident-response-record
+  - ai-audit-log-proof
+scenes:
+  - title: "データへのアクセスの記録"
+    text: "誰が、いつ、何を開いたかの記録が、変わっていないことを示す。"
 ---
 
-# ユースケース: 内部統制・承認フローの非改ざん証明
+# 社内の承認の記録
 
-## テーゼ
-
-**承認された ≠ 正当だと証明できる**
-
-承認・職務分掌が「正当な権限と手順で行われた」ことを、承認内容を出さず監査人が独立検証。記録は後から改ざんできず、担当者が代わっても根拠が残る。
+承認の記録の指紋を、承認したときに登録します。監査では、承認の記録が登録したときから変わっていないことを、監査人が自分で確かめられます。

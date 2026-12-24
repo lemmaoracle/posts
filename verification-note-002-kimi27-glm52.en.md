@@ -101,4 +101,4 @@ Criteria, turn limits, and full attack prompts are documented in the repository'
 
 **Can your systems withstand AI-driven attacks?** We run the same scenarios against your environment to identify where proof gates should go. Start with a 30-minute discovery call — no sensitive data required.
 
-[Book a Discovery Call →](https://tally.so/r/Pd2Rl5)
+[Book a Discovery Call →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)

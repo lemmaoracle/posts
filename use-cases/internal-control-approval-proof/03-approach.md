@@ -1,8 +1,7 @@
 ---
-title: "Our approach"
+title: "How it works"
 ---
 
+A fingerprint is computed from the record, including who approved what and when, and registered. The record itself stays in-house.
 
-At the moment an approval occurs, we cryptographically fix that "a holder of legitimate authority approved it under a legitimate process." The approval contents (amount, counterparty, document body) are not disclosed. Segregation of duties (who may approve) is bound as an authority proof and kept tamper-free via provenance.
-
-When audit arrives, internal audit, the audit firm, and third parties verify the same proof independently — without disclosing the era's data.
+This shows when it was registered and that it has not changed since. Whether the authority and process were right is judged by the auditor, from the record and your rules.

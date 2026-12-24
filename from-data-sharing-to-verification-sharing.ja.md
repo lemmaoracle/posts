@@ -9,6 +9,7 @@ section: "Essays"
 title: "データ共有から検証共有へ：サプライチェーン信頼基盤の進化"
 abstract: "従来のサプライチェーンでは、信頼構築のためにデータ共有か第三者監査というトレードオフが避けられませんでした。Lemmaはゼロ知識証明を用い、データそのものを共有せずに検証結果だけを流通させる「検証共有」という第三の選択肢を提案します。これにより、プライバシーを保持したままリアルタイムでの自動検証が可能になり、AIエージェントによる自律的な調達判断を実現します。"
 cover: "assets/cover-solutions.png"
+solution: dataless
 tags:
   - supply-chain
   - zk-proof
@@ -113,6 +114,6 @@ W3C Verifiable Credentials（VC）やDIDと組み合わせることで、証明�
 Lemmaの検証共有アーキテクチャに関心をお持ちの調達・サプライチェーン担当者の方へ  
 ご関心のある方はお気軽に以下よりお申し込みください。
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 ---

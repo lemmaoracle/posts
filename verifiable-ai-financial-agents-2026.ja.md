@@ -132,7 +132,7 @@ Anthropic の業務 AI ランタイム、Microsoft 365 の組み込みインタ�
 
 - **手元で動かす** — `git clone github.com/lemmaoracle/example-origin && pnpm install && pnpm demo` で Kelp DAO / rsETH シナリオの pre-execution attestation パイプラインを 5 分以内に走らせられます
 - **開発者ウェイトリストに登録** — [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR) で receiver-side middleware SDK と Whitepaper PDF への早期アクセス
-- **ご相談** — KYC・与信・月次決算・クロスシステム決済など、判断証跡が必要な業務がある **金融機関の CISO・IT 責任者**、**コンプライアンス・リスク管理責任者**、**規制対応担当**、**x402 / MCP / agent commerce builder** の方は [Discovery Call](https://tally.so/r/EkBqDX) を予約ください。原則 1 営業日以内にご返信いたします
+- **ご相談** — KYC・与信・月次決算・クロスシステム決済など、判断証跡が必要な業務がある **金融機関の CISO・IT 責任者**、**コンプライアンス・リスク管理責任者**、**規制対応担当**、**x402 / MCP / agent commerce builder** の方は [Discovery Call](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87) を予約ください。原則 1 営業日以内にご返信いたします
 
 *Built for decisions that matter.*
 

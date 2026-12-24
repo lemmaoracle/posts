@@ -1,13 +1,13 @@
 ---
-title: "Tamper-Proof Incident & Complaint Records"
+title: "Complaint and incident records"
 published: 2026-06-03
-updated: 2026-06-29
-abstract: "For complaints and incidents such as food safety or injury, prove later \"when and how it was handled\" without exposing customer data or details — the records are tamper-proof and independently verifiable."
+updated: 2026-12-17
+abstract: "Register the record of how a complaint or incident was handled when it is written. Later, you can check that the record has not changed since then. Customer information is not sent."
 thesis: "Prove the response, not the customer's data."
 pillar: verifiable-origin
 industries:
   - svc
-cardSummary: "Prove \"when and how\" an incident was handled — without exposing customer data or details."
+cardSummary: "Register the record of how a complaint or incident was handled when it is written."
 targetVerticals:
   - Hospitality & food service
   - Retail & services
@@ -19,15 +19,11 @@ tags:
   - selective-disclosure
   - zk-proof
 relatedUseCases:
-  - long-term-contract-record
   - internal-control-approval-proof
-  - customer-flag-need-to-know
+  - long-term-contract-record
+  - supplier-credential-verification
 ---
 
-# Use Case: Tamper-Proof Incident & Complaint Records
+# Complaint and incident records
 
-## Thesis
-
-**Prove the response, not the customer's data.**
-
-For complaints and incidents — food safety, injury — the record's survival is not the same as its integrity. Lemma anchors the moment of response cryptographically, fixing "when, by what procedure, and who handled it" tamper-free. The contents (customer data, details) stay in-house, and "we handled it legitimately" can be shown years later while opening the basis only as needed.
+Register the record of how a complaint or incident was handled when it is written. Later, you can check that the record has not changed since then. Customer information is not sent.

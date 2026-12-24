@@ -8,6 +8,7 @@ coverPhoto: /assets/covers/stablecoin-payment-reconciliation.jpg
 section: "Essays"
 title: "帳簿を開示せずに突き合わせる。ステーブルコイン決済の月末をスムーズに"
 abstract: "円建てステーブルコインでの支払いは、送金そのものはすでに数分で終わります。月に数百件、数千件の取引がある事業者では、オンチェーンのイベントを走査しただけでは足りません。総額は合わないのに、どの取引がずれているか分からない——その内訳は送金に乗らないからです。Lemma の照合は、互いのデータを開示せずに一致だけを確かめます。オンチェーンの決済記録と、支払う側の会計と、受け取る側の会計。この3つが同じ支払いを指しているかを、中身を見せずに突き合わせます。"
+solution: dataless
 tags:
   - stablecoin
   - reconciliation

@@ -1,15 +1,15 @@
 ---
-title: "AI 監査ログ証明"
+title: "AI の判断の記録"
 published: 2026-05-07
-updated: 2026-08-07
-abstract: "AI の判断の帰属を、判断した時点で ZK 証明として固定します。モデルを更新した後でも当時の根拠まで遡って説明でき、説明責任を確実に果たせます。"
+updated: 2026-12-17
+abstract: "AI が判断したときの、モデル名・入力・出力の記録を登録します。モデルを更新したあとでも、当時の記録が変わっていないことを確かめられます。"
 thesis: "監査される ≠ 説明できる"
 pillar: verifiable-ai
 industries:
   - fin
   - pub
   - ai
-cardSummary: "AIの判断根拠を判断時に固定し、モデル更新後も後から説明できます。"
+cardSummary: "AI が判断したときの、モデル名・入力・出力の記録を登録します。"
 targetVerticals:
   - 金融サービス
   - 保険
@@ -20,14 +20,16 @@ tags:
   - iso-42001
   - zk-proof
 relatedUseCases:
-  - rag-source-attestation
-  - financial-data-exfiltration
+  - ai-document-isolation
+  - internal-control-approval-proof
+  - agent-expense-approval
+scenes:
+  - title: "モデルの切り替え"
+    text: "更新の前後で、どのモデルのどの記録かを分けて残す。"
+  - title: "AI の規制で求められる記録"
+    text: "リスク評価や人の確認の記録が、変わっていないことを示す。"
 ---
 
-# ユースケース: AI 監査ログ証明
+# AI の判断の記録
 
-## テーゼ
-
-**監査される ≠ 説明できる**
-
-金融・公共分野のAIが下した判断は、モデル更新で根拠が散逸します。EU AI Act・ISO 42001は説明可能な運用を要求しますが、平文ログだけでは決定の改ざん不能性を証明できません。LemmaはAI判断の帰属にZK証明を付け、モデルが変わっても過去判断の根拠を遡れる構造を残します。
+AI が判断したときの、モデル名・入力・出力の記録を登録します。モデルを更新したあとでも、当時の記録が変わっていないことを確かめられます。

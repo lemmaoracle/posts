@@ -8,6 +8,7 @@ coverPhoto: /assets/covers/stablecoin-payment-reconciliation.jpg
 section: "Essays"
 title: "Reconcile without opening the books. A smoother month-end for stablecoin payments"
 abstract: "With yen-denominated stablecoins, the transfer itself already settles in minutes. For a business that books hundreds or thousands of payments a month, scanning on-chain events is not enough. The totals do not agree, and you cannot tell which transaction is wrong — because the breakdown never travelled with the transfer. Lemma's reconciliation confirms a match without either side disclosing its data. The on-chain settlement record, the payer's ledger and the payee's ledger: it checks that all three point at the same payment, without showing the contents."
+solution: dataless
 tags:
   - stablecoin
   - reconciliation

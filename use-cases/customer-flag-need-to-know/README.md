@@ -1,15 +1,15 @@
 ---
-title: "Need-to-Know Field Signals"
+title: "Flagging a customer without sharing the reason"
 published: 2026-06-03
-updated: 2026-08-07
-abstract: "High-risk-customer handling, credit flags, two-person-rule triggers — circulate only the fact that a case applies, never the reason or basis. The underlying data stays with the back office (authorized staff); the front line acts on the mark, and the basis for issuing it can be proven after the fact for audit. Keep your existing customer management and blacklist sharing — add only a proof layer."
+updated: 2026-12-17
+abstract: 'The front line receives only a handling category such as "flagged." The reason stays with authorized staff. If the record is registered when the flag is set, you can later check that it has not changed.'
 thesis: "The mark travels. The reason doesn't."
 pillar: regulatory-attribute-proof
 industries:
   - svc
   - fin
   - pub
-cardSummary: "Circulate only the mark — high-risk customer, credit flag, two-person rule — to the front line; the reason stays with authorized staff and the issuing basis is provable later. Your customer management stays as-is."
+cardSummary: 'The front line receives only a handling category such as "flagged." The reason stays with authorized staff.'
 targetVerticals:
   - Retail & services
   - Finance & insurance
@@ -28,14 +28,10 @@ tags:
   - zk-proof
 relatedUseCases:
   - counterparty-screening
-  - kyc-aml-selective-disclosure
-  - ai-audit-log-proof
+  - internal-control-approval-proof
+  - age-eligibility-verification
 ---
 
-# Use Case: Need-to-Know Field Signals
+# Flagging a customer without sharing the reason
 
-## Thesis
-
-**The mark travels. The reason doesn't.**
-
-High-risk-customer handling, credit flags, two-person-rule triggers — to act, the front line needs only the fact that a case *applies* (the mark), not the reason behind it. Show the reason and you invite leakage and inconsistent judgment; hide it and you can't later prove the flag was legitimate. Lemma circulates only the **mark (handling category)** to the front line as a proof, while the underlying basis stays with the back office (authorized staff) and is viewed via selective disclosure. Who set the mark, when, and on what basis remains tamper-proof as **provenance (Pillar 01)**, so audits, complaints, and subject-access requests can be answered by proving the issuing basis after the fact — only as needed. Keep your existing customer management and blacklist sharing; add only the proof layer.
+The front line receives only a handling category such as "flagged." The reason stays with authorized staff. If the record is registered when the flag is set, you can later check that it has not changed.

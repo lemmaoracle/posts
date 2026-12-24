@@ -6,6 +6,7 @@ section: "Changelog"
 title: "ホワイトペーパー公開：AIの判断根拠を証明する設計書"
 abstract: "AIエージェントが実務の判断を担いはじめた今、「そのAIは何を根拠に判断したのか」を証明する仕組みが、現行スタックには存在しません。Lemma Oracleはホワイトペーパー（v1.0）を公開し、データを開示せずに事実を証明するZK証明ベースの信頼インフラを提示します。真正性・プライバシー・監査可能性の3つの保証と、5つのCOREユースケース・2つのADVANCEDシナリオを通じて、EU AI法時代の設計指針を示します。"
 cover: "assets/cover-announcements.png"
+solution: record-proof
 tags:
   - provenance
   - audit-trail
@@ -82,6 +83,6 @@ ADVANCEDは、エージェントが経済を動かす近未来の設計図です
 
 現在、クローズドパートナープログラムへの参加を検討いただける企業・エンジニアを対象に、優先的にご案内しています。原則 1 営業日以内にご返信いたします。
 
-[ご相談・パートナー登録（1分）→](https://tally.so/r/EkBqDX)
+[ご相談・パートナー登録（1分）→](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 来週、このホワイトペーパーで予告した設計の一つを正式に発表する予定です。

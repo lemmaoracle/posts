@@ -1,13 +1,13 @@
 ---
-title: "KYC/AML Selective Disclosure"
+title: "Identity checks for sign-up and account opening (KYC)"
 published: 2026-05-07
-updated: 2026-08-07
-abstract: "Satisfy KYC/AML requirements with per-attribute ZK proofs instead of sharing customer data, so you can meet compliance and data-minimization obligations at the same time."
+updated: 2026-12-17
+abstract: "The issuer that has completed the identity check signs the result. The company that asked can check that the required conditions are met, without receiving a name or date of birth."
 thesis: "Declared ≠ verified"
 pillar: regulatory-attribute-proof
 industries:
   - fin
-cardSummary: "Meet regulatory requirements by proving only the needed KYC attributes, not sharing them."
+cardSummary: "The issuer that has completed the identity check signs the result."
 targetVerticals:
   - Banking
   - Fintech
@@ -18,14 +18,11 @@ tags:
   - selective-disclosure
   - privacy
 relatedUseCases:
-  - financial-data-exfiltration
-  - supply-chain-esg
+  - counterparty-screening
+  - age-eligibility-verification
+  - qualified-worker-attestation
 ---
 
-# Use Case: KYC/AML Selective Disclosure
+# Identity checks for sign-up and account opening (KYC)
 
-## Thesis
-
-**Declared ≠ verified**
-
-Sharing KYC attributes between banks and regulators threatens both data residency and privacy. Yet self-declared attributes alone cannot establish sanctions compliance or identity verification. Lemma selectively discloses only 'Japanese resident, over 18, not on sanctions list,' keeping originals with issuer signatures.
+The issuer that has completed the identity check signs the result. The company that asked can check that the required conditions are met, without receiving a name or date of birth.

@@ -13,7 +13,7 @@ tags:
   - zk-proof
   - verifiable-ai
 relatedLinks:
-  - label: "Lemma Dashboard — 5分クイックスタート"
+  - label: "5分クイックスタート"
     href: "https://lemma.frame00.com/ja/blog/dashboard-quickstart/"
   - label: "@lemmaoracle/sdk (npm)"
     href: "https://www.npmjs.com/package/@lemmaoracle/sdk"
@@ -25,6 +25,8 @@ relatedLinks:
     href: "https://lemma.frame00.com/ja/blog/j-alert-spoofing-origin-verification-gap/"
   - label: "AI 時代のサイバー防衛に残された、最後の層"
     href: "https://lemma.frame00.com/ja/blog/detection-is-not-proof/"
+  - label: "AI の要約をチームに共有すると、アクセス権はどこへ消えるのか — LLM に原本を渡さない設計"
+    href: "https://lemma.frame00.com/ja/blog/rag-summary-access-control/"
 ---
 
 MCPツール呼び出しを1件ずつコミットメント付きで登録し、第三者があとから API キーなしで照合できる状態を作ります。載せている出力は手元で実行した結果です。ハンドラに差し込む「5.」だけは、お使いの MCP サーバー実装に合わせて書き換える前提の骨組みです。
@@ -257,6 +259,6 @@ ZK述語証明はこの記事の範囲外です。「`outcome` が `ok` であ�
 
 サインイン後の Reference タブに、`claude_desktop_config.json` へそのまま貼れる `@lemmaoracle/mcp` の設定スニペットがあります。`YOUR_API_KEY` を差し替えれば、お使いの MCP クライアントから登録済みの証跡を引けるようになります。API が受け付けるアルゴリズム文字列とチェーン ID の一覧も同じタブにあります。
 
-ダッシュボードの歩き方は [Lemma Dashboard — 5分クイックスタート](/ja/blog/dashboard-quickstart/) にまとめてあります。関数名とペイロード形状の正典は [`@lemmaoracle/sdk` の README](https://www.npmjs.com/package/@lemmaoracle/sdk) です。
+ダッシュボードの歩き方は [5分クイックスタート](/ja/blog/dashboard-quickstart/) にまとめてあります。関数名とペイロード形状の正典は [`@lemmaoracle/sdk` の README](https://www.npmjs.com/package/@lemmaoracle/sdk) です。
 
 MCPサーバーを1つ選んで、ツールを1つだけ包んでみてください。呼び出しが1件登録され、その root を手元で再計算できたところで、この記事の主張は確かめられます。

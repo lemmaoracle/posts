@@ -98,7 +98,7 @@ Lemma は、モデルのセーフガードを置き換えるものではあり�
 
 すでに具体的な業務での適用を検討中の方は、30分の Discovery Call で、貴社のオペレーションへの当てはめを確認できます。機微なデータ(個人情報・機密)を開示いただく必要はありません。
 
-[Discovery Call を予約 →](https://tally.so/r/EkBqDX)
+[Discovery Call を予約 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
 **出典（外部のみ）**
 

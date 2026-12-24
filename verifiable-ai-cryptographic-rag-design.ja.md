@@ -7,6 +7,7 @@ section: "Essays"
 title: "検証可能なAI：信頼の出所を暗号で示す新しいRAG設計"
 abstract: "AIエージェントやRAGの信頼性課題に対し、暗号技術（ゼロ知識証明・選択的開示・プロヴナンス追跡）を活用した新しい設計を提案。AIが読む前の段階でデータの出所と条件適合を検証するレイヤを構築し、システム全体の信頼性を担保するアプローチを解説する。"
 cover: "assets/cover-technical.png"
+solution: origin-check
 tags:
   - rag
   - zk-proof
@@ -188,4 +189,4 @@ Lemmaは、
 Lemma による「検証可能なAI」および暗号的 RAG 設計の詳細な技術仕様やデモ環境は、現在クローズドで提供準備を進めています。
 本記事のアプローチに関心をお持ちの事業会社・SIer・プロダクト開発チームの方で、パートナー候補としての優先案内をご希望の場合は、以下よりお申込みください。
 
-[エンタープライズ相談 →](https://tally.so/r/EkBqDX)
+[エンタープライズ相談 →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)

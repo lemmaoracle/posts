@@ -9,6 +9,7 @@ section: "Essays"
 title: "渡さずに、審査する。データを抱えずに、AI 与信を続ける"
 cover: "assets/cover-solutions.png"
 abstract: "融資審査の生データを AI に渡さずに業務を続ける設計について。マスキング・選択的開示・ZK 証明の違い、5 つの利害関係者（申請者・融資担当者・コンプライアンス責任者・経営層・規制当局）にとって責任と安心の構造がどう変わるか、Lemma のデモで体験できる検証フローを整理しました。"
+solution: dataless
 tags:
   - zk-proof
   - financial-services
@@ -92,7 +93,7 @@ Lemma は reference architecture と検証可能なデモをもとに、PoC か�
 
 For lenders, financial-infrastructure integrators, or compliance leads exploring privacy-preserving credit underwriting: we'd love to hear from you.
 
-- Enterprise discovery（ホワイトペーパー DL / PoC 個別相談）: [tally.so/r/EkBqDX](https://tally.so/r/EkBqDX)
+- Enterprise discovery（ホワイトペーパー DL / PoC 個別相談）: [エンタープライズ相談](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 - Developer waitlist（Lemma API）: [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR)
 
 **Built for decisions that matter.**
