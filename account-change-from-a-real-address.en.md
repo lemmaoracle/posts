@@ -1,6 +1,6 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.10"
+date: "2026.12.04"
 category: "Industry"
 audience: business
 industries: [finance, supply-chain]

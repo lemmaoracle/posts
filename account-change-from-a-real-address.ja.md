@@ -1,6 +1,6 @@
 ---
 slug: "account-change-from-a-real-address"
-date: "2026.12.10"
+date: "2026.12.04"
 factCheck:
   by: "Claude Fable 5.2"
   at: "2026.12.24"
