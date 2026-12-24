@@ -4,7 +4,7 @@ date: "2026.12.24"
 factCheck:
   by: "Claude Fable 5.2"
   at: "2026.12.24"
-  rev: "a8404ae9fada19f0"
+  rev: "df79ada3960acd49"
   ref: "https://github.com/lemmaoracle/posts/pull/171"
 draft: true
 category: "Industry"
@@ -140,9 +140,9 @@ Lemma では、振込先の変更のための回路 [account-change-v1.1](https:
 - 止める場所を決める。口座の登録を変えるときか、振込を承認するときか、確認が済むまで進めない箇所を一つ選びます。
 - 記録を残す。届いた依頼、確認した人、結果を同じ番号で結び付け、[あとから検証できる形](https://lemma.frame00.com/ja/blog/mcp-tool-call-audit-trail/)にしておきます。
 
-経理・財務の責任者、取引先の情報を管理するチーム、支払いを AI エージェントに任せようとしている開発者の皆さまへ。どの操作の手前に、どの確認を置くべきか。実際の業務の流れから、一緒に検討できます。自社のシステムに組み込む場合は [Lemma Cyber](https://lemma.frame00.com/ja/cyber/)、画面から使う場合は CLUBS の会社プランのオプション「[Proof Gate](https://clubs.place/proof-gate)」をご覧ください。
+どの操作の手前に、どの確認を置くか。自社のシステムに組み込むなら Lemma、画面からすぐに始めるなら CLUBS の「[Proof Gate](https://clubs.place/proof-gate)」です。Lemma は、ダッシュボードでアカウントを作ると、証明の発行と検証を試せます（testnet・無料）。
 
-[依頼を実行の前に確かめる方法について相談する →](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
+[ダッシュボードで試す →](https://dashboard.lemma.workers.dev/signin)
 
 ## Resources
 

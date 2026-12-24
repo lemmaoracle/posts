@@ -135,9 +135,9 @@ Some of this can start before any proof is built in.
 - Decide where to stop. Choose one point — when the account record is changed, or when the transfer is approved — that cannot be passed until confirmation is done.
 - Keep a record. Tie the request, the person who confirmed it and the result to one number, in [a form that can be verified later](https://lemma.frame00.com/blog/mcp-tool-call-audit-trail/).
 
-For heads of accounting and finance, teams that manage supplier records, and developers preparing to hand payments to AI agents: which confirmation belongs in front of which action? We can work through it from your actual operations. To build it into your own systems, see [Lemma Cyber](https://lemma.frame00.com/cyber/). For a version you use from a screen, see [Proof Gate](https://clubs.place/proof-gate), an option on the CLUBS company plan (Japanese).
+Which confirmation belongs in front of which action? To build it into your own systems, use Lemma. To start right away from a screen, use [Proof Gate](https://clubs.place/proof-gate) on CLUBS (Japanese). With Lemma, creating an account in the dashboard lets you try issuing and verifying proofs (testnet, free).
 
-[Talk to us about checking a request before acting on it →](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
+[Try it in the dashboard →](https://dashboard.lemma.workers.dev/signin)
 
 ## Resources
 
