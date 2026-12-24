@@ -9,7 +9,7 @@ section: "Essays"
 title: "Did they really ask for that account change? — What a mailbox takeover tells us about proving a request"
 ogTitle: "Did they really ask for that account change?"
 abstract: "When a supplier's mailbox is taken over, a request to change bank details arrives from a genuine address. Starting from a business email compromise case published by Japan's IPA, we set out what mail authentication and login protection confirm, and what they leave open. We then walk through a design that uses a zero-knowledge proof to verify, before execution, that a registered contact made this request in a role entrusted to them — and where that design stops."
-solution: origin-check
+solution: impersonation
 tags:
   - business-email-compromise
   - impersonation

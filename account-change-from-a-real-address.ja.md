@@ -14,7 +14,7 @@ section: "Essays"
 title: "その口座変更は、本人が頼んだものか — メール乗っ取りの事例から考える依頼の証明"
 ogTitle: "その口座変更は、本人が頼んだものか"
 abstract: "取引先のメールアカウントが乗っ取られると、振込先の変更依頼が、本物のアドレスから届きます。IPA が公開したビジネスメール詐欺の事例をもとに、メールの認証やログインの守りが何を確かめ、何を確かめていないのかを整理します。そのうえで、登録された担当者が、任された役割で、この依頼を出したことを、ゼロ知識証明で実行前に検証する設計と、その限界を紹介します。"
-solution: origin-check
+solution: impersonation
 tags:
   - business-email-compromise
   - impersonation
