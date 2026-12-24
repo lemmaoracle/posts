@@ -79,7 +79,7 @@ A digital signature can also confirm that the sender holds a registered key, and
 
 ## Attaching a proof to the request
 
-Lemma publishes a circuit for bank-detail changes, [account-change-v1.1](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change). A circuit is the definition of a computation that confirms "these conditions are met" without showing the values the conditions were checked against.
+Lemma provides a circuit for bank-detail changes, [account-change-v1.1](https://lemma.frame00.com/solutions/impersonation/). A circuit is the definition of a computation that confirms "these conditions are met" without showing the values the conditions were checked against.
 
 The supplier's contact registers once. The key used for proofs is created inside their browser at that point. It is sent neither to the payer nor to Lemma; what goes into the payer's registry is a value computed from the key and the role.
 
@@ -93,7 +93,7 @@ To request a change, the contact creates a proof on their own device. It passes 
 
 Taking over a mailbox does not yield the key. A request whose address and thread look genuine can still be told apart before execution, because it arrives with no valid proof.
 
-Technically, the proof is Groth16 over BN254, the circuit is written in Circom, and the registry is a Merkle tree of Poseidon hashes. The contact's key, the registered name, and the old and new account details are all private inputs to the circuit.
+Technically, the proof is Groth16 over BN254, the circuit is written in Circom, and the registry is a Merkle tree of Poseidon hashes. The contact's key, the registered name, and the old and new account details are all private inputs to the circuit. The circuit source is on [GitHub](https://github.com/lemmaoracle/lemma/tree/main/packages/account-change).
 
 ### Why even a hash of the account number stays private
 
