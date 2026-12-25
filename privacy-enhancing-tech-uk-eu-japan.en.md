@@ -1,7 +1,6 @@
 ---
 slug: "privacy-enhancing-tech-uk-eu-japan"
 date: "2026.12.23"
-draft: true
 category: "Industry"
 audience: business
 section: "Essays"
