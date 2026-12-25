@@ -6,7 +6,6 @@ factCheck:
   at: "2026.12.23"
   rev: "6da7901a979aa042"
   ref: "https://github.com/lemmaoracle/posts/pull/169"
-draft: true
 category: "Industry"
 audience: business
 section: "Essays"
