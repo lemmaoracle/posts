@@ -18,6 +18,8 @@ relatedLinks:
     href: "https://github.com/lemmaoracle/example-x402"
   - label: "trust402（エージェント側リファレンス実装）"
     href: "https://github.com/lemmaoracle/trust402"
+  - label: "鍵ではなく証明で確かめる、エージェント決済の実行前チェック"
+    href: "https://lemma.frame00.com/ja/blog/trust402-proof-before-payment/"
 ---
 
 ## 予告した設計が動きます
@@ -198,6 +200,8 @@ x402 はすでにプロトコルレベルでエージェントから直接呼べ
 ## 次回予告
 
 Trust402 のエージェント側信頼レイヤー — DID バインディング、ロール・スコープ・spendLimit の検証 — のリファレンス実装が用意されました（[lemmaoracle/trust402](https://github.com/lemmaoracle/trust402)）。次回のブログでは、資源側と組み合わさったときの全体像をお見せする予定です。
+
+その後、エージェント側の続編として「[鍵ではなく証明で確かめる、エージェント決済の実行前チェック](https://lemma.frame00.com/ja/blog/trust402-proof-before-payment/)」を書きました。実行の前に「止める・進める」を証明で確かめる考え方と、実際に動いているデモ・ダッシュボード、ローカルでの試し方をまとめています。
 
 デモは認証不要ですぐに試せます。本番導入を検討している方、価格・プランの詳細やホワイトペーパーをご希望の方は、[**開発者ウェイトリスト**](https://tally.so/r/kd0bZR) への登録をご検討ください。ウェイトリスト登録者にはホワイトペーパー PDF も提供します。
 
