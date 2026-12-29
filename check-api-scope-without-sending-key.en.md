@@ -23,11 +23,12 @@ relatedLinks:
     href: "https://lemma.frame00.com/docs/guides/prove-facts-with-zero-knowledge/"
 ---
 
-**Key points**
+**TL;DR**
 
-- The receiver does not need the key itself. It needs two answers: does the caller hold a registered key, and is that key allowed to do this?
-- A public-key or HMAC signature is enough in most cases. A proof helps when you want to keep the API keys you have already handed out, and a leak of the hashes on your server must not let anyone impersonate a caller
-- A valid proof is not permission to execute. The receiver still has to check that it issued the nonce, and which operation the nonce was for
+- You can check permissions without the API key being sent
+- In most cases, a public-key or HMAC signature is enough
+- You need a proof when issued keys must stay and leaked hashes must not allow impersonation
+- Besides verifying the proof, the server checks the nonce, the key and the permission
 
 ## Your key reaches more than the other server
 
