@@ -15,6 +15,9 @@ tags:
   - verifiable-ai
   - provenance
 cover: "assets/cover-technical.png"
+relatedLinks:
+  - label: "Check what a caller may do, without receiving their API key — when a hash or signature is enough, and when you need a proof"
+    href: "https://lemma.frame00.com/blog/check-api-scope-without-sending-key/"
 ---
 ## Authentication without ever receiving the key
 
@@ -115,6 +118,8 @@ Lemma Dashboard at [dashboard.lemma.workers.dev](https://dashboard.lemma.workers
 The server receives `proof` and public signals (`nullifier`, `nonce`). It verifies the proof's validity, confirms identity through the nullifier, and issues a session.
 
 At no point does the server see, transmit, store, or compare your API key or its SHA-256 hash. The key is processed in the browser and the hash is handled as an intermediate value in the circuit. The proof verifies identity, and the nullifier ensures uniqueness per session.
+
+To use the same mechanism for checking API permissions rather than signing in, see [Check what a caller may do, without receiving their API key](https://lemma.frame00.com/blog/check-api-scope-without-sending-key/), which includes code you can run.
 
 ---
 
