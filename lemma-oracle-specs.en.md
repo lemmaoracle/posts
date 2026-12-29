@@ -307,7 +307,7 @@ const { results, hasMore } = await attributes.query(client, {
   proof: { required: true, type: "zk-snark" },
   targets: {
     schemas: ["user-kyc-v1"],
-    chainIds: [8453], // optional: filter by chain ID (8453 is Base, the production chain; the Sandbox uses 10143, Monad Testnet)
+    chainIds: [10143], // optional: filter by chain ID (10143 is Monad Testnet, used by the Sandbox)
   },
 });
 ```
