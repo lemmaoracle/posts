@@ -13,6 +13,8 @@ tags:
   - zk-proof
   - verifiable-ai
 relatedLinks:
+  - label: "Check what a caller may do, without receiving their API key — when a hash or signature is enough, and when you need a proof"
+    href: "https://lemma.frame00.com/blog/check-api-scope-without-sending-key/"
   - label: "Five-minute quick start"
     href: "https://lemma.frame00.com/blog/dashboard-quickstart/"
   - label: "@lemmaoracle/sdk (npm)"

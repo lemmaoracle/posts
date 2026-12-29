@@ -13,6 +13,8 @@ tags:
   - zk-proof
   - verifiable-ai
 relatedLinks:
+  - label: "API キーを渡さずに、権限だけ確かめる — ハッシュや署名で足りる場面、証明が要る場面"
+    href: "https://lemma.frame00.com/ja/blog/check-api-scope-without-sending-key/"
   - label: "5分クイックスタート"
     href: "https://lemma.frame00.com/ja/blog/dashboard-quickstart/"
   - label: "@lemmaoracle/sdk (npm)"
