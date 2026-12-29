@@ -30,6 +30,12 @@ relatedLinks:
 - You need a proof when issued keys must stay and leaked hashes must not allow impersonation
 - Besides verifying the proof, the server checks the nonce, the key and the permission
 
+## Why avoid handing over an API key?
+
+An API key can leak from whoever you gave it to. In December 2026, a cloud service in Japan [disclosed](https://www.oro.com/ja/pressrelease/2026/2026120902.html) (Japanese) that unauthorized access had leaked credentials, including API keys, that its business customers had registered for integrations.
+
+Even if your own key management is sound, a key that leaks where it is stored or where it passes can be used by someone else. This article is about reducing the places a key passes through on every request. It does not prevent leaks where the other party has to hold the key itself, such as a key you register with a cloud service.
+
 ## Your key reaches more than the other server
 
 Say you let a partner company or an AI agent use an API that reads invoices. The common approach is to hand over an API key and have them put it in a request header.
