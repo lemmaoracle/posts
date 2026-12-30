@@ -24,7 +24,7 @@ x402 を採用したエージェント決済スタックは、署名検証と支
 
 規制は発行者に向けられます。しかし、その実装は、現場で属性を扱う委譲先で行われます。
 
-*事実関係は 2026-05-12 時点のものです。preview scope や法令解釈は今後変動しうる点をご承知おきください。*
+_事実関係は 2026-05-12 時点のものです。preview scope や法令解釈は今後変動しうる点をご承知おきください。_
 
 ---
 
@@ -49,11 +49,11 @@ NPRM の中核は、PPSI を Bank Secrecy Act 上の financial institution と�
 
 エージェント駆動の決済スタックは、過去6ヶ月で急速に層を重ねてきました。3層構造で整理します。
 
-| 層 | 役割 | 現状（2026-05時点） | 提供主体 |
-|---|---|---|---|
-| Layer 1 | HTTP 層の決済プロトコル、署名検証 | 仕様確立、SDK 脆弱性は修正済み | x402 Foundation / Coinbase / Cloudflare |
-| Layer 2 | spending limits、audit trail、wallet 連携 | preview として稼働 | AWS Bedrock AgentCore Payments（Coinbase CDP / Stripe Privy） |
-| Layer 3 | AML/KYC 属性、CDD、beneficial ownership、OFAC スクリーニング | preview scope 外、上位委譲 | 発行者・MSB・採用企業（PPSI 下では実装が求められる立場） |
+| 層      | 役割                                                         | 現状（2026-05時点）            | 提供主体                                                      |
+| ------- | ------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------- |
+| Layer 1 | HTTP 層の決済プロトコル、署名検証                            | 仕様確立、SDK 脆弱性は修正済み | x402 Foundation / Coinbase / Cloudflare                       |
+| Layer 2 | spending limits、audit trail、wallet 連携                    | preview として稼働             | AWS Bedrock AgentCore Payments（Coinbase CDP / Stripe Privy） |
+| Layer 3 | AML/KYC 属性、CDD、beneficial ownership、OFAC スクリーニング | preview scope 外、上位委譲     | 発行者・MSB・採用企業（PPSI 下では実装が求められる立場）      |
 
 このスタックを構成する各プレイヤーの役割を整理すると、以下の通りです。
 
@@ -61,7 +61,7 @@ NPRM の中核は、PPSI を Bank Secrecy Act 上の financial institution と�
 - **Coinbase** — CDP wallet、SDK、x402 の共同推進
 - **Stripe** — Privy wallet、AgentCore Payments の共同開発
 - **AWS** — Bedrock AgentCore Payments による operational layer（spending limits / audit trail / wallet 連携）
-- **Lemma** — attribute proof レイヤー（x402 Header 拡張として動作）
+- **Lemma** — attribute proof レイヤー（x402 のリクエストに付ける HTTP ヘッダーで動作）
 
 この5者の組み合わせで、「決済プロトコル → 支出ガバナンス → 顧客理解」までを一貫して扱うスタックが成立します。Layer 1 と Layer 2 が決済プラットフォーム側でカバーされ、Layer 3 が上位委譲されている設計は、決済自動化と顧客理解が本来別の関心事であることを反映した、合理的なアーキテクチャ分業といえます。決済プラットフォームが KYC を内包すると、ベンダーロックインや管轄問題を生むためです。
 
@@ -96,32 +96,139 @@ Layer 3 が満たすべき要件と、Lemma の attribute proof レイヤーが�
 
 ### Lemma の ZK 属性証明レイヤー
 
-Lemma が提供しているのは、まさにこの Layer 3 の attribute proof レイヤーです。BBS+ 署名と zkSNARK による選択的開示で、issuer が要求する属性のみを HTTP 層に乗せて送付する仕組みになっています。仕様上の特徴は以下の通りです:
+Lemma が提供しているのは、まさにこの Layer 3 の attribute proof レイヤーです。BBS+ 署名による選択的開示で、issuer が要求する属性のみを HTTP 層に乗せて送付する仕組みになっています。仕様上の特徴は以下の通りです:
 
-- **ウォレット非依存**: Coinbase CDP wallet / Stripe Privy wallet いずれの経路でも、x402 の Header 拡張として動作します
+- **ウォレット非依存**: 証明は、支払いのリクエストに HTTP ヘッダーとして付けます。特定のウォレット製品には依存しません
 - **HTTP 層完結**: チェーン上の追加検証を必須としません。発行者または検証者は属性 proof を HTTP Header から取り出して検証します
 - **選択的開示**: 「KYC 済み」だけを開示することも、「KYC 済み + 居住国 + 制裁リスト非掲載」のように属性集合を指定することも可能です
 - **PPSI 要件との対応**: CDD・beneficial ownership・OFAC スクリーニングのいずれもが、属性として表現可能です
 
-具体的な統合は、`extensions.lemma` Header を x402 response に同梱する設計を採用しています。x402 SDK の import は 1 行で済み、`@lemmaoracle/x402` を呼び出すことで attribute proof の生成と検証が AgentCore Gateway や任意のエージェント runtime で動きます。
+### 実装例：支払いのリクエストに KYC の証明を付ける
+
+登場するのは、本人確認をした事業者（発行者）、支払う側のエージェント、受け取る側の3者です。公開中の npm パッケージだけで実装できます。
+
+**1. 発行者が、確認した結果に署名する**
 
 ```ts
-// x402 response に Lemma attribute proof を同梱
-import { x402 } from "@x402/sdk";
-import { attachAttributeProof } from "@lemmaoracle/x402";
+import { create, disclose } from "@lemmaoracle/sdk";
 
-const response = await x402.respond({
-  amount: "1.00",
-  asset: "USDC",
-  recipient: "0x...",
-  extensions: {
-    lemma: await attachAttributeProof({
-      attributes: ["kyc_verified", "ofac_clear"],
-      issuer: "did:lemma:issuer/...",
-    }),
-  },
+// signed は、支払う側に安全な方法で渡す
+const signed = await disclose.sign(create({ apiKey: "" }), {
+  messages: disclose.payloadToMessages({
+    name: "Alice Example",
+    country: "JP",
+    kyc_verified: true,
+    ofac_clear: true,
+    valid_until: 1830297600,
+    wallet: walletAddress.toLowerCase(),
+  }),
+  secretKey: issuerSecretKey,
+  header: new TextEncoder().encode("kyc-v1"),
+  issuerId: "kyc-provider",
 });
 ```
+
+支払いに使うウォレットのアドレスと有効期限も、署名の対象に含めます。証明が別のウォレットで使い回されることや、古い確認結果が使われ続けることを防ぐためです。
+
+**2. 支払う側が、必要な属性だけを見せて支払う**
+
+```ts
+import { disclose } from "@lemmaoracle/sdk";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+
+// 氏名と国籍は渡さず、4つの属性だけを見せる
+const proof = await disclose.createProof({
+  signed,
+  attributes: ["kyc_verified", "ofac_clear", "valid_until", "wallet"],
+});
+
+const client = new x402Client().register(
+  "eip155:84532",
+  new ExactEvmScheme(account),
+);
+const response = await wrapFetchWithPayment(fetch, client)(
+  "https://api.example.com/report",
+  {
+    headers: {
+      "X-Lemma-Attributes": Buffer.from(JSON.stringify(proof)).toString(
+        "base64",
+      ),
+    },
+  },
+);
+```
+
+**3. 受け取る側が、決済の前に検証する**
+
+```ts
+import { create, disclose, type SelectiveDisclosure } from "@lemmaoracle/sdk";
+import type { MiddlewareHandler } from "hono";
+import { decodePaymentSignatureHeader } from "@x402/core/http";
+
+const lemma = create({ apiKey: process.env.LEMMA_API_KEY ?? "" });
+
+type TrustedIssuer = { publicKey: string; header: string; count: number };
+
+// paymentMiddleware の前に置く。支払いのないリクエストは通し、402 を返させる
+export const requireAttributes =
+  (issuer: TrustedIssuer): MiddlewareHandler =>
+  async (c, next) => {
+    const payment = c.req.header("PAYMENT-SIGNATURE");
+    if (!payment) return next();
+
+    const ok = await check(
+      issuer,
+      payment,
+      c.req.header("X-Lemma-Attributes"),
+    ).catch(() => false);
+    return ok ? next() : c.json({ error: "attribute proof required" }, 403);
+  };
+
+const check = async (
+  issuer: TrustedIssuer,
+  payment: string,
+  header?: string,
+) => {
+  if (!header) return false;
+  const sent: SelectiveDisclosure = JSON.parse(
+    Buffer.from(header, "base64").toString(),
+  );
+
+  // リクエスト内の鍵は使わず、信頼する発行者の鍵で検証する
+  const proven = await disclose.verifyProof(
+    lemma,
+    disclose.fromSelectiveDisclosure({ ...sent, ...issuer }),
+  );
+  if (!proven) return false;
+
+  const { authorization } = decodePaymentSignatureHeader(payment).payload as {
+    authorization?: { from?: string };
+  };
+  const a = sent.attributes;
+  return (
+    a["kyc_verified"] === "true" &&
+    a["ofac_clear"] === "true" &&
+    Number(a["valid_until"]) > Date.now() / 1000 &&
+    a["wallet"] === authorization?.from?.toLowerCase()
+  );
+};
+```
+
+これを、x402 の `paymentMiddleware` より前に置きます。`publicKey`・`header`・`count`（署名した属性の数）は、あらかじめ発行者から受け取った値です。
+
+```ts
+app.use("/report", requireAttributes({ publicKey, header, count })); // 先に属性を確かめる
+app.use("/report", paymentMiddleware(routes, server));
+```
+
+Base Sepolia 向けの設定で、ファシリテーター（支払いの検証と決済を行うサービス）を模擬にして動作を確認しました。正しい証明では支払いが通ります。証明がない、別のウォレットで使い回した、値を書き換えた、発行者が違う、期限が切れている、といったリクエストは、決済の前に 403 で止まります。
+
+導入するときは、次の点を確認してください。
+
+- **証明が示すのは、発行者がその内容に署名したことです。** 本人確認そのものが正しいかは、発行者の業務に依存します。どの発行者を信頼するかは、受け取る側が決めます
+- **期限の前に確認結果が変わることがあります。** この例は失効を確認しません。制裁リストのように変わりうる属性は、有効期限を短くするか、失効の確認を加えます
+- **この例は、EVM の `exact` 方式（EIP-3009）の支払いを対象にしています。** ほかの方式では、支払元のアドレスを取り出す部分を変更します
 
 ### x402 + AgentCore Payments + Lemma で広がるユースケース
 
@@ -172,4 +279,4 @@ PPSI 対応をきっかけに、それ以外の用途も含めて Lemma の導�
 
 [**Talk to us →**](https://clubs.place/f/a21vFEzWwVzMREdDuPIQib92?topic=Lemma%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%82%BA%E7%9B%B8%E8%AB%87)
 
-*Built for decisions that matter.*
+_Built for decisions that matter._

@@ -24,7 +24,7 @@ The agent-payment stack on x402 now has signature verification and spending gove
 
 The rule is written for the issuer. The implementation lives with the delegation targets — the parties downstream who actually handle the attributes.
 
-*Facts are accurate as of 2026-05-12. Preview scope and legal interpretations are subject to change.*
+_Facts are accurate as of 2026-05-12. Preview scope and legal interpretations are subject to change._
 
 ---
 
@@ -49,11 +49,11 @@ A defining feature of the proposal is that these obligations land squarely on th
 
 The agent-driven payment stack has accelerated through several layers in the past six months. A three-layer view:
 
-| Layer | Role | Status (as of 2026-05) | Provider |
-|---|---|---|---|
-| Layer 1 | HTTP-layer payment protocol, signature verification | Specification established, SDK vulnerability fixed | x402 Foundation / Coinbase / Cloudflare |
-| Layer 2 | Spending limits, audit trail, wallet integration | Running as preview | AWS Bedrock AgentCore Payments (Coinbase CDP / Stripe Privy) |
-| Layer 3 | AML/KYC attributes, CDD, beneficial ownership, OFAC screening | Outside preview scope, delegated upward | Issuers / MSBs / adopters (under PPSI, the parties expected to implement) |
+| Layer   | Role                                                          | Status (as of 2026-05)                             | Provider                                                                  |
+| ------- | ------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------- |
+| Layer 1 | HTTP-layer payment protocol, signature verification           | Specification established, SDK vulnerability fixed | x402 Foundation / Coinbase / Cloudflare                                   |
+| Layer 2 | Spending limits, audit trail, wallet integration              | Running as preview                                 | AWS Bedrock AgentCore Payments (Coinbase CDP / Stripe Privy)              |
+| Layer 3 | AML/KYC attributes, CDD, beneficial ownership, OFAC screening | Outside preview scope, delegated upward            | Issuers / MSBs / adopters (under PPSI, the parties expected to implement) |
 
 The roles of each player in this stack:
 
@@ -61,7 +61,7 @@ The roles of each player in this stack:
 - **Coinbase** — CDP wallet, SDK, and x402 co-promotion.
 - **Stripe** — Privy wallet and AgentCore Payments co-development.
 - **AWS** — Operational layer via Bedrock AgentCore Payments (spending limits, audit trail, wallet integration).
-- **Lemma** — Attribute proof layer, running as an x402 Header extension.
+- **Lemma** — Attribute proof layer, carried in an HTTP header on the x402 request.
 
 With these five parties combined, a coherent stack emerges from payment protocol → spending governance → customer understanding. The fact that payment platforms cover Layer 1 and Layer 2 while Layer 3 is delegated upward reflects a sensible separation of concerns — payment automation and customer understanding are different problems, and folding KYC into a payment platform would create vendor lock-in and cross-jurisdiction friction.
 
@@ -96,32 +96,139 @@ What Layer 3 needs to satisfy, and how the Lemma attribute proof layer answers e
 
 ### Lemma's ZK attribute proof layer
 
-Lemma's contribution is precisely this Layer 3 attribute proof. BBS+ signatures combined with zkSNARK selective disclosure carry only the attributes the issuer asks for, on the HTTP layer. The properties of the design:
+Lemma's contribution is precisely this Layer 3 attribute proof. Selective disclosure with BBS+ signatures carries only the attributes the issuer asks for, on the HTTP layer. The properties of the design:
 
-- **Wallet-agnostic**: Operates as an x402 Header extension on either Coinbase CDP wallet or Stripe Privy wallet.
+- **Wallet-agnostic**: The proof travels as an HTTP header on the payment request. It does not depend on a particular wallet product.
 - **HTTP-layer complete**: Does not require additional on-chain verification. The issuer or verifier extracts the attribute proof from the HTTP Header and verifies it directly.
 - **Selective disclosure**: You can disclose only "KYC verified", or a richer set such as "KYC verified + country of residence + not on sanctions list".
 - **PPSI alignment**: CDD, beneficial ownership, and OFAC screening can each be expressed as attributes.
 
-The integration carries an `extensions.lemma` Header alongside the x402 response. The x402 SDK import is one line; calling `@lemmaoracle/x402` makes attribute proof generation and verification work inside AgentCore Gateway or any agent runtime.
+### Example: attach a KYC proof to a payment request
+
+Three parties are involved: the business that ran the KYC check (the issuer), the paying agent, and the seller. You can build this with npm packages that are already public.
+
+**1. The issuer signs the result of its check**
 
 ```ts
-// Carry a Lemma attribute proof alongside the x402 response
-import { x402 } from "@x402/sdk";
-import { attachAttributeProof } from "@lemmaoracle/x402";
+import { create, disclose } from "@lemmaoracle/sdk";
 
-const response = await x402.respond({
-  amount: "1.00",
-  asset: "USDC",
-  recipient: "0x...",
-  extensions: {
-    lemma: await attachAttributeProof({
-      attributes: ["kyc_verified", "ofac_clear"],
-      issuer: "did:lemma:issuer/...",
-    }),
-  },
+// Hand signed to the buyer over a secure channel
+const signed = await disclose.sign(create({ apiKey: "" }), {
+  messages: disclose.payloadToMessages({
+    name: "Alice Example",
+    country: "JP",
+    kyc_verified: true,
+    ofac_clear: true,
+    valid_until: 1830297600,
+    wallet: walletAddress.toLowerCase(),
+  }),
+  secretKey: issuerSecretKey,
+  header: new TextEncoder().encode("kyc-v1"),
+  issuerId: "kyc-provider",
 });
 ```
+
+The signature also covers the paying wallet's address and an expiry date. This keeps the proof from being reused with another wallet, and keeps an old result from being used indefinitely.
+
+**2. The buyer discloses only what is needed, and pays**
+
+```ts
+import { disclose } from "@lemmaoracle/sdk";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+
+// Name and country stay private. Only four attributes are shown
+const proof = await disclose.createProof({
+  signed,
+  attributes: ["kyc_verified", "ofac_clear", "valid_until", "wallet"],
+});
+
+const client = new x402Client().register(
+  "eip155:84532",
+  new ExactEvmScheme(account),
+);
+const response = await wrapFetchWithPayment(fetch, client)(
+  "https://api.example.com/report",
+  {
+    headers: {
+      "X-Lemma-Attributes": Buffer.from(JSON.stringify(proof)).toString(
+        "base64",
+      ),
+    },
+  },
+);
+```
+
+**3. The seller verifies before settlement**
+
+```ts
+import { create, disclose, type SelectiveDisclosure } from "@lemmaoracle/sdk";
+import type { MiddlewareHandler } from "hono";
+import { decodePaymentSignatureHeader } from "@x402/core/http";
+
+const lemma = create({ apiKey: process.env.LEMMA_API_KEY ?? "" });
+
+type TrustedIssuer = { publicKey: string; header: string; count: number };
+
+// Runs before paymentMiddleware. Requests without a payment pass through to get the 402.
+export const requireAttributes =
+  (issuer: TrustedIssuer): MiddlewareHandler =>
+  async (c, next) => {
+    const payment = c.req.header("PAYMENT-SIGNATURE");
+    if (!payment) return next();
+
+    const ok = await check(
+      issuer,
+      payment,
+      c.req.header("X-Lemma-Attributes"),
+    ).catch(() => false);
+    return ok ? next() : c.json({ error: "attribute proof required" }, 403);
+  };
+
+const check = async (
+  issuer: TrustedIssuer,
+  payment: string,
+  header?: string,
+) => {
+  if (!header) return false;
+  const sent: SelectiveDisclosure = JSON.parse(
+    Buffer.from(header, "base64").toString(),
+  );
+
+  // Use the issuer you trust, not the key inside the request
+  const proven = await disclose.verifyProof(
+    lemma,
+    disclose.fromSelectiveDisclosure({ ...sent, ...issuer }),
+  );
+  if (!proven) return false;
+
+  const { authorization } = decodePaymentSignatureHeader(payment).payload as {
+    authorization?: { from?: string };
+  };
+  const a = sent.attributes;
+  return (
+    a["kyc_verified"] === "true" &&
+    a["ofac_clear"] === "true" &&
+    Number(a["valid_until"]) > Date.now() / 1000 &&
+    a["wallet"] === authorization?.from?.toLowerCase()
+  );
+};
+```
+
+Place it before the x402 `paymentMiddleware`. The seller gets `publicKey`, `header` and `count` (the number of signed attributes) from the issuer in advance.
+
+```ts
+app.use("/report", requireAttributes({ publicKey, header, count })); // check attributes first
+app.use("/report", paymentMiddleware(routes, server));
+```
+
+We tested this with a Base Sepolia configuration and a mock facilitator (the service that verifies and settles payments). With a valid proof, the payment goes through. Requests with no proof, a proof reused from another wallet, an altered value, a different issuer or an expired date are stopped with a 403 before settlement.
+
+Before you adopt it, check the following:
+
+- **The proof shows that the issuer signed these statements.** Whether the KYC check itself was right depends on the issuer. The seller decides which issuers to trust
+- **A result can change before it expires.** This example does not check for revocation. For attributes that can change, such as sanctions status, use a short expiry or add a revocation check
+- **This example covers EVM `exact` payments (EIP-3009).** For other schemes, change the part that reads the payer's address
 
 ### Use cases that open up with x402 + AgentCore Payments + Lemma
 
@@ -170,4 +277,4 @@ We welcome inquiries from stablecoin issuers and adopters considering Lemma — 
 
 [**Talk to us →**](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)
 
-*Built for decisions that matter.*
+_Built for decisions that matter._
