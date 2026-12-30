@@ -227,7 +227,10 @@ We tested this with a Base Sepolia configuration and a mock facilitator (the ser
 Before you adopt it, check the following:
 
 - **The proof shows that the issuer signed these statements.** Whether the KYC check itself was right depends on the issuer. The seller decides which issuers to trust
+- **Verify with the key you received from the issuer in advance.** The proof that arrives also carries a public key. If you pass it to `verifyProof` as is, you verify with a key the sender chose. Always overwrite `publicKey`, `header` and `count` with your own values
+- **Compare the wallet with the payer in the signed payment.** The payment signature itself is verified afterwards by `paymentMiddleware`, through the facilitator. Do not stop at the attribute check: every request must pass both
 - **A result can change before it expires.** This example does not check for revocation. For attributes that can change, such as sanctions status, use a short expiry or add a revocation check
+- **`X-Lemma-Attributes` is a name chosen for this example.** It is not defined in a specification, so the buyer and the seller need to agree on it
 - **This example covers EVM `exact` payments (EIP-3009).** For other schemes, change the part that reads the payer's address
 
 ### Use cases that open up with x402 + AgentCore Payments + Lemma
