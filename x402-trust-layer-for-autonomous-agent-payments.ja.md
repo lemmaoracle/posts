@@ -4,9 +4,9 @@ date: "2026.04.28"
 category: "Announcements"
 audience: technical
 section: "Changelog"
-title: "x402 に信頼レイヤーを足す"
+title: "x402 で支払う前と後に、確かめること — AI エージェントの権限・金額・データ"
 cover: "assets/cover-announcements.png"
-abstract: "AIエージェントは x402 によって HTTP 経由で自律的に支払えるようになりました。しかし、ウォレットアドレスとトランザクションハッシュだけでは、受け手のサーバーは「誰が・どの権限で支払ったのか」「返したデータが改ざんなく届いたか」を知ることができません。本日、Lemma × x402 のリファレンス実装を Base Sepolia 上で公開します。すべての決済は PAYMENT-RESPONSE に ZK 証明バンドル — 発行者の身元・支払い完了・データ整合性 — を同梱し、独立に検証可能になります。"
+abstract: "x402 を使うと、AI エージェントがウォレットだけで HTTP 経由の支払いをできます。ただし、その金額を払ってよいエージェントだったのか、届いたデータが目的のものかは、決済だけでは分かりません。支払いの前と後に確かめることを、公開中の npm パッケージのコードで解説します。"
 tags:
   - agent-security
   - provenance
@@ -14,203 +14,129 @@ tags:
   - payments
   - x402
 relatedLinks:
-  - label: "example-x402（資源側リファレンス実装）"
+  - label: "Trust402：エージェントが支払う前の確認"
+    href: "https://lemma.frame00.com/ja/trust402/"
+  - label: "Trust402 クイックスタート（GitHub・英語）"
+    href: "https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md"
+  - label: "example-x402：売り手側のリファレンス実装（GitHub・英語）"
     href: "https://github.com/lemmaoracle/example-x402"
-  - label: "trust402（エージェント側リファレンス実装）"
-    href: "https://github.com/lemmaoracle/trust402"
 ---
 
-## 予告した設計が動きます
+**TL;DR**
 
-前回の[ホワイトペーパー公開記事](https://lemma.frame00.com/ja/blog/whitepaper-v1-prove-ai-decisions/)で、ADVANCED シナリオの一つとして「エージェントが証明を持ちながら自律的に決済するシナリオ」を予告しました。本日、その設計が動作するリファレンス実装としてリリースされました。
+- x402 で分かるのは、支払いが完了したこと。払ってよいエージェントだったかは、別に確認する
+- 支払う前：役割・上限・請求額を確認してから署名する
+- 支払った後：届いたデータのハッシュを計算し、登録済みのハッシュと比べる
+- 決済に証明が付いていても、オンチェーンの取引の確認は省けない
 
-リポジトリ: [github.com/lemmaoracle/example-x402](https://github.com/lemmaoracle/example-x402)  
-サービスページ: [Trust402 — ZK-Verified Agent Payments](https://lemma.frame00.com/ja/trust402/)
+_2026年4月に、x402 のリファレンス実装の公開記事として掲載しました。2026年12月30日に、現在のパッケージの動作に合わせて全面的に書き直しています。_
 
-Base Sepolia 上で稼働中です。この信頼レイヤーは **Trust402** というサービス名で提供しています。
+## x402 で分かること、分からないこと
 
-![Demo: Agent fetches content → discovers attestation → pays $0.001 via x402 → receives ZK-verified attributes → selectively discloses specific fields](https://github.com/lemmaoracle/example-x402/raw/main/assets/terminal.gif)
+[x402](https://docs.x402.org/) は、HTTP の `402 Payment Required` を使って、リクエストごとに支払う仕組みです。サーバーが金額を提示し、クライアントが支払いに署名し、ファシリテーターが検証と決済をします。エージェントに必要なのはウォレットだけで、サービスごとのアカウントは要りません。
 
----
+これで分かるのは、支払いが完了したかどうかです。残りの3つは、別に確認する必要があります。
 
-## x402 が残した空白
+| 確認したいこと                         | 決済で分かるか                                             | 確認する場所             |
+| -------------------------------------- | ---------------------------------------------------------- | ------------------------ |
+| 支払いは完了したか                     | 分かる                                                     | オンチェーンの取引       |
+| この金額を払ってよいエージェントか     | 分からない。有効な署名が示すのは、その鍵で署名したことだけ | 買い手側（署名の前）     |
+| 請求額は想定どおりか                   | 分からない。金額はサーバーが決める                         | 買い手側（署名の前）     |
+| 届いたデータは、発行者が登録したものか | 分からない                                                 | 買い手側（受け取った後） |
 
-[x402](https://www.coinbase.com/blog/coinbase-and-cloudflare-will-launch-x402-foundation) は HTTP の `402 Payment Required` を本来の用途に蘇らせ、AI エージェントが HTTP を「ネイティブに話せる決済レール」として使えるようにしました。アカウント登録もAPIキーも請求フォームも不要、ウォレットと HTTP リクエストだけで決済が完結します。Coinbase・Cloudflare を中心に、Google Cloud・AWS・Visa・Mastercard が x402 Foundation の founding member として参加しており、エージェントが経済主体になる前提のインフラが整いつつあります。
+2つ目と3つ目は、署名の前に確認しなければなりません。決済が終わった後のログで分かるのは、何が起きたかだけです。
 
-ただし、x402 単体が保証するのは支払いの完了までです。受け手のサーバーは次の3点を知ることができません。
+## 支払う前：役割・上限・請求額
 
-- **誰が支払いを承認したのか。** 払い手はウォレットアドレスでしかなく、ウォレットアドレスは匿名のプリミティブであって「主体（principal）」ではありません。
-- **どの権限で支払ったのか。** ロール・スコープ・spendLimit といったポリシーは、リソース側からは一切見えません。
-- **返したデータが改ざんなく届いたか。** バイト列が出ていったあと、受け取ったエージェントが「自分がパースしているものは確かに支払いの対象だったか」を暗号学的に確認する手段がありません。
+[Trust402](https://lemma.frame00.com/ja/trust402/) は、エージェントが使っている `fetch` を包む形で組み込みます。エージェントの役割と上限が、設定した条件に合うことを示すゼロ知識証明を生成します。証明を生成できなければ、リクエストは送られません。
 
-エージェント間決済が「経済」として成立するためには、これら3つの問いが、決済と同じ HTTP 往復のなかで答えられている必要があります。
-
----
-
-## 追加するもの
-
-このリファレンス実装では、すべての x402 決済が `PAYMENT-RESPONSE` ヘッダの中に ZK 証明バンドルを同梱します。バンドルは独立に検証可能で、後続のエージェント・スマートコントラクト・監査者など、下流の検証者はそれぞれ自分の手元で検証できます。
-
-バンドルが証明する内容は次の3つです。
-
-### 発行者の身元
-
-検証データを発行した主体（issuer）と、その対象（subject）は、Poseidon Merkle commitment としてオンチェーンに記録されています。検証者は `issuerId` / `subjectId` を on-chain commitment に対して照合することで、「このデータの発行元は確かにこの組織である」ことを暗号学的に確認できます。発行者を後から差し替えたり、過去の発行を装ったりすることは構造上できません。
-
-### 支払いの完了
-
-x402 標準では、決済の証拠は基本的に `transaction` フィールドに入る tx hash です。Lemma の拡張は、tx hash に加えて settlement proof bundle 全体を `PAYMENT-RESPONSE` の `extensions.lemma` ブロックに同梱します。これにより、下流の検証者（後続のエージェントや、入金を検証するスマートコントラクト）は、x402 の往復をもう一度走らせることなく、レスポンスを保持しているだけで支払いの正当性を検証できます。
-
-### データの整合性
-
-レスポンス body の `SHA-256` は、データ発行時にオンチェーンの commitment（`docHash`）と紐付けられています。受け取ったエージェントは、自分が手にしたバイト列を `SHA-256` でハッシュし、レスポンスに同梱された `attributes.integrity` と突き合わせるだけで、「このバイト列は確かに発行時のものと一致する」ことを確認できます。Lemma に再問い合わせする必要はありません。
-
-### 選択的開示
-
-4つ目の証明として、後続の `POST /query` 経由で **選択的開示（selective disclosure）** が利用できます。これは「発行者が署名した属性集合のうち、検証者が必要とする属性だけを開示し、それ以外は伏せたまま検証可能にする」仕組みで、BBS+ 署名スキームを用いて実装しています。
-
-たとえば、ある研究データに `author` / `institution` / `published` / `funding-source` / `coauthors` / `salary` のような属性が紐付いていた場合、検証者は `author` と `published` の2つだけを開示要求でき、残りは「発行者の署名の一部であった」という事実だけを暗号学的に保ったまま、見せないでおくことができます。プライバシー要件と検証要件を同時に満たすための、現実的な設計です。
-
-Lemma ではさらに、この開示を `condition.circuitId = "x402-payment-v1"` という条件で x402 の settlement に束縛しています。「この開示は、対応する x402 の支払いを実行できた主体だけが導出できる」ことを意味し、開示の無断コピー・無断再利用は構造上できません。支払いと開示が、同じ暗号学的事実の表裏として一体になります。
-
----
-
-## 1リクエストの4フェーズ
-
-リファレンスエージェント（`packages/agent/src/index.ts`）は次の4つのフェーズを順に実行します。
-
-1. **無料で取得**
-   - `GET /resource` はデータと、検証エンドポイントを指す `X-Lemma-Attestation` ヘッダ（または HTML 内の `<link rel="lemma-attestation">`）を返します。
-   - データの配布は安く、`$0.001` の対価が支払われるのは「証明」に対してです。
-2. **`UNVERIFIED` として保持**
-   - エージェントの判断ロジックには「未検証」のラベル付きでデータが渡ります。
-   - この時点では業務行動は起こしません。
-3. **支払いと検証を1往復で**
-   - `GET /verify/:hash` を `@x402/fetch` で叩くと `402 Payment Required` が返ります。
-   - エージェントは Base Sepolia で `0.001 USDC` を自動的に支払います。
-   - `200` レスポンスのボディには検証済み属性が、`PAYMENT-RESPONSE` ヘッダには ZK settlement proof が同時に乗ります。
-4. **整合性確認**
-   - エージェントは `SHA-256(body)` を計算し、`attributes.integrity` と照合します。
-   - 一致したときに初めて内部状態を `VERIFIED` に遷移させます。
-
-Phase 3 が、決済と証明が単一のアーティファクトに統合される瞬間です。`@lemmaoracle/x402` が生成する `PAYMENT-RESPONSE` の拡張は次の形をしています。
-
-```typescript
-type PaymentResponseExtension = {
-  transaction: string;
-  network: string;
-  payer?: string;
-  extensions?: {
-    lemma?: {
-      proof: string;
-      inputs: string[];
-      circuitId: string;
-      generatedAt: number;
-    };
-  };
-};
+```bash
+npm install @trust402/protocol @lemmaoracle/sdk
 ```
 
-このレスポンスを保持していれば、誰でもオンチェーン commitment に対して証明を検証できます。Lemma facilitator に再度問い合わせる必要はありません。
+```typescript
+import { create } from "@lemmaoracle/sdk";
+import { nodeSigner, wrapFetchWithProof } from "@trust402/protocol";
 
----
+const lemma = create({ apiKey: process.env.LEMMA_API_KEY });
 
-## 組み込み方
+// 単位は米ドルのセント。上限が $10.00 までのエージェントを通す
+const gate = { role: "purchaser", maxSpend: 1000 };
 
-信頼レイヤーは、リソースサーバー側に1層のミドルウェアを足すだけで導入できます。
+const agentFetch = wrapFetchWithProof(fetch, artifact, gate, lemma, {
+  payment: {
+    apiBase: "https://api.example.com",
+    getSigner: async () => nodeSigner(process.env.AGENT_PRIVATE_KEY!),
+    allowedPayTo: "0xSellerAddress",
+    maxAmountMicroUsdc: 1_000_000, // 1リクエストあたり 1 USDC まで
+  },
+});
+```
 
-`@lemmaoracle/x402` パッケージは、Coinbase が提供している `@x402/*` パッケージ群と同じ API シグネチャを持ちます。既存の x402 サーバー実装で `@x402/*` から import している箇所を `@lemmaoracle/x402` に書き換えるだけで、ZK 証明の発行が自動的に有効になります。
+`artifact` は、エージェントの資格情報（誰か・役割・上限）から作るデータです。作り方は[クイックスタート](https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md)（英語）にあります。
+
+上限の設定は2つあり、確認する対象が違います。
+
+- **`gate.maxSpend`** は、資格情報に書かれた上限と比べます。402 のレスポンスにある請求額は見ません
+- **`maxAmountMicroUsdc`** は、サーバーの請求額と比べます。請求額のほうが大きければ署名せず、402 のレスポンスをそのまま返します
+
+両方を設定してください。1つ目だけでは、資格情報が有効なエージェントに、想定より高い金額が請求されても止まりません。
+
+組み込みの支払い処理が対象にするのは、初期設定では `/v1/` 以下への `POST` で、x402 v1 の形式のレスポンスです。別のパスを使う場合は `allowedPathPrefix` を指定します。
+
+## 支払った後：届いたのは、目的のデータか
+
+`200` が返っても、中身が発行者の登録したものとは限りません。確認するには、発行者が先にコンテンツのハッシュを登録しておき、買い手が受け取ったものと比べます。
+
+リファレンス実装の [example-x402](https://github.com/lemmaoracle/example-x402) は、テストネットの Base Sepolia で、次の4段階を実行します。
+
+1. **コンテンツを無料で取得する。** レスポンスの `X-Lemma-Attestation` ヘッダーに、検証用の URL が入っています
+2. **未検証として扱う。** コンテンツは手元にありますが、エージェントはまだ使いません
+3. **検証に $0.001 を支払う。** 登録済みの属性（著者・日付・本文の SHA-256）が返ります
+4. **ハッシュを計算して比べる。** 一致したときだけ、検証済みにします
+
+一致すれば、登録された本文と同じものだと分かります。本文に書かれた内容が正しいかどうかは、分かりません。
+
+## 売り手側：決済に証明を付ける
+
+`@lemmaoracle/x402` は、`@x402/*` のパッケージと同じインターフェースです。import を替えて Lemma の API キーを渡すと、決済のたびに証明が生成されます。
 
 ```typescript
 import {
-  paymentMiddleware,
-  x402ResourceServer,
   ExactEvmScheme,
   HTTPFacilitatorClient,
+  paymentMiddleware,
+  x402ResourceServer,
 } from "@lemmaoracle/x402";
-import { createFacilitatorConfig } from "@coinbase/x402";
 
-const resourceServer = new x402ResourceServer(
-  new HTTPFacilitatorClient(facilitatorConfig)
+const server = new x402ResourceServer(
+  new HTTPFacilitatorClient(facilitatorConfig),
+  { apiKey: process.env.LEMMA_API_KEY }, // 渡さないと、証明は生成されない
 ).register("eip155:84532", new ExactEvmScheme());
 
-app.use("*", paymentMiddleware(routes, resourceServer));
+app.use("*", paymentMiddleware(routes, server));
 ```
 
-**ルートハンドラ側のコードを書き換える必要はありません。** ビジネスロジックは触らず、`x402ResourceServer` のコンストラクタが `lemma` という名前の拡張を `enrichSettlementResponse` 経由で自動登録します。settle 完了後にこの拡張が ZK 証明を生成し、`PAYMENT-RESPONSE` の `extensions.lemma` ブロックに書き込みます。
+証明は、`PAYMENT-RESPONSE` ヘッダーの `extensions.lemma` に入ります。ルートハンドラーの変更は要りません。
 
-エージェント側にも変更は不要です。Coinbase 公式の `@x402/fetch` をそのまま使うことで、レスポンスの `PAYMENT-RESPONSE` ヘッダから `extensions.lemma` を読み出して検証できます。クライアントに Lemma 専用 SDK を入れる必要はありません。
+利用する前に、次の3点を確認してください。
 
-つまり、信頼レイヤーの導入コストは **サーバー側の import 文一行** に閉じ込められています。x402 を運用しているチームは、ビジネスロジックを温存したまま、信頼の層だけを後付けで足すことができます。
+- **チェーンの状態は見ていません。** 証明が結び付けるのは、サーバーが渡した値（取引ハッシュ・受取先・金額・時刻）です。実際に送金されたかは、取引を参照して確認します
+- **支払った側の権限は分かりません。** これは、上で説明した買い手側の確認です
+- **証明が付かないことがあります。** 証明の生成に失敗しても決済は成立し、証明の無いレスポンスが届きます。その場合の扱いを、先に決めておいてください
 
----
+## まず確認すること
 
-## 今日のスコープ：資源側の信頼レイヤー
+エージェントの支払いに署名しているコードを開き、請求額を上限と比べている行を探してください。無ければ、それを足すのが先です。証明がなくてもできます。
 
-本日のリリースが扱うのは、**資源側（リソース提供者・データ発行者の側）の信頼レイヤー**です。すなわち、「誰が発行したデータを、いくら払って、改ざんなく受け取ったか」をエージェントが暗号学的に確認できる範囲です。
+証明が役に立つのは、上限を守ったことを第三者に示す必要があり、そのために資格情報そのものは渡したくない場合です。
 
-もう一方の **エージェント側（払い手の側）の信頼レイヤー** — 「払ったエージェントは誰で、どの権限で、どのポリシー下で支払ったか」 — も整いました。Trust402 のエージェント側リファレンス実装は [github.com/lemmaoracle/trust402](https://github.com/lemmaoracle/trust402) にあります。本記事が扱う資源側では払い手はまだウォレットアドレスとして同定されるだけですが、`did:key` への紐付けやロール・spendLimit の証明（ZK 述語）はエージェント側レイヤーが担います。
+[Trust402 の仕組みを見る →](https://lemma.frame00.com/ja/trust402/)
 
-2つの層を分けて段階的にシップする判断には理由があります。資源側だけでも、エージェントが既存の x402 経済から検証可能なデータを引き出すには十分機能します。エージェント側の信頼レイヤーは独立に組み合わせ可能な設計にしてあり、後から差し込んでも資源側の証明は無効になりません。
+## 参考資料
 
----
-
-## エージェント側
-
-エージェント側の信頼レイヤーは、払い手のエージェントを「匿名のウォレット」から「検証可能なプリンシパル」に格上げします。
-
-具体的には、`did:key` によるプリンシパル同定、ロールとスコープによる権限表現、spendLimit による決済上限の明示、そしてクレデンシャルの発行・失効といったライフサイクルを、ZK 述語として表現し検証可能にします。
-
-エージェント側レイヤーが加わると、`PAYMENT-RESPONSE` には「この支払いは `did:key:...` のエージェントが、`org:acme` の `payments:read` スコープ下で、spendLimit 以内・有効期間内・未失効の状態で実行した」という証明が同梱されます。資源側の信頼レイヤーと組み合わさることで、ホワイトペーパーで予告した「自律決済の信頼レイヤー」が完成します。
-
----
-
-## スキーマを差し替えれば、あらゆるデータに
-
-リファレンス実装はブログ記事の属性スキーマ（著者・掲載日・言語など）で動作していますが、これは「最も読みやすい例」として選んだだけで、他のデータ型にもそのまま適用できます。
-
-「取得 → 支払い → ZK 検証」という 4 フェーズフロー自体は、データの中身に一切依存していません。スキーマ（どの属性を検証するかの定義）と回路（どの論理で検証するかの ZK 証明）を差し替えるだけで、完全に同じ仕組みを別のドメインに載せ替えられます。
-
-| ドメイン | 検証対象の属性例 | 想定ユースケース |
-| :--- | :--- | :--- |
-| 資格・クレデンシャル | 発行機関 / 有効期限 / スコープ | エージェント権限の検証、自動 KYC/AML |
-| IoT センサーデータ | デバイス ID / タイムスタンプ / 測定値整合性 | サプライチェーンの改ざん検知 |
-| 金融アテステーション | 監査法人 / 報告日 / 数値整合性 | エージェントによる財務データ自動検証 |
-| 研究データ・論文 | 著者 / 機関 / 再現性ハッシュ | 研究成果の出自証明、リトラクション検知 |
-| オンチェーンイベント | コントラクト / ブロック高 / イベントデータ | クロスチェーンブリッジ、DeFi オラクル |
-| 自律調達（ダークファクトリー） | サプライヤー ID / 規格適合 / 価格契約整合性 | M2M 調達決済の自動検証と監査証跡 |
-
-本質は、「払うエージェントが、自分が支払った対象が誰によって発行されたものかを暗号学的に知り、受け取ったバイト列が支払いの対象と一致することを確認できる」点にあります。この能力は、スキーマと回路が交換可能だからこそ、広いドメインに広がります。
-
----
-
-## x402 と MCP（α）：同じ信頼レイヤーの2つの入口
-
-本日と並行して、補完的な入口として MCP サーバー（[lemma/packages/mcp](https://github.com/lemmaoracle/lemma/tree/main/packages/mcp)）の **開発途上の α 版デモ** も公開しています。これはローカルインストールして試せるデモで、リモートホストされた本番サービスではありません。両者は同じ信頼レイヤーを下に共有し、職責だけが違います。
-
-- **x402** は決済レールです。Lemma が加える価値は `PAYMENT-RESPONSE` への settlement proof + ZK proof バンドルの同梱。
-- **MCP（α デモ、ローカルインストール型）** は MCP-native なエージェント（Claude Desktop / Cursor 等）のための読み取りインターフェースです。検証済み属性のクエリ、スキーマ・回路・ジェネレータ・証明状態を読むツールを提供します。実際に動作しますが、ローカルインストールが前提です。
-
-x402 はすでにプロトコルレベルでエージェントから直接呼べるため、決済に MCP ラッパーは不要です。MCP は「すでに MCP を話せるエージェントが、独自 REST 統合なしに Lemma から読む」ための入口として独立に存在します。
-
----
-
-## 次回予告
-
-Trust402 のエージェント側信頼レイヤー — DID バインディング、ロール・スコープ・spendLimit の検証 — のリファレンス実装が用意されました（[lemmaoracle/trust402](https://github.com/lemmaoracle/trust402)）。次回のブログでは、資源側と組み合わさったときの全体像をお見せする予定です。
-
-デモは認証不要ですぐに試せます。本番導入を検討している方、価格・プランの詳細やホワイトペーパーをご希望の方は、[**開発者ウェイトリスト**](https://tally.so/r/kd0bZR) への登録をご検討ください。ウェイトリスト登録者にはホワイトペーパー PDF も提供します。
-
----
-
-## リンク
-
-- リポジトリ: [lemmaoracle/example-x402](https://github.com/lemmaoracle/example-x402)
-- MCP サーバー（α デモ、ローカルインストール型）: [lemma/packages/mcp](https://github.com/lemmaoracle/lemma/tree/main/packages/mcp)
-- サービスページ: [Trust402](https://lemma.frame00.com/ja/trust402/)
-- ホワイトペーパー公開記事: [AIの判断根拠を証明する設計書](https://lemma.frame00.com/ja/blog/whitepaper-v1-prove-ai-decisions/)
-- 開発者ウェイトリスト: [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR)
-
----
-
-*Built for decisions that matter.*
+- 買い手側の設定手順（英語） — [Trust402 クイックスタート](https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md)
+- Trust402 がまだ対応していないこと（英語） — [Weak points and honest lines](https://github.com/lemmaoracle/trust402/blob/main/docs/weak-points.md)
+- 売り手側のリファレンス実装（英語） — [example-x402](https://github.com/lemmaoracle/example-x402)
+- Lemma で使える回路と、証明の仕組み — [ゼロ知識で事実を証明する（Lemma ドキュメント）](https://lemma.frame00.com/ja/docs/guides/prove-facts-with-zero-knowledge/)
+- プロトコルの仕様（英語） — [x402 ドキュメント](https://docs.x402.org/)
