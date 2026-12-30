@@ -4,9 +4,9 @@ date: "2026.04.28"
 category: "Announcements"
 audience: technical
 section: "Changelog"
-title: "A Trust Layer for x402"
+title: "x402 settles the payment. Here is what it leaves for you to check"
 cover: "assets/cover-announcements.png"
-abstract: "AI agents can now pay over HTTP through x402, but a wallet address and a transaction hash do not tell the receiving server who authorized the payment, under what policy, or whether the data returned was tampered with. Today we publish the Lemma × x402 reference implementation, live on Base Sepolia: every settlement carries a ZK proof bundle inside PAYMENT-RESPONSE — issuer identity, settlement, and data integrity, independently verifiable end-to-end."
+abstract: "x402 lets an AI agent pay over HTTP with a wallet. It does not tell you whether the agent was allowed to spend that amount, or whether the data that came back is the data you meant to buy. This guide covers what to check before the payment and after it, with code from the published npm packages."
 tags:
   - agent-security
   - provenance
@@ -14,203 +14,130 @@ tags:
   - payments
   - x402
 relatedLinks:
-  - label: "example-x402 (resource-side reference implementation)"
+  - label: "Trust402: checks before an agent pays"
+    href: "https://lemma.frame00.com/trust402/"
+  - label: "Trust402 Quickstart (GitHub)"
+    href: "https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md"
+  - label: "example-x402: seller-side reference implementation (GitHub)"
     href: "https://github.com/lemmaoracle/example-x402"
-  - label: "trust402 (agent-side reference implementation)"
-    href: "https://github.com/lemmaoracle/trust402"
 ---
 
-## The design is live
+**TL;DR**
 
-In the [whitepaper announcement](https://lemma.frame00.com/blog/whitepaper-v1-prove-ai-decisions/) we previewed an ADVANCED scenario: agents that carry proofs and settle payments in a single flow. Today that scenario ships as a working reference implementation.
+- x402 confirms that a payment settled. Whether the agent was allowed to make it is a separate check
+- Before paying: check the role, the spending limit and the price, and only then sign
+- After paying: hash the data you received and compare it with the registered hash
+- A proof attached to a payment does not replace looking up the transaction on chain
 
-Repository: [github.com/lemmaoracle/example-x402](https://github.com/lemmaoracle/example-x402)  
-Service: [Trust402 — ZK-Verified Agent Payments](https://lemma.frame00.com/trust402/)
+_First published in April 2026 as the announcement of our x402 reference implementation. Rewritten on December 30, 2026 to match the packages as they work today._
 
-Live on Base Sepolia. We offer this trust layer as a service under the name **Trust402**.
+## What x402 confirms, and what it doesn't
 
-![Demo: Agent fetches content → discovers attestation → pays $0.001 via x402 → receives ZK-verified attributes → selectively discloses specific fields](https://github.com/lemmaoracle/example-x402/raw/main/assets/terminal.gif)
+[x402](https://docs.x402.org/) uses the HTTP status `402 Payment Required` to let a client pay for a request. The server states a price, the client signs a payment, and a facilitator verifies and settles it. The agent needs a wallet, not an account on every service.
 
----
+That answers one question: did the payment go through? Three others stay open.
 
-## The gap x402 leaves
+| Question                                   | Does settlement answer it?                           | Where to check                          |
+| ------------------------------------------ | ---------------------------------------------------- | --------------------------------------- |
+| Did the payment settle?                    | Yes                                                  | The transaction on chain                |
+| Was this agent allowed to pay this much?   | No. A valid signature only shows that the key signed | On the buyer's side, before signing     |
+| Is the price what you expected?            | No. The server sets it                               | On the buyer's side, before signing     |
+| Is the data what the publisher registered? | No                                                   | On the buyer's side, after receiving it |
 
-[x402](https://www.coinbase.com/blog/coinbase-and-cloudflare-will-launch-x402-foundation) reactivated `402 Payment Required` and turned HTTP into a payment rail an autonomous agent can speak natively. No account, no API key, no invoice form — a wallet and an HTTP request are enough. Coinbase, Cloudflare, Google Cloud, AWS, Visa, and Mastercard have aligned around it as founding members of the x402 Foundation. The infrastructure for agents-as-economic-actors is being put in place.
+The second and third have to happen before the signature. Once a payment settles, a log can only tell you what went wrong.
 
-But x402 alone settles the payment. It does not tell the receiving server:
+## Before the payment: role, limit and price
 
-- **Who authorized the payment.** The payer is a wallet address. A wallet address is an anonymous primitive, not a principal.
-- **Under what policy.** Role, scope, spend limit — none of these are visible to the resource.
-- **Whether the data returned will arrive intact.** Once the bytes leave the server, the receiving agent has no cryptographic way to confirm that what it parses is what was settled for.
+[Trust402](https://lemma.frame00.com/trust402/) wraps the `fetch` your agent already uses. It generates a zero-knowledge proof that the agent's role and spending limit fit the rules you set. If the proof cannot be generated, the request is never sent.
 
-For agents-paying-agents to become an economy rather than a curiosity, those three questions must be answerable in the same HTTP round trip as the payment itself.
-
----
-
-## What this adds
-
-Every x402 settlement in this implementation now carries a ZK proof bundle inside `PAYMENT-RESPONSE`. The bundle is independently verifiable by downstream consumers — a second-leg agent, a smart contract, an auditor — without re-running the round trip.
-
-The bundle covers three claims, with selective disclosure as a fourth available on demand.
-
-### Issuer identity
-
-The party that issued the verified data (the issuer) and the document subject are recorded on chain as a Poseidon Merkle commitment. A verifier can match the `issuerId` / `subjectId` returned in the response against the on-chain commitment to confirm cryptographically that the data was issued by exactly that party. Substituting the issuer after the fact, or fabricating a past issuance, is not structurally possible.
-
-### Settlement
-
-In the standard x402 flow, the evidence of payment is essentially the `transaction` field carrying a tx hash. Lemma's extension delivers the full settlement proof bundle in addition to the tx hash, packaged inside the `extensions.lemma` block of `PAYMENT-RESPONSE`. A downstream verifier — a second-leg agent, or a smart contract that needs to confirm receipt — can validate the payment simply by holding the response, without running the x402 round trip again.
-
-### Data integrity
-
-The `SHA-256` of the response body is bound at issuance to the on-chain commitment (`docHash`). The receiving agent computes `SHA-256` over the bytes it actually received and compares it to `attributes.integrity` returned in the response. A match means the bytes are identical to those committed at issuance. No round trip back to Lemma is required.
-
-### Selective disclosure
-
-As a fourth claim, `POST /query` provides **selective disclosure** — the ability to reveal only a chosen subset of attributes from a larger signed set, while keeping the rest cryptographically attested but invisible. We implement this with the BBS+ signature scheme.
-
-For example, suppose a research dataset is signed with attributes like `author`, `institution`, `published`, `funding-source`, `coauthors`, and `salary`. A verifier can request disclosure of just `author` and `published`. The remaining attributes stay sealed but provably part of the original signed set. Privacy and verifiability are satisfied at the same time, instead of trading one off against the other.
-
-Lemma further binds this disclosure to the x402 settlement via the condition `condition.circuitId = "x402-payment-v1"`. Only the party that actually executed the corresponding x402 payment can re-derive the disclosure; copying or replaying it without making the payment is structurally impossible. Payment and disclosure become two faces of the same cryptographic fact.
-
----
-
-## Four phases per request
-
-The `packages/agent/src/index.ts` reference agent walks through four phases:
-
-1. **Free fetch**
-   - `GET /resource` returns the data and an `X-Lemma-Attestation` header (or a `<link rel="lemma-attestation">` in HTML) pointing at the verification endpoint.
-   - Distribution is cheap; the proof is what costs `$0.001`.
-2. **Hold as `UNVERIFIED`**
-   - The agent's reasoning loop receives the bytes labeled untrusted.
-   - It does not yet act on them.
-3. **Pay-and-verify in one round trip**
-   - `GET /verify/:hash` via `@x402/fetch` returns `402 Payment Required`.
-   - The agent auto-pays `0.001 USDC` on Base Sepolia.
-   - The `200` response carries the verified attributes in the body and the ZK settlement proof in the `PAYMENT-RESPONSE` header.
-4. **Integrity check**
-   - The agent computes `SHA-256(body)` and compares it to `attributes.integrity`.
-   - Only on match does it transition internal state to `VERIFIED`.
-
-Phase 3 is the moment payment and proof become a single artifact. The `PAYMENT-RESPONSE` extension produced by `@lemmaoracle/x402` is:
-
-```typescript
-type PaymentResponseExtension = {
-  transaction: string;
-  network: string;
-  payer?: string;
-  extensions?: {
-    lemma?: {
-      proof: string;
-      inputs: string[];
-      circuitId: string;
-      generatedAt: number;
-    };
-  };
-};
+```bash
+npm install @trust402/protocol @lemmaoracle/sdk
 ```
 
-Anyone holding the response can validate the proof against the on-chain commitment. The Lemma facilitator never needs to be consulted again.
+```typescript
+import { create } from "@lemmaoracle/sdk";
+import { nodeSigner, wrapFetchWithProof } from "@trust402/protocol";
 
----
+const lemma = create({ apiKey: process.env.LEMMA_API_KEY });
 
-## How to integrate
+// USD cents: this gate accepts a spending limit of up to $10.00
+const gate = { role: "purchaser", maxSpend: 1000 };
 
-The trust layer is added as a single middleware on the resource server.
+const agentFetch = wrapFetchWithProof(fetch, artifact, gate, lemma, {
+  payment: {
+    apiBase: "https://api.example.com",
+    getSigner: async () => nodeSigner(process.env.AGENT_PRIVATE_KEY!),
+    allowedPayTo: "0xSellerAddress",
+    maxAmountMicroUsdc: 1_000_000, // 1 USDC per request
+  },
+});
+```
 
-The `@lemmaoracle/x402` package shares the same API signature as Coinbase's `@x402/*` packages. In an existing x402 server, replacing imports from `@x402/*` with `@lemmaoracle/x402` is enough to enable ZK proof emission automatically.
+`artifact` holds the agent's credential: who it is, its role and its limit. The [Quickstart](https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md) shows how to create one.
+
+The two limits do different jobs.
+
+- **`gate.maxSpend`** is compared with the spending limit in the credential. It does not read the price in the 402 response
+- **`maxAmountMicroUsdc`** is compared with the price the server asks for. If the price is higher, nothing is signed and your code gets the 402 response back
+
+Set both. With only the first one, an agent with a valid credential can still be asked for more than you expected.
+
+The built-in payment step handles `POST` requests under `/v1/` by default, and the x402 v1 response format. If your server uses another path, set `allowedPathPrefix`.
+
+## After the payment: is this the data you paid for?
+
+Receiving a `200` does not mean the content is what its publisher registered. For that, the publisher registers a hash of the content in advance, and the buyer compares.
+
+Our reference implementation, [example-x402](https://github.com/lemmaoracle/example-x402), does it in four steps on the Base Sepolia test network.
+
+1. **Fetch the content for free.** The response points to a verification URL in the `X-Lemma-Attestation` header
+2. **Treat it as unverified.** The agent holds the content but does not act on it yet
+3. **Pay $0.001 for the verification.** The response carries the registered attributes: author, date and the SHA-256 of the text
+4. **Hash and compare.** Only if the hashes match does the agent mark the content as verified
+
+A match means the text is the same as the text that was registered. It does not mean that what the text says is true.
+
+## If you are the seller: attach a proof to each settlement
+
+`@lemmaoracle/x402` has the same interface as the `@x402/*` packages. Swap the import, pass a Lemma API key, and a proof is generated after each settlement.
 
 ```typescript
 import {
-  paymentMiddleware,
-  x402ResourceServer,
   ExactEvmScheme,
   HTTPFacilitatorClient,
+  paymentMiddleware,
+  x402ResourceServer,
 } from "@lemmaoracle/x402";
-import { createFacilitatorConfig } from "@coinbase/x402";
 
-const resourceServer = new x402ResourceServer(
-  new HTTPFacilitatorClient(facilitatorConfig)
+const server = new x402ResourceServer(
+  new HTTPFacilitatorClient(facilitatorConfig),
+  { apiKey: process.env.LEMMA_API_KEY }, // without this, no proof is generated
 ).register("eip155:84532", new ExactEvmScheme());
 
-app.use("*", paymentMiddleware(routes, resourceServer));
+app.use("*", paymentMiddleware(routes, server));
 ```
 
-**Route handlers stay untouched.** Business logic does not change. The `x402ResourceServer` constructor automatically registers a Lemma extension (keyed `lemma`) via `enrichSettlementResponse`. After settlement, the extension generates the ZK proof and writes it into the `extensions.lemma` block of `PAYMENT-RESPONSE` before the response headers are sent.
+The proof is returned in the `PAYMENT-RESPONSE` header, under `extensions.lemma`. Your route handlers stay as they are.
 
-The agent side requires no changes either. Stock `@x402/fetch` from Coinbase is enough — read `extensions.lemma` from the `PAYMENT-RESPONSE` header and verify. No Lemma-specific client SDK is needed.
+Four things to know before you rely on it.
 
-The full integration cost of the trust layer is **a single import line on the server**. Teams already operating x402 can keep their business logic as-is and add the trust layer afterwards.
+- **It does not look at the chain.** The proof ties together the values the server supplied: transaction hash, recipient, amount and time. The recipient is included only in part, not the full address, and the time is when the proof was generated, not when the payment settled. To confirm that the money moved, look up the transaction
+- **It does not check the amount or the time for you.** The circuit does not enforce that the amount meets a minimum or that the time is within a limit. Check both against the transaction
+- **It says nothing about the payer's authority.** That is the buyer-side check above
+- **It can be missing.** If proof generation fails, the settlement still stands and the response arrives without a proof. Decide in advance how your client handles that
 
----
+## Where to start
 
-## Today's scope: resource-side trust
+Look at the code that signs payments for your agent, and find the line that compares the price with a limit. If there isn't one, add that first. You don't need a proof to do it.
 
-This release covers the **resource-side trust layer**: the side of resource providers and data issuers. In other words, an agent can now confirm cryptographically *who issued* a piece of data, *how much it paid* for it, and that the *bytes arrived intact*.
+A proof becomes useful when someone else has to confirm the limit was respected, and you would rather not hand over the credential to show them.
 
-The other half — the **agent-side trust layer**, answering *who paid, under what authority, and under what policy* — is now in place too: Trust402's agent-side reference implementation lives at [github.com/lemmaoracle/trust402](https://github.com/lemmaoracle/trust402). This post covers the resource side, where the paying agent is still identified only by a wallet address; the agent-side layer is what binds it to a `did:key` and attaches role and spend-limit attestations as ZK predicates.
+[See how Trust402 works →](https://lemma.frame00.com/trust402/)
 
-We chose to ship the two layers in stages on purpose. The resource-side layer is already useful by itself: an agent operating in the existing x402 economy can extract verifiable data starting today. The agent-side layer is designed to compose independently, so adding it later does not invalidate any of the resource-side proofs already produced.
+## References
 
----
-
-## The agent side
-
-The agent-side trust layer turns a paying agent from an anonymous wallet into a verifiable principal.
-
-Concretely, this means identifying the agent as a `did:key` principal, expressing authority through roles and scopes, making spend limits explicit through `spendLimit`, and managing credential lifecycle (issuance and revocation) — all expressed as ZK predicates so they can be verified.
-
-With the agent-side layer in place, `PAYMENT-RESPONSE` carries an attestation along the lines of "this payment was issued by `did:key:...`, operating under `org:acme` with `payments:read` scope, within spend limit, valid and unrevoked at the moment of settlement." Composed with the resource-side trust layer, that is the unified design previewed in the whitepaper.
-
----
-
-## Swap the schema, use it on any data
-
-The reference implementation runs on a blog-article attribute schema (author, publication date, language), but that was chosen as the most legible example. The same machinery applies directly to other data types.
-
-The four-phase flow — fetch → pay → ZK-verify — does not depend on the data itself in any way. By swapping the schema (the definition of which attributes to verify) and the circuit (the ZK proof of the verification logic), the exact same plumbing carries over to a different domain.
-
-| Domain | Verified attributes | Use case |
-| :--- | :--- | :--- |
-| Credentials & qualifications | issuer / validity / scope | Agent authority verification, automated KYC/AML |
-| IoT sensor data | device ID / timestamp / measurement integrity | Supply-chain tamper detection |
-| Financial attestations | auditor / report date / numeric integrity | Agent-driven financial verification |
-| Research data & papers | author / institution / reproducibility hash | Provenance, retraction detection |
-| On-chain events | contract / block height / event payload | Cross-chain bridges, DeFi oracles |
-| Autonomous procurement (dark factory) | supplier ID / standard conformance / contract integrity | Machine-to-machine procurement with audit trail |
-
-The core capability is that a paying agent can know, cryptographically, who issued whatever it just paid for and that the bytes it received match what was settled for. That capability reaches into broad domains precisely because schema and circuit are interchangeable.
-
----
-
-## x402 and MCP (α): two surfaces, one layer
-
-In parallel, we are also publishing an **early-stage α demo** of an MCP server ([lemma/packages/mcp](https://github.com/lemmaoracle/lemma/tree/main/packages/mcp)) as a complementary surface. It is a locally installable demo — not a hosted, production service. The two share the same underlying trust layer and split responsibilities cleanly:
-
-- **x402** is the payment rail. The Lemma augmentation is settlement proof + ZK proof bundle in `PAYMENT-RESPONSE`.
-- **MCP (α demo, locally installable)** is the read interface for MCP-native agents (Claude Desktop, Cursor, and similar). It exposes verified-attribute queries, schemas, circuits, generators, and proof status as tools. It works today, but expects local installation.
-
-x402 is already agent-callable at the protocol level, so payments do not need an MCP wrapper. MCP exists to let agents that already speak it read from Lemma without a custom REST integration.
-
----
-
-## What's next
-
-Trust402's **agent-side trust layer** — DID binding, role / scope / spend-limit attestations — now has its reference implementation ([lemmaoracle/trust402](https://github.com/lemmaoracle/trust402)). A follow-up post will walk through both layers composed end to end.
-
-The demo runs without credentials — try it first. For teams evaluating production rollout and looking for pricing, plan details, or the whitepaper, please join the [**developer waitlist**](https://tally.so/r/kd0bZR). Waitlist members also get access to the whitepaper PDF.
-
----
-
-## Links
-
-- Repository: [lemmaoracle/example-x402](https://github.com/lemmaoracle/example-x402)
-- MCP server (α demo, locally installable): [lemma/packages/mcp](https://github.com/lemmaoracle/lemma/tree/main/packages/mcp)
-- Service page: [Trust402](https://lemma.frame00.com/trust402/)
-- Whitepaper announcement: [Prove What Your AI Decided On](https://lemma.frame00.com/blog/whitepaper-v1-prove-ai-decisions/)
-- Developer waitlist: [tally.so/r/kd0bZR](https://tally.so/r/kd0bZR)
-
----
-
-*Built for decisions that matter.*
+- Setting up the buyer-side check: [Trust402 Quickstart](https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md)
+- What Trust402 does not cover yet: [Weak points and honest lines](https://github.com/lemmaoracle/trust402/blob/main/docs/weak-points.md)
+- Seller-side reference implementation: [example-x402](https://github.com/lemmaoracle/example-x402)
+- Circuits and how the proofs work: [Prove Facts with Zero Knowledge (Lemma Docs)](https://lemma.frame00.com/docs/guides/prove-facts-with-zero-knowledge/)
+- The protocol: [x402 documentation](https://docs.x402.org/)
