@@ -119,9 +119,10 @@ app.use("*", paymentMiddleware(routes, server));
 
 The proof is returned in the `PAYMENT-RESPONSE` header, under `extensions.lemma`. Your route handlers stay as they are.
 
-Three things to know before you rely on it.
+Four things to know before you rely on it.
 
-- **It does not look at the chain.** The proof ties together the values the server supplied: transaction hash, recipient, amount and time. To confirm that the money moved, look up the transaction
+- **It does not look at the chain.** The proof ties together the values the server supplied: transaction hash, recipient, amount and time. The recipient is included only in part, not the full address, and the time is when the proof was generated, not when the payment settled. To confirm that the money moved, look up the transaction
+- **It does not check the amount or the time for you.** The circuit does not enforce that the amount meets a minimum or that the time is within a limit. Check both against the transaction
 - **It says nothing about the payer's authority.** That is the buyer-side check above
 - **It can be missing.** If proof generation fails, the settlement still stands and the response arrives without a proof. Decide in advance how your client handles that
 
