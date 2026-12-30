@@ -100,14 +100,14 @@ Composing Lemma's pre-execution attestation on top of Anthropic's operational AI
 
 - **AI-agent KYC screening**: the judgment's input data, applied rules, and output are recorded in a form that withstands regulatory examination. Raw data never reaches the AI — only "above threshold" / "meets conditions" attributes flow, as ZK proofs. PII never has to be exposed to the model.
 - **Credit memo and underwriting**: the data and judgment logic the agent referenced are preserved as lineage, reproducible against later examinations and litigation
-- **Cross-system settlement**: on top of agent-payment protocols like x402, "who, on whose authority, against which data, paid what" is provable without exposing the underlying data
+- **Cross-system settlement**: on top of agent-payment protocols like x402, an agent can prove that its role and spending limit fit the rules, without exposing the credential itself
 - **Oracle → smart contract**: the issuer, conditions, and timestamp of price feeds or attribute data are independently verified by the receiving contract before commit
 
 ### Reference implementations
 
-Two reference implementations from the past two weeks. Both runnable end-to-end.
+Two public reference implementations. Both runnable end-to-end.
 
-**Trust402 (published 4/28)** — integrates agent-to-agent payments with ZK attribute proofs on top of the x402 settlement protocol. Wires BBS+ attribute proofs and HTTP 402 settlement in a single file. `npm i @lemmaoracle/sdk`, then run the bundled demo on Base Sepolia to walk the full payment + verification flow.
+**example-x402** — a seller-side reference that adds a check on where data came from to an x402 payment. Clone the [repository](https://github.com/lemmaoracle/example-x402) and configure it, and you can run the flow on Base Sepolia, from paying to comparing the content with its registered hash. Checking an agent's authority and limit before it pays is what [Trust402](https://lemma.frame00.com/trust402/) does.
 
 **example-origin (published 4/30)** — an end-to-end pre-commit verification pipeline against the Kelp DAO / rsETH bridge / LRT scenario. Runs Poseidon over BN254 + Groth16 with real proof generation. `pnpm demo` walks the full verification pipeline in under five minutes.
 
@@ -135,7 +135,7 @@ For financial CISOs, compliance leaders, regulatory affairs, and agent-payment p
 
 ## Resources
 
-- Trust402 demo — [lemma.frame00.com/trust402](https://lemma.frame00.com/trust402/)
+- Trust402 (checks before an agent pays) — [lemma.frame00.com/trust402](https://lemma.frame00.com/trust402/)
 - example-origin reference — [github.com/lemmaoracle/example-origin](https://github.com/lemmaoracle/example-origin)
 - Bridge exploit analysis (4/30) — [verifiable-origin-bridge-exploits-2026](https://lemma.frame00.com/blog/verifiable-origin-bridge-exploits-2026/)
 - Whitepaper v1 — [whitepaper-v1-prove-ai-decisions](https://lemma.frame00.com/blog/whitepaper-v1-prove-ai-decisions/)

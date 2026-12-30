@@ -92,7 +92,7 @@ AIエージェントに任せられる範囲は、そのエージェントを「
 検証可能AIは、基盤を入れ替えなくても始められます。
 
 - **[Seal](https://lemma.frame00.com/ja/seal/)**：鍵ではなく証明を送る ZK サインイン SDK。アプリや AIエージェントのスタックに数行で組み込めます。
-- **[Trust402](https://lemma.frame00.com/ja/trust402/)**：鍵を持たずに AI を動かすキーレス認可。タスク単位の権限委譲を、x402 / MCP と組み合わせて使えます。
+- **[Trust402](https://lemma.frame00.com/ja/trust402/)**：AI エージェントが x402 で支払う前に、役割と上限が設定した条件に合うことを証明で確かめます。証明を生成できなければ、リクエストを送りません。
 - まずは [Dashboard](https://dashboard.lemma.workers.dev) と[仕様書](https://lemma.frame00.com/ja/guides/)から。
 
 ---

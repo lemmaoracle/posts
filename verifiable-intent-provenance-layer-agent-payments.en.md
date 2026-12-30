@@ -92,7 +92,7 @@ See all use cases across industries and tasks [here](https://lemma.frame00.com/s
 Verifiable AI can be started without replacing your foundation.
 
 - **[Seal](https://lemma.frame00.com/seal/)**: A ZK sign-in SDK that sends a proof rather than a key. It embeds into an app or AI-agent stack in a few lines.
-- **[Trust402](https://lemma.frame00.com/trust402/)**: Keyless authorization that runs AI without holding a key. You can use per-task delegation of authority in combination with x402 / MCP.
+- **[Trust402](https://lemma.frame00.com/trust402/)**: Before an AI agent pays over x402, it proves that the agent's role and spending limit fit the rules you set. If the proof cannot be generated, the request is not sent.
 - Start with the [Dashboard](https://dashboard.lemma.workers.dev) and the [specifications](https://lemma.frame00.com/guides/).
 
 ---

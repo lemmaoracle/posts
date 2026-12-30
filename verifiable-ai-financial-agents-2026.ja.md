@@ -93,14 +93,14 @@ Anthropic の業務 AI ランタイム、Microsoft 365 の組み込みインタ�
 
 - **AI エージェントによる KYC スクリーニング**: 判定の入力データ・適用ルール・出力結果を、規制当局の事後監査に耐える形で残します。原データを AI に渡さず、「閾値以上か」「条件を満たすか」だけを ZK 証明として渡せます。PII を AI に直接露出させない構成が可能です
 - **クレジットメモ・与信判定**: エージェントが参照したデータと判断ロジックを来歴として残し、半年後の検査・訴訟時に再現可能にします
-- **クロスシステム決済**: x402 のようなエージェント決済プロトコルの上で、「誰が、どの権限で、どのデータに対して支払ったか」を、データ自体を露出させずに証明します
+- **クロスシステム決済**: x402 のようなエージェント決済プロトコルの上で、支払うエージェントの役割と上限が条件に合うことを、資格情報そのものを見せずに証明します
 - **オラクル → スマートコントラクト**: 価格フィードや属性情報の発行元・条件・時刻を、受信側のコントラクトがコミット前に独立検証します
 
 ### リファレンス実装
 
-直近 2 週間で公開している実装をご紹介します。手元で動作確認いただけます。
+公開している実装をご紹介します。手元で動作確認いただけます。
 
-**Trust402（4/28 公開）** — x402 決済プロトコル上にエージェント間の支払いと ZK 属性証明を統合したリファレンスです。BBS+ 属性証明と HTTP 402 決済を 1 ファイルで結線し、`npm i @lemmaoracle/sdk` 後に Base Sepolia 上で決済 + ZK 検証フローを動かせます。
+**example-x402** — x402 の決済に、データの出どころの確認を組み合わせた、売り手側のリファレンスです。[リポジトリ](https://github.com/lemmaoracle/example-x402)を取得して設定すると、Base Sepolia で、支払ってから登録済みのハッシュと照合するまでの流れを動かせます。エージェントが支払う前の権限と上限の確認は、[Trust402](https://lemma.frame00.com/ja/trust402/) が扱います。
 
 **example-origin（4/30 公開）** — ブリッジ／LRT 文脈の Kelp DAO / rsETH シナリオで、コミット前検証のエンドツーエンドのパイプラインを動かすリファレンスです。Poseidon over BN254 + Groth16 の ZK 証明を実プルーフ生成で走らせます。`pnpm demo` で 5 分以内に検証パイプラインを体験できます。
 
@@ -140,7 +140,7 @@ Anthropic の業務 AI ランタイム、Microsoft 365 の組み込みインタ�
 
 ### Resources
 
-- Trust402 デモ — [lemma.frame00.com/ja/trust402](https://lemma.frame00.com/ja/trust402/)
+- Trust402（支払う前の確認） — [lemma.frame00.com/ja/trust402](https://lemma.frame00.com/ja/trust402/)
 - example-origin リファレンス — [github.com/lemmaoracle/example-origin](https://github.com/lemmaoracle/example-origin)
 - ブリッジエクスプロイト分析（4/30）— [verifiable-origin-bridge-exploits-2026](https://lemma.frame00.com/ja/blog/verifiable-origin-bridge-exploits-2026/)
 - Whitepaper v1 — [whitepaper-v1-prove-ai-decisions](https://lemma.frame00.com/ja/blog/whitepaper-v1-prove-ai-decisions/)
