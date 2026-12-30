@@ -62,23 +62,23 @@ Strengthening detection further does not close the structural gap.
 
 The same question is being posed from the Cloudflare side. On the company's blog, Bourzikas lays out three principles that change the shape of the patch pipeline itself — (1) block the path to a bug before it reaches the application, (2) design the application so a flaw in one part of the code cannot give an attacker access to other parts, (3) roll a fix out to every place the code runs at the same moment, rather than waiting on individual teams to deploy. The point is a shift away from speeding up the detection-to-repair axis and toward making an attack hard even when the bug exists.
 
-Lemma's "move guardrails inside the system" approach sits on that axis. _Make an attack hard even when the bug exists_ — the principle Bourzikas pursues through architecture and operations, Lemma implements in cryptographic proof. Generate the record of who, to whom, what authority, to what limit, _before_ the transaction settles — not post-hoc forensic recovery, but pre-execution attestation. A provenance layer that satisfies both verifiability (any third party can re-check) and pre-emptiveness (the record exists before the trade clears) guarantees, from inside the system in code and mathematics, a state where an attack does not succeed even if a bug exists.
+Lemma's "move guardrails inside the system" approach sits on that axis. _Make an attack hard even when the bug exists_ — the principle Bourzikas pursues through architecture and operations, Lemma implements in cryptographic proof. Generate the record of who, to whom, what authority, to what limit, _before_ the transaction settles — not post-hoc forensic recovery, but pre-execution attestation. A provenance layer that satisfies both verifiability (any third party can re-check) and pre-emptiveness (the record exists before the trade clears) sits inside the system. It does not prevent every attack. It does let you stop an operation before it runs when its authorization cannot be verified.
 
 Lemma builds this inside-the-system guardrail across multiple domains, rolling it out in sequence. The axes currently public are payments and authentication.
 
-**Payments — Trust402.** When AI agents pay or delegate authority across the x402 economy, Trust402 embeds cryptographic proof inside the payment protocol itself. Who, with what authority, up to what limit, paid to whom — proven before settlement, with Groth16 over BN254 and Poseidon-hashed commitments, circuits built in Circom. Verification is independently reproducible by third parties. The design does not chase the trade after the fact; it ensures only authorized payments execute, from inside the system.
+**Payments — Trust402.** [Trust402](https://lemma.frame00.com/trust402/) works on the buyer's side, before an AI agent pays over x402. It generates a zero-knowledge proof (Groth16) that the agent's role and spending limit fit the rules you set. If the proof cannot be generated, the request is not sent. You can also have it check the price and the recipient before signing. It covers payments that go through Trust402. A payment made by another route is not checked.
 
-**Authentication.** Lemma is building a guardrail on the same structural principle in the authentication domain. Attribute proofs (BBS+ over BLS12-381) and provenance proofs verified machine-to-machine replace the per-interaction "human visual check" with a machine ZK check. Details to follow. The inside-the-system guardrail that supports HOTL does not stop at payments, nor at authentication. Lemma will continue to extend this provenance layer into additional domains.
+**Authentication.** You can sign in by proving that you hold a valid API key, without sending the key. We explain how in [Proof-as-Auth: Sign In Without Sending Your Key](https://lemma.frame00.com/blog/proof-as-auth-sign-in-without-sending-your-key/). The inside-the-system guardrail that supports HOTL does not stop at payments, nor at authentication. Lemma will continue to extend this provenance layer into additional domains.
 
 Models change. Proofs remain.
 
 ## Where to start
 
-| Step             | What                                                          | URL                             |
-| ---------------- | ------------------------------------------------------------- | ------------------------------- |
-| 1. See the demo  | Trust402 (payments guardrail) and provenance proofs in action | https://demo-lemma.frame00.com/ |
-| 2. Build with us | Trust402 API beta / waitlist                                  | https://tally.so/r/kd0bZR       |
-| 3. Talk to us    | Whitepaper / enterprise PoC consultation                      | [Contact us](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact)       |
+| Step                     | What                                     | URL                                                                                   |
+| ------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1. See the demo          | Provenance proofs in action              | https://demo-lemma.frame00.com/                                                       |
+| 2. Try it as a developer | Trust402 Quickstart                      | https://github.com/lemmaoracle/trust402/blob/main/docs/quickstart.md                  |
+| 3. Talk to us            | Whitepaper / enterprise PoC consultation | [Contact us](https://clubs.place/f/oO3hRWnB-YHCztynTKmKLUFY?topic=Lemma%3A%20Contact) |
 
 For critical infrastructure CISOs, financial regulators, cyber policy operators, AI agent platforms, and x402 / MCP builders — the entry point is here, not as a detection-layer complement, but as the guardrail that sits inside the system.
 
